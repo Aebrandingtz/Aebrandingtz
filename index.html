@@ -1738,6 +1738,28 @@ body.cp-lock{overflow:hidden}
 .vk-stats .report-stat small{display:block;color:#6b7280;font-size:12px;margin-top:2px}
 .vk-att{border:1px solid var(--line);border-radius:12px;max-height:40vh;overflow:auto}.vk-attr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line-2)}.vk-attr:last-child{border-bottom:0}.vk-attr select{width:auto!important;min-width:140px}
 .vk-notes{white-space:pre-line;max-width:420px}
+.vk-kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.vk-kind{display:flex!important;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-weight:400!important;margin:0!important}.vk-kind:has(input:checked){border-color:var(--blue);background:#eef2ff}.vk-kind input{width:auto!important;margin:0 0 4px}.vk-kind b{font-size:15px}.vk-kind span{font-size:12.5px;color:#6b7280;line-height:1.35}
+@media(max-width:520px){.vk-kinds{grid-template-columns:1fr}}
+.vkm{position:fixed;inset:0;z-index:9000;overflow:auto;background:#f3f5fb;font-family:inherit;color:#141b34}
+.vkm-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1d2f8f;color:#fff}
+.vkm-brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}.vkm-brand img{width:32px;height:32px;border-radius:9px;background:#fff}.vkm-brand span{color:#f2b705}
+.vkm-lang{display:flex;background:rgba(255,255,255,.15);border-radius:99px;padding:3px}.vkm-lang button{border:0;background:transparent;color:#fff;font-weight:700;padding:5px 11px;border-radius:99px;cursor:pointer}.vkm-lang button.on{background:#fff;color:#1d2f8f}
+.vkm-wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
+.vkm-card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 6px 24px rgba(20,27,52,.07)}.vkm-c{text-align:center}
+.vkm-card h2{margin:0 0 10px;font-size:19px;color:#1d2f8f}.vkm-card h3{margin:16px 0 6px;font-size:15px}
+.vkm-hero{background:linear-gradient(150deg,#1d2f8f,#2c4bd6);color:#fff}.vkm-hero.vkm-s-none{background:linear-gradient(150deg,#7f1d1d,#b91c1c)}.vkm-hero.vkm-s-low{background:linear-gradient(150deg,#92400e,#d97706)}
+.vkm-hero p{margin:0;opacity:.85;font-weight:600;font-size:14px}.vkm-hero h1{margin:4px 0 12px;font-size:24px}
+.vkm-bal span{display:block;font-size:13px;opacity:.85}.vkm-bal b{font-size:38px;letter-spacing:-.5px}
+.vkm-st{display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px}
+.vkm-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.vkm-3 div{background:rgba(255,255,255,.12);border-radius:12px;padding:9px}.vkm-3 span{display:block;font-size:11.5px;opacity:.85}.vkm-3 b{font-size:14px}
+.vkm-pay{white-space:pre-line;background:#fff8e1;border:1px solid #f2d46b;border-radius:12px;padding:12px;font-weight:700;margin-bottom:10px}
+.vkm label{display:block;font-weight:600;font-size:13.5px;margin:10px 0 5px}.vkm input,.vkm select{width:100%;box-sizing:border-box;border:1.5px solid #d7dcea;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;background:#fff}
+.vkm-btn{width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:#2c4bd6;color:#fff;cursor:pointer}.vkm-btn.ghost{background:#eef2ff;color:#1d2f8f}.vkm-btn:disabled{opacity:.6}
+.vkm-err{color:#b91c1c;font-size:13.5px;margin-top:8px;min-height:1px}.vkm-ok{background:#e8f7ee;color:#14532d;border-radius:12px;padding:12px;font-weight:600}
+.vkm-tx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef0f6}.vkm-tx:last-child{border-bottom:0}.vkm-tx div b{display:block;font-size:14px}.vkm-tx div span{font-size:12px;color:#6b7280}
+.vkm-tx .pos{color:#15803d}.vkm-tx .neg{color:#b91c1c}
+.vkm-pill{font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;background:#fff4d6;color:#8a5a00}.vkm-pill.confirmed{background:#e8f7ee;color:#166534}.vkm-pill.rejected{background:#fde8e8;color:#991b1b}
+.vkm-foot{text-align:center;color:#6b7280;font-size:12.5px;line-height:1.6}
 .vk-box:has(.vk-att),.vk-box:has(.vk-stats.four){width:min(620px,100%)}
 .vk-tabs,.vk-fil{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
 .vk-tabs button,.vk-fil button{background:var(--line-2);color:var(--ink-2);border:0;border-radius:99px;padding:8px 16px;font-weight:600;font-size:13.5px;box-shadow:none;min-height:0;cursor:pointer}
@@ -2297,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.79</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.80</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -4554,7 +4576,7 @@ function hideSplash(){
   const s=$('bootSplash'); if(!s) return;
   s.classList.add('gone'); setTimeout(()=>{ if(s.parentNode) s.parentNode.removeChild(s); },400);
 }
-const isInviteLink = () => /(invite|gallery|collection)=|^#event=|^#tickets|^#tk-(event|order|find|pay)/.test(location.hash);
+const isInviteLink = () => /(invite|gallery|collection|vkm)=|^#event=|^#tickets|^#tk-(event|order|find|pay)/.test(location.hash);
 if(isInviteLink()) document.body.classList.add('invite-mode');
 setTimeout(()=>{
   if($('bootSplash')){
@@ -7491,7 +7513,7 @@ window.submitPublicRsvp = async function(eventId,guestId,status,cardType,btn){
     if(window.__invStatus==='ok_yes'){ const st=$('publicRsvpStatus'); if(st&&st.scrollIntoView) st.scrollIntoView({block:'center',behavior:'smooth'}); }
   }
 };
-const routePublic=()=>{ const isTk=/^#tickets|^#tk-(event|order|find|pay)/.test(location.hash); if(!isTk && window.tkHidePublic) tkHidePublic(); if(isTk && window.tkRoute){ tkRoute(); return; } if(!/^#collection=/.test(location.hash) && window.coHidePublic) coHidePublic(); if(/^#collection=/.test(location.hash)){ if(window.loadPublicCollection) loadPublicCollection(); return; } if(/^#event=/.test(location.hash)){ if(window.loadPublicEvent) loadPublicEvent(); return; } if(isInviteLink()&&/invite=/.test(location.hash)) loadPublicInvitationFromSupabase(); if(/^#gallery=/.test(location.hash) && window.loadPublicGallery) loadPublicGallery(); };
+const routePublic=()=>{ if(/^#vkm=/.test(location.hash)){ if(window.loadVkMember) loadVkMember(); return; } if(window.vkmHide) vkmHide(); const isTk=/^#tickets|^#tk-(event|order|find|pay)/.test(location.hash); if(!isTk && window.tkHidePublic) tkHidePublic(); if(isTk && window.tkRoute){ tkRoute(); return; } if(!/^#collection=/.test(location.hash) && window.coHidePublic) coHidePublic(); if(/^#collection=/.test(location.hash)){ if(window.loadPublicCollection) loadPublicCollection(); return; } if(/^#event=/.test(location.hash)){ if(window.loadPublicEvent) loadPublicEvent(); return; } if(isInviteLink()&&/invite=/.test(location.hash)) loadPublicInvitationFromSupabase(); if(/^#gallery=/.test(location.hash) && window.loadPublicGallery) loadPublicGallery(); };
 window.addEventListener('hashchange',routePublic);
 document.addEventListener('DOMContentLoaded',routePublic);
 
@@ -16684,7 +16706,7 @@ const MN=i=>(lang()==='en'?MEN:MSW)[i];
 const ROLES={chair:['Mwenyekiti','Chairperson'],secretary:['Katibu','Secretary'],treasurer:['Mhazini','Treasurer'],member:['Mwanachama','Member']};
 const METHODS=['Cash','M-Pesa','Tigo Pesa','Airtel Money','HaloPesa','Bank'];
 const fmtD=s=>{ if(!s) return ''; const d=new Date(s+'T12:00:00'); return isNaN(d)?s:d.getDate()+' '+MN(d.getMonth()).slice(0,3)+' '+d.getFullYear(); };
-const V={loaded:false,loading:false,err:'',groups:[],gid:null,tab:'cycle',members:[],cycles:[],pays:[],loans:[],fines:[],meetings:[],att:[],cyc:null,filter:'all',busy:false,lf:'open',ff:'open',rt:'months',yr:null};
+const V={loaded:false,loading:false,err:'',groups:[],gid:null,tab:'cycle',members:[],cycles:[],pays:[],loans:[],fines:[],meetings:[],att:[],wtx:[],events:[],pend:[],wq:'',wf:'all',cyc:null,filter:'all',busy:false,lf:'open',ff:'open',rt:'months',yr:null};
 const grp=()=>V.groups.find(g=>g.id===V.gid);
 const db=()=>window.supabaseClient||(typeof supabaseClient!=='undefined'?supabaseClient:null);
 const vkCanUse=()=>{ try{ if(isAdmin) return true; const st=window.SVC&&SVC.me&&SVC.me.state; return !!(st&&st.vikoba&&st.vikoba.chosen); }catch(e){ return false; } };
@@ -16707,6 +16729,19 @@ window.loadVikoba=async function(){
 };
 async function loadGroup(id,silent){
   const c=db(); V.gid=id;
+  const gk=V.groups.find(x=>x.id===id);
+  if(gk&&gk.kind==='welfare'){
+    try{
+      const [m,w,e,p]=await Promise.all([
+        pageAll(()=>c.from('vk_members').select('*').eq('group_id',id).order('name').order('id')),
+        pageAll(()=>c.from('vk_wtx').select('*').eq('group_id',id).order('created_at',{ascending:false}).order('id')),
+        pageAll(()=>c.from('vk_events').select('*').eq('group_id',id).order('event_date',{ascending:false}).order('id')),
+        pageAll(()=>c.from('vk_pending').select('*').eq('group_id',id).order('created_at',{ascending:false}).order('id'))
+      ]);
+      V.members=m; V.wtx=w; V.events=e; V.pend=p; V.cycles=[]; V.pays=[]; V.loans=[]; V.fines=[]; V.meetings=[]; V.att=[]; V.err='';
+    }catch(err){ V.err=errMsg(err); }
+    if(!silent) render(); return;
+  }
   try{
     const [m,cy,p,lo,fi,mt,at]=await Promise.all([
       pageAll(()=>c.from('vk_members').select('*').eq('group_id',id).order('name')),
@@ -16723,7 +16758,7 @@ async function loadGroup(id,silent){
   }catch(e){ V.err=errMsg(e); }
   if(!silent) render();
 }
-window.vkOpen=async function(id){ V.tab='cycle'; V.filter='all'; V.cyc=null; V.gid=id; V.members=[];V.cycles=[];V.pays=[];V.loans=[];V.fines=[];V.meetings=[];V.att=[]; V.lf='open'; V.ff='open'; V.rt='months'; render(); await loadGroup(id); };
+window.vkOpen=async function(id){ const gg=V.groups.find(x=>x.id===id); V.tab=gg&&gg.kind==='welfare'?'w_members':'cycle'; V.wtx=[];V.events=[];V.pend=[];V.wq='';V.wf='all'; V.filter='all'; V.cyc=null; V.gid=id; V.members=[];V.cycles=[];V.pays=[];V.loans=[];V.fines=[];V.meetings=[];V.att=[]; V.lf='open'; V.ff='open'; V.rt='months'; render(); await loadGroup(id); };
 window.vkBack=function(){ V.gid=null; render(); };
 window.vkTab=function(t){ V.tab=t; render(); };
 window.vkCyc=function(id){ V.cyc=id; render(); };
@@ -16748,8 +16783,13 @@ const num=id=>{ const v=val(id).replace(/[,\s]/g,''); const n=Number(v); return 
 /* ---------- groups ---------- */
 window.vkGroupForm=function(id){
   const g=id?V.groups.find(x=>x.id===id):null;
-  modal(`<h3>${g?L('Hariri kikundi','Edit group'):L('Kikundi kipya cha vikoba','New savings group')}</h3>
+  const wf=g?g.kind==='welfare':false;
+  modal(`<h3>${g?L('Hariri kikundi','Edit group'):L('Kikundi kipya','New group')}</h3>
+  ${g?'':`<label>${L('Aina ya kikundi','Group type')}</label><div class="vk-kinds"><label class="vk-kind"><input type="radio" name="vkg_kind" value="savings" checked onchange="vkKind(this.value)"><b>${L('Vikoba vya hisa','Savings (shares)')}</b><span>${L('Hisa, michango ya kila mwezi, mikopo, faini, mgawanyo','Shares, monthly contributions, loans, fines, share-out')}</span></label><label class="vk-kind"><input type="radio" name="vkg_kind" value="welfare" onchange="vkKind(this.value)"><b>${L('Mfuko wa rambirambi','Condolence fund')}</b><span>${L('Kila mtu ana akaunti; kila msiba wanachama wanakatwa','Each member has an account; members are deducted for each bereavement')}</span></label></div>`}
   <label for="vkg_name">${L('Jina la kikundi','Group name')}</label><input id="vkg_name" maxlength="80" value="${esc(g?g.name:'')}" placeholder="${L('mf. Kikoba cha Umoja','e.g. Umoja Savings Group')}">
+  <div class="vkg-wf" style="${wf?'':'display:none'}"><div class="vk-2"><div><label for="vkg_msh">${L('Kiasi kwa kila msiba (TZS)','Amount per bereavement (TZS)')}</label><input id="vkg_msh" inputmode="numeric" value="${g?Math.round(g.msiba_share):2000}"></div><div><label for="vkg_low">${L('Salio la chini linaloshauriwa (TZS)','Recommended minimum balance (TZS)')}</label><input id="vkg_low" inputmode="numeric" value="${g?Math.round(g.low_balance):5000}"></div></div>
+  <label for="vkg_pay">${L('Jinsi ya kuchangia (inaonekana kwa wanachama)','How to contribute (members see this)')}</label><textarea id="vkg_pay" rows="3" maxlength="300" placeholder="${L('mf. Lipa Namba 123456 (JINA LA KIKUNDI) au akaunti ya benki ...','e.g. Lipa Namba 123456 (GROUP NAME) or bank account ...')}">${esc(g&&g.pay_info||'')}</textarea></div>
+  <div class="vkg-sv" style="${wf?'display:none':''}">
   <div class="vk-2"><div><label for="vkg_price">${L('Bei ya hisa moja (TZS)','Price of one share (TZS)')}</label><input id="vkg_price" inputmode="numeric" value="${g?Math.round(g.share_price):''}" placeholder="5000"></div>
   <div><label for="vkg_max">${L('Hisa nyingi zaidi kwa mtu','Max shares per member')}</label><input id="vkg_max" inputmode="numeric" value="${g?g.max_shares:5}"></div></div>
   <label for="vkg_cad">${L('Mzunguko wa michango','Contribution cycle')}</label><select id="vkg_cad"><option value="monthly" ${g&&g.cadence==='weekly'?'':'selected'}>${L('Kila mwezi','Monthly')}</option><option value="weekly" ${g&&g.cadence==='weekly'?'selected':''}>${L('Kila wiki','Weekly')}</option></select>
@@ -16758,12 +16798,26 @@ window.vkGroupForm=function(id){
   <div><label for="vkg_lim">${L('Kikomo cha mkopo (× akiba, 0 = hakuna)','Loan limit (× savings, 0 = none)')}</label><input id="vkg_lim" inputmode="decimal" value="${g?Number(g.loan_limit_x):3}"></div></div>
   <div class="vk-2"><div><label for="vkg_late">${L('Faini ya kuchelewa mkutano (TZS)','Late-for-meeting fine (TZS)')}</label><input id="vkg_late" inputmode="numeric" value="${g?Math.round(g.late_fine):0}"></div>
   <div><label for="vkg_abs">${L('Faini ya kutohudhuria (TZS)','Missed-meeting fine (TZS)')}</label><input id="vkg_abs" inputmode="numeric" value="${g?Math.round(g.absent_fine||0):0}"></div></div>
-  ${g?`<div class="vk-warn">${L('Kubadilisha bei ya hisa kunaathiri mizunguko mipya tu. Mizunguko iliyopita inabaki na bei yake.','Changing the share price only affects new cycles. Past cycles keep their price.')}</div>`:''}
+  </div>
+  ${g&&!wf?`<div class="vk-warn">${L('Kubadilisha bei ya hisa kunaathiri mizunguko mipya tu. Mizunguko iliyopita inabaki na bei yake.','Changing the share price only affects new cycles. Past cycles keep their price.')}</div>`:''}
   <div class="vk-act"><button class="gray" onclick="vkClose()">${L('Ghairi','Cancel')}</button><button class="primary" onclick="vkGroupSave('${g?g.id:''}')">${L('Hifadhi','Save')}</button></div>`);
 };
+window.vkKind=function(k){ document.querySelectorAll('.vkg-wf').forEach(e=>e.style.display=k==='welfare'?'':'none'); document.querySelectorAll('.vkg-sv').forEach(e=>e.style.display=k==='welfare'?'none':''); };
 window.vkGroupSave=async function(id){
   if(V.busy) return; const name=val('vkg_name'), price=num('vkg_price'), max=Math.round(num('vkg_max'));
   if(name.length<2) return toast(L('Andika jina la kikundi.','Enter the group name.'));
+  const g0=id?V.groups.find(x=>x.id===id):null, kr=document.querySelector('input[name="vkg_kind"]:checked'), kind=g0?g0.kind:(kr?kr.value:'savings');
+  if(kind==='welfare'){
+    const msh=num('vkg_msh'), low=num('vkg_low'), pay=val('vkg_pay');
+    if(!(msh>0&&msh<=1e7)) return toast(L('Andika kiasi kwa kila msiba.','Enter the amount per bereavement.'));
+    if(!(low>=0&&low<=1e8)) return toast(L('Salio la chini si sahihi.','The minimum balance is not valid.'));
+    const row={name,msiba_share:msh,low_balance:low,pay_info:pay||null}; if(!id) Object.assign(row,{kind:'welfare',share_price:1000,max_shares:1});
+    V.busy=true;
+    try{ const r=await (id?db().from('vk_groups').update(row).eq('id',id).select('*').single():db().from('vk_groups').insert(row).select('*').single()); if(r.error) throw r.error;
+      if(id) V.groups=V.groups.map(x=>x.id===id?r.data:x); else V.groups.unshift(r.data); vkClose(); toast(L('Kikundi kimehifadhiwa.','Group saved.'));
+      if(!id){ V.busy=false; await vkOpen(r.data.id); return; } }catch(e){ toast(errMsg(e)); }
+    V.busy=false; render(); return;
+  }
   if(!(price>0)) return toast(L('Andika bei ya hisa moja.','Enter the share price.'));
   if(!(max>=1&&max<=1000)) return toast(L('Idadi ya hisa nyingi zaidi si sahihi.','Max shares is not valid.'));
   const rate=num('vkg_rate'), lim=num('vkg_lim'), late=num('vkg_late'), abs=num('vkg_abs');
@@ -16784,7 +16838,7 @@ window.vkGroupSave=async function(id){
 
 window.vkGroupDelete=async function(id){
   if(V.busy) return; const g=V.groups.find(x=>x.id===id); if(!g) return;
-  const hasPay=V.pays.some(p=>p.group_id===id)||(V.gid===id&&V.loans.length>0);
+  const hasPay=V.pays.some(p=>p.group_id===id)||(V.gid===id&&(V.loans.length>0||V.wtx.length>0||V.events.length>0));
   if(hasPay){
     const ok=await confirmDialog({title:L('Kikundi hiki kina malipo','This group has payments'),text:L('Kumbukumbu za malipo hazifutwi ili hesabu zibaki salama. Kikundi <b>'+esc(g.name)+'</b> kitaondolewa kwenye orodha (kuhifadhiwa) bila kupoteza data.','Payment records are never deleted, to keep the books safe. <b>'+esc(g.name)+'</b> will be removed from the list (archived) without losing any data.'),ok:L('Ondoa kwenye orodha','Archive'),tone:'primary',cancel:L('Ghairi','Cancel')});
     if(!ok) return; V.busy=true;
@@ -16806,9 +16860,9 @@ window.vkMemberForm=function(id){
   modal(`<h3>${m?L('Hariri mwanachama','Edit member'):L('Ongeza mwanachama','Add member')}</h3>
   <label for="vkm_name">${L('Jina','Name')}</label><input id="vkm_name" maxlength="80" value="${esc(m?m.name:'')}">
   <label for="vkm_phone">${L('Namba ya simu (hiari)','Phone (optional)')}</label><input id="vkm_phone" inputmode="tel" value="${esc(m&&m.phone||'')}" placeholder="0712 345 678">
-  <div class="vk-2"><div><label for="vkm_shares">${L('Idadi ya hisa','Number of shares')}</label><input id="vkm_shares" inputmode="numeric" value="${m?m.shares:1}"></div>
+  <div class="vk-2"><div ${isW(g)?'style="display:none"':''}><label for="vkm_shares">${L('Idadi ya hisa','Number of shares')}</label><input id="vkm_shares" inputmode="numeric" value="${m?m.shares:1}"></div>
   <div><label for="vkm_role">${L('Cheo','Role')}</label><select id="vkm_role">${Object.keys(ROLES).map(k=>`<option value="${k}" ${m&&m.role===k?'selected':''}>${ROLES[k][L('0','1')==='0'?0:1]}</option>`).join('')}</select></div></div>
-  <p class="vk-hint">${L('Hisa 1 =','1 share =')} ${T(g.share_price)} ${g.cadence==='weekly'?L('kwa wiki','per week'):L('kwa mwezi','per month')}. ${L('Kiwango cha juu:','Maximum:')} ${g.max_shares}.</p>
+  <p class="vk-hint" ${isW(g)?'style="display:none"':''}>${L('Hisa 1 =','1 share =')} ${T(g.share_price)} ${g.cadence==='weekly'?L('kwa wiki','per week'):L('kwa mwezi','per month')}. ${L('Kiwango cha juu:','Maximum:')} ${g.max_shares}.</p>
   <div class="vk-act"><button class="gray" onclick="vkClose()">${L('Ghairi','Cancel')}</button><button class="primary" onclick="vkMemberSave('${m?m.id:''}')">${L('Hifadhi','Save')}</button></div>`);
 };
 function cleanPhone(p){ if(!p) return null; const n=(typeof normalizeTzPhone==='function'?normalizeTzPhone(p):String(p)).replace(/[^0-9+]/g,''); return /^[0-9+]{9,15}$/.test(n)?n:null; }
@@ -16980,14 +17034,16 @@ function render(){
   if(V.loading&&!V.loaded){ box.innerHTML=`<div class="empty"><b>${L('Inapakia…','Loading…')}</b></div>`; return; }
   if(V.err&&!V.loaded){ box.innerHTML=`<div class="panel"><div class="empty"><b>${L('Vikoba haikufunguka','Vikoba could not be opened')}</b>${esc(V.err)}<br><button class="primary" onclick="loadVikoba()">${L('Jaribu tena','Try again')}</button></div></div>`; return; }
   box.innerHTML=(V.err?`<div class="hint-box"><span>${esc(V.err)}</span></div>`:'')+(V.gid&&grp()?groupHtml():listHtml());
-  box.querySelectorAll('table.vk-t').forEach(t=>{ const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim()); t.querySelectorAll('tbody tr, tfoot tr').forEach(tr=>{ [...tr.children].forEach((td,i)=>{ if(i>0&&h[i]&&td.colSpan<2) td.setAttribute('data-l',h[i]); }); }); });
+  box.querySelectorAll('table.vk-t').forEach(vkLabel);
 }
+function vkLabel(t){ if(!t) return; const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim()); t.querySelectorAll('tbody tr, tfoot tr').forEach(tr=>{ [...tr.children].forEach((td,i)=>{ if(i>0&&h[i]&&td.colSpan<2) td.setAttribute('data-l',h[i]); }); }); }
 function listHtml(){
-  const cards=V.groups.map(g=>`<div class="vk-gc" role="button" tabindex="0" onclick="vkOpen('${g.id}')" onkeydown="if(event.key==='Enter')vkOpen('${g.id}')"><div class="vk-gc-t">${esc(g.name)}</div><div class="muted">${T(g.share_price)} / ${L('hisa','share')} · ${g.cadence==='weekly'?L('kila wiki','weekly'):L('kila mwezi','monthly')}</div>${g.meeting_note?`<div class="muted">${esc(g.meeting_note)}</div>`:''}</div>`).join('');
+  const cards=V.groups.map(g=>`<div class="vk-gc" role="button" tabindex="0" onclick="vkOpen('${g.id}')" onkeydown="if(event.key==='Enter')vkOpen('${g.id}')"><div class="vk-gc-t">${esc(g.name)}</div><div class="muted">${g.kind==='welfare'?L('Mfuko wa rambirambi','Condolence fund')+' · '+T(g.msiba_share)+' '+L('kila msiba','per bereavement'):T(g.share_price)+' / '+L('hisa','share')+' · '+(g.cadence==='weekly'?L('kila wiki','weekly'):L('kila mwezi','monthly'))}</div>${g.meeting_note?`<div class="muted">${esc(g.meeting_note)}</div>`:''}</div>`).join('');
   return `<div class="topline"><div><h1>${L('Vikoba','Savings groups')}</h1><p class="muted">${L('Simamia wanachama, hisa na michango ya kikundi chako cha vikoba.','Manage members, shares and contributions of your savings group.')}</p></div><div class="topline-actions"><button class="primary" onclick="vkGroupForm()">${ic('plus')}${L('Kikundi kipya','New group')}</button></div></div>`+
     (V.groups.length?`<div class="vk-gl">${cards}</div>`:`<div class="panel">${emptyState(L('Hakuna kikundi bado','No group yet'),L('Tengeneza kikundi chako cha kwanza cha vikoba, kisha ongeza wanachama.','Create your first savings group, then add members.'),`<button class="primary" onclick="vkGroupForm()">${ic('plus')}${L('Kikundi kipya','New group')}</button>`)}</div>`);
 }
 function groupHtml(){
+  if(isW(grp())) return welfareHtml();
   const g=grp(), act=V.members.filter(m=>m.active), shares=act.reduce((s,m)=>s+m.shares,0);
   const tabs=[['cycle',L('Michango','Contributions')],['members',L('Wanachama','Members')],['loans',L('Mikopo','Loans')],['fines',L('Faini','Fines')],['meetings',L('Mikutano','Meetings')],['report',L('Ripoti','Reports')],['history',L('Historia','History')]];
   return `<div class="topline"><div><button class="text-button" onclick="vkBack()">← ${L('Vikundi vyote','All groups')}</button><h1>${esc(g.name)}</h1><p class="muted">${T(g.share_price)} / ${L('hisa','share')} · ${g.cadence==='weekly'?L('kila wiki','weekly'):L('kila mwezi','monthly')}${g.meeting_note?' · '+esc(g.meeting_note):''}</p></div><div class="topline-actions"><button class="gray" onclick="vkGroupForm('${g.id}')">${ic('edit')}${L('Hariri','Edit')}</button><button class="gray" style="color:#b3261e" onclick="vkGroupDelete('${g.id}')">${L('Futa kikundi','Delete group')}</button></div></div>
@@ -17476,6 +17532,267 @@ function memLoansFinesHtml(id){
   `<h4 style="margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center">${L('Faini','Fines')}${act?`<button class="gray sm" onclick="vkFineForm('${id}')">${ic('plus')}${L('Toza faini','Add fine')}</button>`:''}</h4>`+
   (fs.length?`<div class="vk-tw"><table class="vk-t"><thead><tr><th>${L('Sababu','Reason')}</th><th class="r">${L('Faini','Fine')}</th><th class="r">${L('Salio','Balance')}</th><th></th></tr></thead><tbody>${fs.map(f=>`<tr class="${f.waived_at?'vk-off':''}"><td><b>${esc(f.reason)}</b><div class="muted sm">${fmtD(f.fined_on)}</div></td><td class="r">${T(f.amount)}</td><td class="r">${stPill(FINE_ST,fineState(f))}<div><b>${T(fineBal(f))}</b></div></td><td class="r vk-rowact">${fineBal(f)>0?`<button class="primary sm" onclick="vkFinePayForm('${f.id}')">${L('Lipa','Pay')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">${L('Hana faini.','No fines.')}</p>`);
 }
+/* ================= Mfuko wa rambirambi (welfare / condolence fund) ================= */
+const REL={parent:['Mzazi','Parent'],child:['Mtoto','Child'],spouse:['Mke/Mume','Spouse'],sibling:['Ndugu','Sibling'],other:['Mwingine','Other'],imported:['Kabla ya mfumo','Before the system']};
+const relTxt=k=>{ const r=REL[k]||REL.other; return L(r[0],r[1]); };
+const isW=g=>!!(g&&g.kind==='welfare');
+const wNote=t=>t.kind==='opening'?(Number(t.amount)>0?L('Michango ya awali (kutoka Excel)','Earlier contributions (from Excel)'):L('Makato ya awali (kutoka Excel)','Earlier deductions (from Excel)')):t.kind==='deposit'?L('Mchango','Contribution'):t.kind==='adjust'?L('Marekebisho','Adjustment'):(t.note||'');
+function wAgg(){ const a={}; for(const t of V.wtx){ if(t.reversed_at) continue; const x=a[t.member_id]||(a[t.member_id]={bal:0,dep:0,ded:0}); const v=Number(t.amount); x.bal+=v; if(v>0) x.dep+=v; else x.ded-=v; } for(const e of V.events){ if(e.cancelled_at) continue; const x=a[e.member_id]||(a[e.member_id]={bal:0,dep:0,ded:0}); x.rec=(x.rec||0)+Number(e.payout); } return a; }
+function wStat(g,b){ if(b<Number(g.msiba_share)) return 'none'; if(b<Number(g.low_balance)) return 'low'; return 'ok'; }
+const W_ST={ok:['Ana sifa','Eligible','paid'],low:['Aongeze salio','Top up','part'],none:['Hana sifa','Not eligible','unpaid']};
+const memLink=m=>location.origin+location.pathname.replace(/index\.html$/,'')+'#vkm='+m.token;
+function wLinkText(g,m){ return L(`Habari ${m.name}, hii ni link ya akaunti yako ya ${g.name}. Fungua uone salio lako, makato na kutuma michango yako:\n${memLink(m)}`,`Hello ${m.name}, this is the link to your ${g.name} account. Open it to see your balance and deductions and to send your contributions:\n${memLink(m)}`); }
+
+function welfareHtml(){
+  const g=grp(), A=wAgg(), act=V.members.filter(m=>m.active);
+  let fund=0, ok=0, low=0, none=0; for(const m of act){ const b=(A[m.id]||{}).bal||0; fund+=b; const s=wStat(g,b); if(s==='ok') ok++; else if(s==='low') low++; else none++; }
+  const pend=V.pend.filter(p=>p.status==='pending').length, due=V.events.filter(e=>!e.cancelled_at&&!e.paid_out_at).length;
+  const tabs=[['w_members',L('Wanachama','Members')],['w_misiba',L('Misiba','Bereavements')+(due?` (${due})`:'')],['w_michango',L('Michango','Contributions')+(pend?` (${pend})`:'')],['w_history',L('Historia','History')]];
+  if(!tabs.some(t=>t[0]===V.tab)) V.tab='w_members';
+  return `<div class="topline"><div><button class="text-button" onclick="vkBack()">← ${L('Vikundi vyote','All groups')}</button><h1>${esc(g.name)}</h1><p class="muted">${L('Mfuko wa rambirambi','Condolence fund')} · ${L('kila msiba','per bereavement')} ${T(g.msiba_share)} · ${L('salio la chini','minimum balance')} ${T(g.low_balance)}</p></div><div class="topline-actions"><button class="gray" onclick="vkGroupForm('${g.id}')">${ic('edit')}${L('Hariri','Edit')}</button></div></div>
+  <div class="vk-stats four"><div class="report-stat"><span>${L('Wanachama','Members')}</span><b>${act.length}</b></div><div class="report-stat"><span>${L('Fedha za mfuko','Fund balance')}</span><b>${T(fund)}</b></div><div class="report-stat"><span>${L('Wenye sifa','Eligible')}</span><b>${ok+low}</b><small>${low} ${L('waongeze salio','should top up')}</small></div><div class="report-stat ${none?'bad':''}"><span>${L('Hawana sifa','Not eligible')}</span><b>${none}</b><small>${L('salio chini ya','balance below')} ${T(g.msiba_share)}</small></div></div>
+  <div class="vk-tabs">${tabs.map(t=>`<button class="${V.tab===t[0]?'on':''}" onclick="vkTab('${t[0]}')">${t[1]}</button>`).join('')}</div>`+
+  (V.tab==='w_misiba'?wMisibaHtml(A):V.tab==='w_michango'?wMichangoHtml():V.tab==='w_history'?wHistoryHtml():wMembersHtml(A));
+}
+window.vkWQ=function(v){ V.wq=v; const b=$('vkWBody'); if(b){ b.innerHTML=wRowsHtml(wAgg()); vkLabel(b.closest('table')); } };
+window.vkWF=function(v){ V.wf=v; render(); };
+function wFiltered(A){ const g=grp(), q=String(V.wq||'').trim().toLowerCase(), qd=q.replace(/[^0-9]/g,'').replace(/^0+/,''), f=V.wf||'all';
+  return V.members.filter(m=>{ const b=(A[m.id]||{}).bal||0, s=wStat(g,b);
+    if(f==='off'?m.active:!m.active) return false;
+    if(f!=='all'&&f!=='off'&&s!==f) return false;
+    if(!q) return true; return m.name.toLowerCase().includes(q)||(qd.length>=3&&String(m.phone||'').replace(/[^0-9]/g,'').includes(qd)); }); }
+function wRowsHtml(A){ const g=grp(), list=wFiltered(A);
+  return list.map((m,i)=>{ const a=A[m.id]||{bal:0,dep:0,ded:0}, s=wStat(g,a.bal);
+    return `<tr class="${m.active?'':'vk-off'}"><td class="muted">${i+1}</td><td><a href="#" class="vk-ml" onclick="vkWMember('${m.id}');return false"><b>${esc(m.name)}</b></a>${m.role!=='member'?` <span class="vk-role">${esc(ROLES[m.role][L('0','1')==='0'?0:1])}</span>`:''}<div class="muted sm">${esc(m.phone||'')}</div></td><td class="r">${T(a.dep)}</td><td class="r">${T(a.ded)}</td><td class="r"><b ${a.bal<0?'style="color:#b91c1c"':''}>${T(a.bal)}</b></td><td>${stPill(W_ST,s)}${a.rec?`<div class="muted sm">${L('amepokea','received')} ${T(a.rec)}</div>`:''}</td>
+    <td class="r vk-rowact">${m.active?`<button class="primary sm" onclick="vkWDepositForm('${m.id}')">${L('Weka mchango','Add payment')}</button>`:''}<button class="gray sm" title="${L('Link yake','Member link')}" onclick="vkWLink('${m.id}')">${ic('external')}${L('Link','Link')}</button><button class="gray sm" onclick="vkMemberForm('${m.id}')" title="${L('Hariri','Edit')}">${ic('edit')}</button></td></tr>`; }).join('')||`<tr><td colspan="7" class="muted" style="text-align:center;padding:22px">${L('Hakuna mwanachama anayelingana.','No matching member.')}</td></tr>`; }
+function wMembersHtml(A){
+  const f=V.wf||'all';
+  return `<div class="panel"><div class="vk-mtb">
+    <input class="vk-q" type="search" placeholder="${L('Tafuta jina au namba…','Search name or number…')}" value="${esc(V.wq||'')}" oninput="vkWQ(this.value)">
+    <select onchange="vkWF(this.value)" style="width:auto">${[['all',L('Wote','All')],['ok',L('Wana sifa','Eligible')],['low',L('Waongeze salio','Top up')],['none',L('Hawana sifa','Not eligible')],['off',L('Waliosimamishwa','Suspended')]].map(o=>`<option value="${o[0]}" ${f===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+    <button class="vk-green" onclick="vkWLinksAll()">${ic('send')}${L('Tuma link kwa wanachama','Send member links')}</button>
+    <button class="gray" onclick="vkWExport()">${ic('download')}${L('Pakua Excel','Export Excel')}</button>
+    <button class="gray" onclick="vkWPrint()">${ic('sheet')}${L('Chapisha orodha','Print list')}</button>
+    <button class="gray" onclick="vkMemberForm()">${ic('plus')}${L('Ongeza mwanachama','Add member')}</button></div>
+  <div class="vk-tw"><table class="vk-t"><thead><tr><th>#</th><th>${L('Mwanachama','Member')}</th><th class="r">${L('Alichangia','Contributed')}</th><th class="r">${L('Makato','Deductions')}</th><th class="r">${L('Salio','Balance')}</th><th>${L('Hali','Status')}</th><th></th></tr></thead><tbody id="vkWBody">${wRowsHtml(A)}</tbody></table></div>
+  <p class="vk-hint">${L('Ana sifa = salio linatosha kukatwa msiba (','Eligible = the balance covers a bereavement deduction (')}${T(grp().msiba_share)}${L('). Hana sifa = salio dogo: hakatwi wala halipwi akifiwa mpaka aongeze salio.','). Not eligible = balance too low: not deducted and not paid if bereaved, until they top up.')}</p></div>`;
+}
+/* --- deposits --- */
+window.vkWDepositForm=function(mid){
+  const g=grp(); const act=V.members.filter(m=>m.active); if(!act.length) return toast(L('Ongeza wanachama kwanza.','Add members first.'));
+  modal(`<h3>${L('Weka mchango','Record a contribution')}</h3>
+  <label for="vkd_mem">${L('Mwanachama','Member')}</label><select id="vkd_mem">${memberOpts(mid||act[0].id)}</select>
+  <div class="vk-2"><div><label for="vkd_amt">${L('Kiasi (TZS)','Amount (TZS)')}</label><input id="vkd_amt" inputmode="numeric" placeholder="10000"></div><div><label for="vkd_date">${L('Tarehe','Date')}</label><input id="vkd_date" type="date" value="${today()}"></div></div>
+  <div class="vk-2"><div><label for="vkd_meth">${L('Njia','Method')}</label><select id="vkd_meth">${W_METH.map(x=>`<option>${x}</option>`).join('')}</select></div><div><label for="vkd_ref">${L('Namba ya muamala','Transaction ref')}</label><input id="vkd_ref" maxlength="60" placeholder="DKKJH3FWEK"></div></div>
+  <div class="vk-act"><button class="gray" onclick="vkClose()">${L('Ghairi','Cancel')}</button><button class="primary" onclick="vkWDepositSave()">${L('Hifadhi','Save')}</button></div>`);
+};
+const W_METH=['M-Pesa','Tigo Pesa','Airtel Money','HaloPesa','Bank','Cash','Other'];
+window.vkWDepositSave=async function(){
+  const g=grp(); if(!g||V.busy) return; const mid=val('vkd_mem'), amt=num('vkd_amt'), d=val('vkd_date'), ref=val('vkd_ref').toUpperCase();
+  if(!V.members.some(m=>m.id===mid)) return toast(L('Chagua mwanachama.','Choose a member.'));
+  if(!(amt>0&&amt<=1e8)) return toast(L('Andika kiasi.','Enter the amount.'));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return toast(L('Chagua tarehe.','Pick a date.'));
+  if(ref&&V.wtx.some(t=>!t.reversed_at&&String(t.ref||'').toUpperCase()===ref)) return toast(L('Namba hii ya muamala imeshatumika.','This transaction ref was already used.'));
+  V.busy=true;
+  try{ const r=await db().from('vk_wtx').insert({group_id:g.id,member_id:mid,kind:'deposit',amount:amt,paid_on:d,method:val('vkd_meth')||'Cash',ref:ref||null}).select('*').single(); if(r.error) throw r.error;
+    V.wtx.unshift(r.data); vkClose(); toast(L('Mchango umehifadhiwa.','Contribution saved.')); }catch(e){ toast(errMsg(e)); }
+  V.busy=false; render();
+};
+/* --- member link --- */
+window.vkWLink=function(mid){
+  const g=grp(), m=V.members.find(x=>x.id===mid); if(!g||!m) return; const link=memLink(m), ph=waPhone(m);
+  modal(`<h3>${L('Link ya mwanachama','Member link')}</h3><div class="vk-sum"><b>${esc(m.name)}</b><span>${L('Link hii ni ya siri: inaonyesha salio lake na inamruhusu kutuma michango. Mtumie yeye tu.','This link is private: it shows his/her balance and lets them send contributions. Send it to this member only.')}</span></div>
+  <input readonly value="${esc(link)}" onclick="this.select()" style="margin-top:10px">
+  <div class="vk-act"><button class="gray" onclick="vkWLinkReset('${m.id}')">${L('Badilisha link','New link')}</button><button class="gray" onclick="vkCopyText(${JSON.stringify(link).replace(/"/g,'&quot;')})">${ic('copy')}${L('Nakili','Copy')}</button>${ph?`<a class="vk-wa" href="https://wa.me/${ph}?text=${encodeURIComponent(wLinkText(g,m))}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div>`);
+};
+window.vkCopyText=function(t){ try{ navigator.clipboard.writeText(t).then(()=>toast(L('Imenakiliwa.','Copied.'))); }catch(e){ toast(t); } };
+window.vkWLinkReset=async function(mid){
+  if(V.busy) return; if(!(await window.confirmDialog({title:L('Badilisha link?','Make a new link?'),text:L('Link ya zamani itaacha kufanya kazi. Utahitaji kumtumia link mpya.','The old link will stop working. You will need to send the new link.'),ok:L('Badilisha','Change'),tone:'danger'}))) return;
+  V.busy=true; try{ const r=await db().rpc('vk_member_token_reset',{p_member:mid}); if(r.error) throw r.error; V.members=V.members.map(m=>m.id===mid?Object.assign({},m,{token:r.data}):m); toast(L('Link mpya imetengenezwa.','New link created.')); }catch(e){ toast(errMsg(e)); }
+  V.busy=false; vkWLink(mid);
+};
+window.vkWLinksAll=function(){
+  const g=grp(), A=wAgg(), list=wFiltered(A).filter(m=>m.active);
+  modal(`<h3>${L('Tuma link kwa wanachama','Send member links')}</h3><p class="vk-hint">${L('Bonyeza WhatsApp kwa kila mwanachama. Kila mmoja anapata link yake binafsi.','Tap WhatsApp for each member. Each one gets a personal link.')} (${list.length})</p>
+  <div class="vk-stl">${list.map(m=>{ const ph=waPhone(m); return `<div class="vk-str"><div><b>${esc(m.name)}</b><div class="muted sm">${T((A[m.id]||{}).bal||0)}</div></div>${ph?`<a class="vk-wa" href="https://wa.me/${ph}?text=${encodeURIComponent(wLinkText(g,m))}" target="_blank" rel="noopener" onclick="this.classList.add('done')">WhatsApp</a>`:`<span class="muted sm">${L('Hana namba','No phone')}</span>`}</div>`; }).join('')}</div>
+  <div class="vk-act"><button class="gray" onclick="vkClose()">${L('Funga','Close')}</button></div>`);
+};
+/* --- member detail --- */
+window.vkWMember=function(mid){
+  const g=grp(), m=V.members.find(x=>x.id===mid); if(!g||!m) return; const a=wAgg()[mid]||{bal:0,dep:0,ded:0,rec:0};
+  const tx=V.wtx.filter(t=>t.member_id===mid).sort((x,y)=>x.paid_on<y.paid_on?1:x.paid_on>y.paid_on?-1:String(y.created_at).localeCompare(String(x.created_at)));
+  const ev=id=>V.events.find(e=>e.id===id), mn=id=>(V.members.find(x=>x.id===id)||{}).name||'';
+  modal(`<h3>${esc(m.name)}</h3><p class="muted sm" style="margin:-6px 0 10px">${esc(m.phone||'')} · ${stPill(W_ST,wStat(g,a.bal))}</p>
+  <div class="vk-stats four"><div class="report-stat"><span>${L('Alichangia','Contributed')}</span><b>${T(a.dep)}</b></div><div class="report-stat"><span>${L('Makato','Deductions')}</span><b>${T(a.ded)}</b></div><div class="report-stat ${a.bal<Number(g.msiba_share)?'bad':''}"><span>${L('Salio','Balance')}</span><b>${T(a.bal)}</b></div><div class="report-stat"><span>${L('Amepokea','Received')}</span><b>${T(a.rec||0)}</b></div></div>
+  <h4 style="margin:14px 0 6px">${L('Historia ya akaunti','Account history')}</h4>
+  <div class="vk-tw"><table class="vk-t"><thead><tr><th>${L('Tarehe','Date')}</th><th>${L('Maelezo','Details')}</th><th class="r">${L('Kiasi','Amount')}</th></tr></thead><tbody>${tx.map(t=>{ const e=t.event_id?ev(t.event_id):null; return `<tr class="${t.reversed_at?'vk-off':''}"><td>${fmtD(t.paid_on)}</td><td>${t.kind==='deduction'&&e?L('Msiba wa ','Bereavement of ')+esc(mn(e.member_id))+' ('+relTxt(e.relation)+')':esc(wNote(t))}${t.ref?` <span class="muted sm">${esc(t.ref)}</span>`:''}${t.reversed_at?`<div class="muted sm">${esc(t.reverse_reason||'')}</div>`:''}</td><td class="r" style="color:${Number(t.amount)<0?'#b91c1c':'#15803d'}">${t.reversed_at?'<s>':''}${Number(t.amount)>0?'+':''}${T(t.amount)}${t.reversed_at?'</s>':''}</td></tr>`; }).join('')||`<tr><td colspan="3" class="muted">${L('Hakuna bado.','None yet.')}</td></tr>`}</tbody></table></div>
+  <div class="vk-act"><button class="gray" onclick="vkClose()">${L('Funga','Close')}</button><button class="gray" onclick="vkWLink('${mid}')">${ic('external')}${L('Link yake','Member link')}</button>${m.active?`<button class="primary" onclick="vkWDepositForm('${mid}')">${L('Weka mchango','Add payment')}</button>`:''}</div>`);
+};
+/* --- misiba --- */
+function wMisibaHtml(A){
+  const g=grp(), mn=id=>(V.members.find(x=>x.id===id)||{}).name||'?';
+  const evs=V.events.slice().sort((a,b)=>a.event_date<b.event_date?1:a.event_date>b.event_date?-1:String(b.created_at).localeCompare(String(a.created_at)));
+  const st=e=>e.cancelled_at?['',L('Umefutwa','Cancelled')]:e.paid_out_at?['paid',L('Amelipwa','Paid out')]:['unpaid',L('Hajalipwa','Not paid yet')];
+  return `<div class="panel"><div class="vk-fil"><button class="primary vk-copy" style="margin-left:auto;background:var(--blue);color:#fff;border:0" onclick="vkWMsibaForm()">${ic('plus')}${L('Msiba mpya','New bereavement')}</button></div>
+  <div class="vk-tw"><table class="vk-t"><thead><tr><th>${L('Tarehe','Date')}</th><th>${L('Aliyefiwa','Bereaved member')}</th><th class="r">${L('Kwa kila mtu','Per member')}</th><th class="r">${L('Wachangiaji','Contributors')}</th><th class="r">${L('Malipo','Payout')}</th><th>${L('Hali','Status')}</th><th></th></tr></thead><tbody>
+  ${evs.map(e=>{ const s=st(e); return `<tr class="${e.cancelled_at?'vk-off':''}"><td>${fmtD(e.event_date)}</td><td><b>${esc(mn(e.member_id))}</b><div class="muted sm">${relTxt(e.relation)}${e.deceased?' · '+esc(e.deceased):''}${e.imported?' · '+L('kutoka Excel','from Excel'):''}</div></td><td class="r">${e.imported?'-':T(e.share)}</td><td class="r">${e.contributors}</td><td class="r"><b>${T(e.payout)}</b></td><td><span class="vk-st ${s[0]}">${s[1]}</span>${e.paid_ref?`<div class="muted sm">${esc(e.paid_ref)}</div>`:''}${e.cancelled_at?`<div class="muted sm">${esc(e.cancel_reason||'')}</div>`:''}</td>
+    <td class="r vk-rowact">${!e.cancelled_at&&!e.paid_out_at?`<button class="primary sm" onclick="vkWPaidForm('${e.id}')">${L('Amelipwa','Mark paid')}</button><button class="gray sm" onclick="vkWAnnounce('${e.id}')">${ic('send')}</button><button class="gray sm" onclick="vkWCancelForm('${e.id}')">${L('Futa','Cancel')}</button>`:(!e.cancelled_at&&!e.imported?`<button class="gray sm" onclick="vkWAnnounce('${e.id}')">${ic('send')}</button>`:'')}</td></tr>`; }).join('')||`<tr><td colspan="7" class="muted" style="text-align:center;padding:22px">${L('Hakuna msiba uliorekodiwa.','No bereavement recorded.')}</td></tr>`}
+  </tbody></table></div>
+  <p class="vk-hint">${L('Msiba ukiwekwa, kila mwanachama mwenye sifa anakatwa kiasi kilichowekwa, na aliyefiwa analipwa jumla ya makato. Ukikosea, bonyeza "Futa" kabla ya kulipa: makato yote yanarudishwa.','When a bereavement is recorded, every eligible member is deducted the set amount and the bereaved member receives the total. If it was a mistake, press "Cancel" before paying out: all deductions are returned.')}</p></div>`;
+}
+window.vkWMsibaForm=function(){
+  const g=grp(), act=V.members.filter(m=>m.active); if(!act.length) return toast(L('Ongeza wanachama kwanza.','Add members first.'));
+  modal(`<h3>${L('Msiba mpya','New bereavement')}</h3>
+  <label for="vke_mem">${L('Mwanachama aliyefiwa','Bereaved member')}</label><input id="vke_mem" list="vke_list" placeholder="${L('Andika jina…','Type a name…')}" oninput="vkWMsibaCalc()" autocomplete="off"><datalist id="vke_list">${act.map(m=>`<option value="${esc(m.name)}${m.phone?' · '+esc(m.phone):''}"></option>`).join('')}</datalist>
+  <div class="vk-2"><div><label for="vke_rel">${L('Aliyefariki ni','The deceased is his/her')}</label><select id="vke_rel">${['parent','child','spouse','sibling','other'].map(k=>`<option value="${k}">${relTxt(k)}</option>`).join('')}</select></div><div><label for="vke_name">${L('Jina la marehemu (hiari)','Name of the deceased (optional)')}</label><input id="vke_name" maxlength="80"></div></div>
+  <div class="vk-2"><div><label for="vke_share">${L('Kiasi kwa kila mwanachama (TZS)','Amount per member (TZS)')}</label><input id="vke_share" inputmode="numeric" value="${Math.round(g.msiba_share)}" oninput="vkWMsibaCalc()"></div><div><label for="vke_date">${L('Tarehe','Date')}</label><input id="vke_date" type="date" value="${today()}"></div></div>
+  <label class="vk-ckl" style="font-weight:400"><input type="checkbox" id="vke_inc" onchange="vkWMsibaCalc()"><span>${L('Aliyefiwa naye akatwe','Also deduct the bereaved member')}</span></label>
+  <div id="vke_prev" class="vk-sum" style="margin-top:10px"><span class="muted">${L('Chagua mwanachama kuona hesabu.','Choose the member to see the totals.')}</span></div>
+  <div class="vk-act"><button class="gray" onclick="vkClose()">${L('Ghairi','Cancel')}</button><button class="primary" id="vke_go" onclick="vkWMsibaSave()" disabled>${L('Weka msiba na kata','Record and deduct')}</button></div>`);
+};
+function vkePick(){ const v=val('vke_mem'); const act=V.members.filter(m=>m.active); return act.find(m=>(m.name+(m.phone?' · '+m.phone:''))===v)||act.find(m=>m.name===v)||null; }
+let vkeT=0;
+window.vkWMsibaCalc=function(){
+  clearTimeout(vkeT); vkeT=setTimeout(async()=>{
+    const box=$('vke_prev'), go=$('vke_go'); if(!box) return; const g=grp(), m=vkePick(), sh=num('vke_share'), inc=!!($('vke_inc')&&$('vke_inc').checked);
+    if(!m||!(sh>0)){ box.innerHTML=`<span class="muted">${L('Chagua mwanachama kuona hesabu.','Choose the member to see the totals.')}</span>`; if(go) go.disabled=true; return; }
+    const A=wAgg(); let n=0; for(const x of V.members){ if(!x.active||(!inc&&x.id===m.id)) continue; if(((A[x.id]||{}).bal||0)>=sh) n++; }
+    const bb=(A[m.id]||{}).bal||0, okb=bb>=sh;
+    box.innerHTML=`<b>${esc(m.name)}</b><span>${L('Salio lake','Balance')}: ${T(bb)} · ${okb?`<b style="color:#15803d">${L('Ana sifa','Eligible')}</b>`:`<b style="color:#b91c1c">${L('Hana sifa ya kulipwa','Not eligible to be paid')}</b>`}</span><span>${L('Watakaokatwa','Will be deducted')}: <b>${n}</b> × ${T(sh)} = <b>${T(n*sh)}</b> ${L('atakazolipwa','to be paid')}</span>`;
+    if(go) go.disabled=!okb;
+  },120);
+};
+window.vkWMsibaSave=async function(){
+  const g=grp(); if(!g||V.busy) return; const m=vkePick(), sh=num('vke_share'), d=val('vke_date'), inc=!!$('vke_inc').checked;
+  if(!m) return toast(L('Chagua mwanachama.','Choose the member.')); if(!(sh>0)) return toast(L('Andika kiasi.','Enter the amount.'));
+  V.busy=true;
+  try{ const pv=await db().rpc('vk_msiba_preview',{p_group:g.id,p_member:m.id,p_share:sh,p_include:inc}); if(pv.error) throw pv.error;
+    V.busy=false;
+    if(!(await window.confirmDialog({title:L('Thibitisha msiba','Confirm bereavement'),text:L(`Wanachama <b>${pv.data.contributors}</b> watakatwa ${T(sh)} kila mmoja. ${esc(m.name)} atalipwa <b>${T(pv.data.payout)}</b>.`,`<b>${pv.data.contributors}</b> members will be deducted ${T(sh)} each. ${esc(m.name)} will receive <b>${T(pv.data.payout)}</b>.`),ok:L('Weka na kata','Record and deduct')}))) return;
+    V.busy=true;
+    const r=await db().rpc('vk_msiba_create',{p_group:g.id,p_member:m.id,p_relation:val('vke_rel'),p_deceased:val('vke_name')||null,p_date:d,p_share:sh,p_include:inc,p_note:null}); if(r.error) throw r.error;
+    vkClose(); V.tab='w_misiba'; await loadGroup(g.id,true); toast(L('Msiba umewekwa: ','Recorded: ')+r.data.contributors+L(' wamekatwa.',' deducted.')); V.busy=false; render(); vkWAnnounce(r.data.id); return;
+  }catch(e){ toast(/vk_bereaved_not_eligible/.test(String(e&&e.message))?L('Aliyefiwa hana sifa: salio lake ni dogo.','The bereaved member is not eligible: balance too low.'):errMsg(e)); }
+  V.busy=false; render();
+};
+window.vkWAnnounce=function(eid){
+  const g=grp(), e=V.events.find(x=>x.id===eid); if(!g||!e) return; const m=V.members.find(x=>x.id===e.member_id)||{name:''};
+  const txt=L(`TAARIFA YA MSIBA - ${g.name}\nMwanachama wetu ${m.name} amefiwa na ${relTxt(e.relation).toLowerCase()}${e.deceased?' ('+e.deceased+')':''}.\nKila mwanachama mwenye sifa amekatwa TZS ${Math.round(e.share).toLocaleString('en-US')} kwenye akaunti yake. Jumla ya rambirambi: TZS ${Math.round(e.payout).toLocaleString('en-US')}.\nAngalia salio lako kupitia link yako ya akaunti. Mungu awape faraja.`,`BEREAVEMENT NOTICE - ${g.name}\nOur member ${m.name} has lost a ${relTxt(e.relation).toLowerCase()}${e.deceased?' ('+e.deceased+')':''}.\nEvery eligible member has been deducted TZS ${Math.round(e.share).toLocaleString('en-US')}. Total condolence: TZS ${Math.round(e.payout).toLocaleString('en-US')}.\nCheck your balance through your account link. May they be comforted.`);
+  modal(`<h3>${L('Tangaza msiba','Announce')}</h3><p class="vk-hint">${L('Nakili ujumbe huu uutume kwenye kundi la WhatsApp la wanachama.','Copy this message and post it in the members\' WhatsApp group.')}</p><textarea id="vkan" rows="7" readonly>${esc(txt)}</textarea>
+  <div class="vk-act"><button class="gray" onclick="vkClose()">${L('Funga','Close')}</button><button class="primary" onclick="vkCopyText(document.getElementById('vkan').value)">${ic('copy')}${L('Nakili','Copy')}</button></div>`);
+};
+window.vkWPaidForm=function(eid){
+  const e=V.events.find(x=>x.id===eid); if(!e) return; const m=V.members.find(x=>x.id===e.member_id)||{name:''};
+  modal(`<h3>${L('Malipo ya rambirambi','Condolence payout')}</h3><div class="vk-sum"><b>${esc(m.name)}</b><span>${L('Kiasi','Amount')}: <b>${T(e.payout)}</b></span></div>
+  <label for="vkpo_ref">${L('Namba ya muamala wa malipo (hiari)','Payout transaction ref (optional)')}</label><input id="vkpo_ref" maxlength="60">
+  <div class="vk-act"><button class="gray" onclick="vkClose()">${L('Ghairi','Cancel')}</button><button class="primary" onclick="vkWPaidSave('${eid}')">${L('Thibitisha amelipwa','Confirm paid out')}</button></div>`);
+};
+window.vkWPaidSave=async function(eid){ if(V.busy) return; V.busy=true; try{ const r=await db().rpc('vk_msiba_paid',{p_event:eid,p_ref:val('vkpo_ref')||null}); if(r.error) throw r.error; V.events=V.events.map(x=>x.id===eid?r.data:x); vkClose(); toast(L('Imehifadhiwa.','Saved.')); }catch(e){ toast(errMsg(e)); } V.busy=false; render(); };
+window.vkWCancelForm=function(eid){
+  modal(`<h3>${L('Futa msiba','Cancel bereavement')}</h3><p class="vk-hint">${L('Makato yote ya msiba huu yatarudishwa kwenye akaunti za wanachama.','All deductions for this bereavement will be returned to the members\' accounts.')}</p>
+  <label for="vkc_r">${L('Sababu','Reason')}</label><input id="vkc_r" maxlength="200">
+  <div class="vk-act"><button class="gray" onclick="vkClose()">${L('Ghairi','Cancel')}</button><button class="danger" onclick="vkWCancelSave('${eid}')">${L('Futa msiba','Cancel bereavement')}</button></div>`);
+};
+window.vkWCancelSave=async function(eid){ const g=grp(); if(V.busy) return; const r0=val('vkc_r'); if(r0.length<3) return toast(L('Andika sababu.','Enter a reason.')); V.busy=true;
+  try{ const r=await db().rpc('vk_msiba_cancel',{p_event:eid,p_reason:r0}); if(r.error) throw r.error; vkClose(); await loadGroup(g.id,true); toast(L('Msiba umefutwa na makato yamerudishwa.','Cancelled and deductions returned.')); }catch(e){ toast(errMsg(e)); }
+  V.busy=false; render(); };
+/* --- member-submitted contributions --- */
+function wMichangoHtml(){
+  const mn=id=>(V.members.find(x=>x.id===id)||{}).name||'?', pend=V.pend.filter(p=>p.status==='pending'), done=V.pend.filter(p=>p.status!=='pending').slice(0,50);
+  const row=p=>`<tr class="${p.status==='rejected'?'vk-off':''}"><td>${fmtD(p.sent_on)}</td><td><b>${esc(mn(p.member_id))}</b><div class="muted sm">${esc(p.method)}${p.note?' · '+esc(p.note):''}</div></td><td><code>${esc(p.ref)}</code></td><td class="r"><b>${T(p.amount)}</b></td><td>${p.status==='pending'?`<button class="primary sm" onclick="vkWDecide('${p.id}',true)">${L('Thibitisha','Confirm')}</button><button class="gray sm" onclick="vkWRejectForm('${p.id}')">${L('Kataa','Reject')}</button>`:p.status==='confirmed'?`<span class="vk-st paid">${L('Imethibitishwa','Confirmed')}</span>`:`<span class="vk-st unpaid">${L('Imekataliwa','Rejected')}</span><div class="muted sm">${esc(p.reject_reason||'')}</div>`}</td></tr>`;
+  const head=`<thead><tr><th>${L('Tarehe','Date')}</th><th>${L('Mwanachama','Member')}</th><th>${L('Muamala','Ref')}</th><th class="r">${L('Kiasi','Amount')}</th><th></th></tr></thead>`;
+  return `<div class="panel"><div class="vk-fil"><span class="muted">${L('Michango iliyotumwa na wanachama kupitia link zao. Linganisha na taarifa ya akaunti ya kikundi, kisha thibitisha.','Contributions sent by members through their links. Check them against the group account statement, then confirm.')}</span><button class="primary vk-copy" style="margin-left:auto;background:var(--blue);color:#fff;border:0" onclick="vkWDepositForm()">${ic('plus')}${L('Weka mchango','Add payment')}</button></div>
+  <h4 style="margin:6px 0">${L('Inasubiri uthibitisho','Waiting for confirmation')} (${pend.length})</h4>
+  <div class="vk-tw"><table class="vk-t">${head}<tbody>${pend.map(row).join('')||`<tr><td colspan="5" class="muted" style="text-align:center;padding:18px">${L('Hakuna mchango unaosubiri.','Nothing waiting.')}</td></tr>`}</tbody></table></div>
+  ${done.length?`<h4 style="margin:16px 0 6px">${L('Zilizoshughulikiwa','Handled')}</h4><div class="vk-tw"><table class="vk-t">${head}<tbody>${done.map(row).join('')}</tbody></table></div>`:''}</div>`;
+}
+window.vkWDecide=async function(pid,ok,reason){ const g=grp(); if(V.busy) return; V.busy=true;
+  try{ const r=await db().rpc('vk_pending_decide',{p_id:pid,p_ok:ok,p_reason:reason||null}); if(r.error) throw r.error; vkClose(); await loadGroup(g.id,true); toast(ok?L('Mchango umethibitishwa.','Confirmed.'):L('Umekataliwa.','Rejected.')); }catch(e){ toast(errMsg(e)); }
+  V.busy=false; render(); };
+window.vkWRejectForm=function(pid){ modal(`<h3>${L('Kataa mchango','Reject contribution')}</h3><label for="vkrj">${L('Sababu (mwanachama ataiona)','Reason (the member will see it)')}</label><input id="vkrj" maxlength="200" placeholder="${L('mf. Muamala haujaonekana kwenye akaunti','e.g. Transaction not found in the account')}"><div class="vk-act"><button class="gray" onclick="vkClose()">${L('Ghairi','Cancel')}</button><button class="danger" onclick="var r=document.getElementById('vkrj').value.trim(); if(r.length<3) return; vkWDecide('${pid}',false,r)">${L('Kataa','Reject')}</button></div>`); };
+/* --- history --- */
+function wHistoryHtml(){
+  const mn=id=>(V.members.find(x=>x.id===id)||{}).name||'?', ev=id=>V.events.find(e=>e.id===id);
+  const list=V.wtx.filter(t=>t.kind!=='deduction').slice(0,500);
+  const evs=V.events.filter(e=>!e.imported);
+  return `<div class="panel"><p class="vk-hint" style="margin-top:0">${L('Michango na marekebisho (makato ya misiba yako kwenye kichupo cha Misiba).','Contributions and adjustments (bereavement deductions are under Bereavements).')}</p><div class="vk-tw"><table class="vk-t"><thead><tr><th>${L('Tarehe','Date')}</th><th>${L('Mwanachama','Member')}</th><th>${L('Maelezo','Details')}</th><th class="r">${L('Kiasi','Amount')}</th><th></th></tr></thead><tbody>
+  ${list.map(t=>`<tr class="${t.reversed_at?'vk-off':''}"><td>${fmtD(t.paid_on)}</td><td>${esc(mn(t.member_id))}</td><td>${esc(wNote(t))}${t.method?' · '+esc(t.method):''}${t.ref?` <code>${esc(t.ref)}</code>`:''}${t.reversed_at?`<div class="muted sm">${L('Imebatilishwa','Reversed')}: ${esc(t.reverse_reason||'')}</div>`:''}</td><td class="r">${t.reversed_at?'<s>':''}${T(t.amount)}${t.reversed_at?'</s>':''}</td><td class="r">${!t.reversed_at&&(t.kind==='deposit'||t.kind==='adjust')?`<button class="gray sm" onclick="vkWReverseForm('${t.id}')">${L('Batilisha','Reverse')}</button>`:''}</td></tr>`).join('')||`<tr><td colspan="5" class="muted" style="text-align:center;padding:22px">${L('Hakuna bado.','None yet.')}</td></tr>`}
+  </tbody></table></div></div>`;
+}
+window.vkWReverseForm=function(tid){ modal(`<h3>${L('Batilisha mchango','Reverse contribution')}</h3><p class="vk-hint">${L('Rekodi haifutwi; inawekwa alama na haihesabiwi tena.','The record is not deleted; it is marked and no longer counted.')}</p><label for="vkrv">${L('Sababu','Reason')}</label><input id="vkrv" maxlength="200"><div class="vk-act"><button class="gray" onclick="vkClose()">${L('Ghairi','Cancel')}</button><button class="danger" onclick="vkWReverseSave('${tid}')">${L('Batilisha','Reverse')}</button></div>`); };
+window.vkWReverseSave=async function(tid){ if(V.busy) return; const r0=val('vkrv'); if(r0.length<3) return toast(L('Andika sababu.','Enter a reason.')); V.busy=true;
+  try{ const r=await db().from('vk_wtx').update({reversed_at:new Date().toISOString(),reverse_reason:r0}).eq('id',tid).select('*').single(); if(r.error) throw r.error; V.wtx=V.wtx.map(x=>x.id===tid?r.data:x); vkClose(); toast(L('Imebatilishwa.','Reversed.')); }catch(e){ toast(errMsg(e)); }
+  V.busy=false; render(); };
+/* --- export / print (same columns as the group's own sheet) --- */
+function wRows(){ const g=grp(), A=wAgg(); return V.members.slice().sort((a,b)=>(b.active-a.active)||a.name.localeCompare(b.name)).map((m,i)=>{ const a=A[m.id]||{bal:0,dep:0,ded:0,rec:0}, s=wStat(g,a.bal); return {i:i+1,m,a,s,rem:s==='none'?L('HAWANA SIFA','NOT ELIGIBLE'):s==='low'?L('WAONGEZE SALIO','TOP UP'):''}; }); }
+window.vkWExport=async function(){
+  const g=grp(); if(!g) return;
+  try{ await needXlsx(); const head=['NA','NAME','PHONE','POSITION','AMOUNT','USED','REMAIN','RECEIVED','REMARKS','LINK'];
+    const data=wRows().map(r=>[r.i,r.m.name,r.m.phone||'',({member:'MEMBER',chair:'CHAIRPERSON',treasurer:'TREASURER',secretary:'SECRETARY'})[r.m.role]||'MEMBER',r.a.dep,r.a.ded,r.a.bal,r.a.rec||0,r.rem,memLink(r.m)]);
+    const tot=data.reduce((s,r)=>[s[0]+r[4],s[1]+r[5],s[2]+r[6],s[3]+r[7]],[0,0,0,0]); data.push(['','JUMLA / TOTAL','','',tot[0],tot[1],tot[2],tot[3],'','']);
+    const ws=XLSX.utils.aoa_to_sheet([[g.name+' MEMBERS'],head].concat(data)); ws['!cols']=[{wch:5},{wch:28},{wch:14},{wch:12},{wch:10},{wch:10},{wch:10},{wch:11},{wch:16},{wch:60}];
+    const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Members'); XLSX.writeFile(wb,g.name.replace(/[^a-z0-9]+/gi,'_').toUpperCase()+'_'+today()+'.xlsx'); }catch(e){ toast(errMsg(e)); }
+};
+window.vkWPrint=function(){
+  const g=grp(); if(!g) return; const rows=wRows(); const t=rows.reduce((s,r)=>[s[0]+r.a.dep,s[1]+r.a.ded,s[2]+r.a.bal],[0,0,0]);
+  openPrint(g.name,`<h1>${esc(g.name)}</h1><p>${L('Orodha ya wanachama na salio','Members and balances')} · ${fmtD(today())}</p><table><thead><tr><th>NA</th><th>${L('Jina','Name')}</th><th>${L('Simu','Phone')}</th><th class="r">${L('Alichangia','Amount')}</th><th class="r">${L('Makato','Used')}</th><th class="r">${L('Salio','Remain')}</th><th>${L('Maelezo','Remarks')}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.i}</td><td>${esc(r.m.name)}</td><td>${esc(r.m.phone||'')}</td><td class="r">${T(r.a.dep)}</td><td class="r">${T(r.a.ded)}</td><td class="r">${T(r.a.bal)}</td><td>${r.rem}</td></tr>`).join('')}</tbody><tfoot><tr><td></td><td>${L('Jumla','Total')}</td><td></td><td class="r">${T(t[0])}</td><td class="r">${T(t[1])}</td><td class="r">${T(t[2])}</td><td></td></tr></tfoot></table>`);
+};
+
+/* ================= Member's own page: #vkm=<token> ================= */
+const VKM={data:null,state:'',sent:false};
+const ML=(sw,en)=>((window.currentLang?currentLang():'sw')==='en'?en:sw);
+function vkmHost(){ let h=$('vkmPublic'); if(!h){ h=document.createElement('div'); h.id='vkmPublic'; h.className='vkm'; document.body.appendChild(h); } return h; }
+window.vkmHide=function(){ const h=$('vkmPublic'); if(h&&h.style.display!=='none'){ h.style.display='none'; h.innerHTML=''; try{ if(!/(invite|gallery|collection|vkm)=|^#event=|^#tickets|^#tk-/.test(location.hash)&&currentSupabaseUser) document.body.classList.remove('invite-mode'); }catch(e){} } };
+window.loadVkMember=async function(){
+  const m=location.hash.match(/^#vkm=([0-9a-fA-F-]{36})/); if(!m){ vkmHide(); return false; }
+  document.body.classList.add('invite-mode'); ['authScreen','publicRsvp','galleryPage'].forEach(id=>{ const e=$(id); if(e) e.style.display='none'; }); if(window.hideSplash) try{ hideSplash(); }catch(e){}
+  VKM.state='loading'; VKM.token=m[1]; vkmRender();
+  try{ if(!db()&&typeof initSupabaseAuth==='function'){ try{ initSupabaseAuth(); }catch(e){} }
+    const r=await db().rpc('vk_member_view',{p_token:VKM.token}); if(r.error) throw r.error;
+    VKM.data=r.data; VKM.state=r.data?'ready':'missing'; if(r.data) try{ document.title=r.data.group.name+' · SHEREHE HUB'; }catch(e){}
+  }catch(e){ VKM.state='error'; VKM.err=(e&&e.message)||String(e); }
+  vkmRender(); return true;
+};
+const MREL={parent:['mzazi','a parent'],child:['mtoto','a child'],spouse:['mke/mume','a spouse'],sibling:['ndugu','a sibling'],other:['mpendwa','a loved one']};
+function vkmRender(){
+  const h=vkmHost(); h.style.display='block'; const d=VKM.data, Tm=n=>'TZS '+Math.round(Number(n)||0).toLocaleString('en-US');
+  const top=`<div class="vkm-top"><div class="vkm-brand"><img src="/icon-192.png" alt="">SHEREHE <span>HUB</span></div><div class="vkm-lang"><button class="${ML('on','')}" onclick="setLang('sw');vkmRender()">SW</button><button class="${ML('','on')}" onclick="setLang('en');vkmRender()">EN</button></div></div>`;
+  if(VKM.state==='loading'){ h.innerHTML=top+`<div class="vkm-wrap"><div class="vkm-card vkm-c">${ML('Inapakia…','Loading…')}</div></div>`; return; }
+  if(VKM.state!=='ready'){ h.innerHTML=top+`<div class="vkm-wrap"><div class="vkm-card vkm-c"><h2>${ML('Link haipatikani','Link not available')}</h2><p>${ML('Link hii si sahihi au imebadilishwa. Omba link mpya kwa mweka hazina wa kikundi.','This link is not valid or was changed. Ask the group treasurer for a new link.')}</p></div></div>`; return; }
+  const g=d.group, sh=Number(g.share), b=Number(d.balance), st=b<sh?'none':b<Number(g.low)?'low':'ok';
+  const stT={ok:ML('Una sifa','You are eligible'),low:ML('Ongeza salio','Please top up'),none:ML('Huna sifa: ongeza salio','Not eligible: please top up')}[st];
+  const txs=(d.tx||[]).map(t=>{ const a=Number(t.amount); const lbl=t.kind==='deduction'&&t.event?ML('Msiba wa ','Bereavement: ')+esc(t.event.name):(t.kind==='opening'?(a>0?ML('Michango ya awali','Earlier contributions'):ML('Makato ya awali','Earlier deductions')):a>0?ML('Mchango','Contribution'):ML('Marekebisho','Adjustment')); return `<div class="vkm-tx"><div><b>${lbl}</b><span>${fmtD(t.date)}${t.ref?' · '+esc(t.ref):''}</span></div><b class="${a<0?'neg':'pos'}">${a>0?'+':''}${Tm(a)}</b></div>`; }).join('')||`<p class="muted">${ML('Hakuna bado.','None yet.')}</p>`;
+  const pend=(d.pending||[]).map(p=>`<div class="vkm-tx"><div><b>${Tm(p.amount)}</b><span>${fmtD(p.date)} · ${esc(p.ref)}${p.reason?' · '+esc(p.reason):''}</span></div><span class="vkm-pill ${p.status}">${p.status==='pending'?ML('Inasubiri','Waiting'):p.status==='confirmed'?ML('Imethibitishwa','Confirmed'):ML('Imekataliwa','Rejected')}</span></div>`).join('');
+  const evs=(d.events||[]).map(e=>{ const r=MREL[e.relation]||MREL.other; return `<div class="vkm-tx"><div><b>${esc(e.name)}</b><span>${fmtD(e.date)} · ${ML('amefiwa na '+r[0],'lost '+r[1])}</span></div><span>${Tm(e.share)}</span></div>`; }).join('');
+  h.innerHTML=top+`<div class="vkm-wrap">
+   <div class="vkm-card vkm-hero vkm-s-${st}"><p>${esc(g.name)}</p><h1>${esc(d.member.name)}</h1><div class="vkm-bal"><span>${ML('Salio lako','Your balance')}</span><b>${Tm(b)}</b></div><div class="vkm-st">${stT}</div>
+    <div class="vkm-3"><div><span>${ML('Ulichangia','Contributed')}</span><b>${Tm(d.deposits)}</b></div><div><span>${ML('Makato','Deductions')}</span><b>${Tm(d.deductions)}</b></div><div><span>${ML('Ulichopokea','Received')}</span><b>${Tm(d.received)}</b></div></div></div>
+   <div class="vkm-card"><h2>${ML('Changia sasa','Contribute now')}</h2>
+    ${g.pay_info?`<div class="vkm-pay">${esc(g.pay_info)}</div>`:`<p class="muted">${ML('Lipa kwa njia ya kawaida ya kikundi chenu, kisha jaza fomu hii.','Pay through your group\'s usual method, then fill this form.')}</p>`}
+    <p class="muted">${ML('Kila msiba unakatwa','Each bereavement deducts')} ${Tm(sh)}. ${ML('Ili uwe na sifa, salio lako lisishuke chini ya','To stay eligible, keep your balance above')} ${Tm(sh)}${Number(g.low)>sh?ML(' (inashauriwa '+Tm(g.low)+' au zaidi)',' (recommended '+Tm(g.low)+' or more)'):''}.</p>
+    ${VKM.sent?`<div class="vkm-ok">${ML('Asante! Mchango wako umepokelewa na unasubiri kuthibitishwa na mweka hazina.','Thank you! Your contribution was received and is waiting for the treasurer to confirm it.')}</div><button class="vkm-btn ghost" onclick="VKM_again()">${ML('Tuma mchango mwingine','Send another')}</button>`:
+    `<label>${ML('Kiasi ulichotuma (TZS)','Amount you sent (TZS)')}</label><input id="vkm_amt" inputmode="numeric" placeholder="10000">
+    <label>${ML('Njia','Method')}</label><select id="vkm_meth">${['M-Pesa','Tigo Pesa','Airtel Money','HaloPesa','Bank','Cash','Other'].map(x=>`<option>${x}</option>`).join('')}</select>
+    <label>${ML('Namba ya muamala (kwenye SMS ya malipo)','Transaction ID (from the payment SMS)')}</label><input id="vkm_ref" maxlength="40" placeholder="DKKJH3FWEK" style="text-transform:uppercase">
+    <div id="vkm_err" class="vkm-err"></div><button class="vkm-btn" id="vkm_go" onclick="VKM_send()">${ML('Tuma taarifa ya mchango','Send contribution')}</button>`}
+    ${pend?`<h3>${ML('Michango uliyotuma','Contributions you sent')}</h3>${pend}`:''}</div>
+   ${evs?`<div class="vkm-card"><h2>${ML('Misiba ya karibuni','Recent bereavements')}</h2>${evs}</div>`:''}
+   <div class="vkm-card"><h2>${ML('Historia ya akaunti','Account history')}</h2>${txs}</div>
+   <p class="vkm-foot">${ML('Link hii ni yako binafsi. Usiitume kwa mtu mwingine.','This link is personal. Do not share it.')}<br>SHEREHE HUB TZ · sherehehubtz.com</p></div>`;
+}
+window.VKM_again=function(){ VKM.sent=false; vkmRender(); };
+window.VKM_send=async function(){
+  const amt=Number(String(($('vkm_amt')||{}).value||'').replace(/[^0-9]/g,'')), ref=String(($('vkm_ref')||{}).value||'').trim().toUpperCase(), meth=($('vkm_meth')||{}).value||'M-Pesa', err=$('vkm_err'), go=$('vkm_go');
+  const E=t=>{ if(err) err.textContent=t; };
+  if(!(amt>=500)) return E(ML('Andika kiasi (angalau TZS 500).','Enter the amount (at least TZS 500).'));
+  if(!/^[A-Z0-9][A-Z0-9.\-]{3,39}$/.test(ref)) return E(ML('Andika namba ya muamala kama ilivyo kwenye SMS.','Enter the transaction ID as shown in the SMS.'));
+  if(go) go.disabled=true; E('');
+  try{ const r=await db().rpc('vk_member_submit',{p_token:VKM.token,p_amount:amt,p_ref:ref,p_method:meth,p_note:null}); if(r.error) throw r.error;
+    if(!r.data||!r.data.ok){ const k=(r.data||{}).error; if(go) go.disabled=false; return E({duplicate_ref:ML('Namba hii ya muamala imeshatumwa.','This transaction ID was already sent.'),too_many_pending:ML('Una michango mingi inayosubiri. Subiri ithibitishwe.','You have many contributions waiting. Please wait for confirmation.'),rate_limited:ML('Umejaribu mara nyingi. Jaribu baadaye.','Too many attempts. Try later.'),bad_amount:ML('Kiasi si sahihi.','Amount not valid.'),bad_ref:ML('Namba ya muamala si sahihi.','Transaction ID not valid.')}[k]||ML('Imeshindikana. Jaribu tena.','Failed. Try again.')); }
+    VKM.sent=true; const v=await db().rpc('vk_member_view',{p_token:VKM.token}); if(!v.error&&v.data) VKM.data=v.data; vkmRender();
+  }catch(e){ if(go) go.disabled=false; E(ML('Mtandao umekatika. Jaribu tena.','Network problem. Try again.')); }
+};
+window.addEventListener('langchange',()=>{ if(/^#vkm=/.test(location.hash)&&VKM.state) vkmRender(); });
 /* Statements: each member's own summary on WhatsApp + one group summary to paste into the group chat */
 function statementText(g,m){
   const cy=curCycle(), r=cy?rows(cy.id).find(x=>x.m.id===m.id):null, tot=memTotal(m.id);
