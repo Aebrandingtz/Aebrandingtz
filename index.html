@@ -2319,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.80</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.81</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -4542,6 +4542,8 @@ let PROFILE = {name:'',email:'',phone:'',role:'customer'};
 function isActive(view){ const el=$(view); return !!(el && el.classList.contains('active')); }
 function fmtDate(iso,long){
   if(!iso) return '';
+  /* date-only values (e.g. shoot_date "2026-12-06") have no time: show the date only, never a fake 03:00 */
+  if(/^\d{4}-\d{2}-\d{2}$/.test(String(iso))){ const dd=new Date(iso+'T12:00:00'); if(isNaN(dd)) return ''; return dd.toLocaleDateString('en-GB', long?{weekday:'long',day:'numeric',month:'long',year:'numeric'}:{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }
   const d=new Date(iso); if(isNaN(d)) return '';
   return d.toLocaleString('en-GB', long
     ? {weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}
