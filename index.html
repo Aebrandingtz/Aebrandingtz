@@ -2319,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.81</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.82</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -9352,8 +9352,8 @@ window.coUpload=async function(files){
       try{
         const _q=CO_Q[qk]; const {full,thumb}=await coShrink(f,_q.edge,_q.q);
         const id=crypto.randomUUID(), path=`${c.id}/${id}.jpg`, tpath=`${c.id}/${id}_t.jpg`;
-        const a=await supabaseClient.storage.from(CO_BUCKET).upload(path,full.blob,{contentType:'image/jpeg',upsert:false}); if(a.error) throw a.error;
-        const b=await supabaseClient.storage.from(CO_BUCKET).upload(tpath,thumb.blob,{contentType:'image/jpeg',upsert:false}); if(b.error){ await supabaseClient.storage.from(CO_BUCKET).remove([path]); throw b.error; }
+        const a=await supabaseClient.storage.from(CO_BUCKET).upload(path,full.blob,{contentType:'image/jpeg',cacheControl:'31536000',upsert:false}); if(a.error) throw a.error;
+        const b=await supabaseClient.storage.from(CO_BUCKET).upload(tpath,thumb.blob,{contentType:'image/jpeg',cacheControl:'31536000',upsert:false}); if(b.error){ await supabaseClient.storage.from(CO_BUCKET).remove([path]); throw b.error; }
         const url=supabaseClient.storage.from(CO_BUCKET).getPublicUrl(path).data.publicUrl, turl=supabaseClient.storage.from(CO_BUCKET).getPublicUrl(tpath).data.publicUrl;
         const ins=await supabaseClient.from('collection_photos').insert({id,collection_id:c.id,path,url,thumb_url:turl,width:full.w,height:full.h,bytes:full.blob.size}).select('id,path,url,thumb_url,width,height,bytes,created_at').single();
         if(ins.error){ await supabaseClient.storage.from(CO_BUCKET).remove([path,tpath]); throw ins.error; }
@@ -9591,7 +9591,7 @@ window.coPreview=function(){
 window.coClosePreview=function(){ coHidePublic(); CP.preview=false; };
 function cpDate(iso,L){ try{ return new Date(iso+(String(iso).length<=10?'T12:00:00':'')).toLocaleDateString(CO_I18N[L].locale,{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } }
 function coCoverHtml(_,data,d,isPrev){
-  const col=data.collection, L=invLang(), T=CO_I18N[L], img=safeUrl((isPrev?d.cover_url:col.cover_url)||d.cover_url||'');
+  const col=data.collection, L=invLang(), T=CO_I18N[L], img=safeUrl((!isPrev&&typeof cpSmall==='function'&&cpSmall()&&col.cover_thumb)||(isPrev?d.cover_url:col.cover_url)||d.cover_url||'');
   const date=col.shoot_date?cpDate(col.shoot_date,L):'', sub=[data.event&&data.event.name].filter(Boolean).join(' · ');
   const cv=d.cover||'center';
   const imgEl=`<div class="cp-cimg" style="${img?`background-image:url('${E(img)}');`:''}background-position:${d.fx}% ${d.fy}%"${isPrev&&img?` onclick="coFocus(event,this)" title="Click to set the focus"`:''}>${isPrev&&img?`<i class="cp-focus" style="left:${d.fx}%;top:${d.fy}%"></i>`:''}</div>`;
@@ -9675,11 +9675,13 @@ window.cpZip=async function(){
   finally{ if(btn){ btn.disabled=false; btn.innerHTML=old; } }
 };
 /* lightbox + slideshow */
+/* phones and tablets get the 960px copy (saves bandwidth); big screens get the full photo */
+function cpSmall(){ try{ return (window.innerWidth||9999)<=900; }catch(e){ return false; } }
 window.cpOpen=function(k){ if(!CP.list.length) return; CP.i=(k+CP.list.length)%CP.list.length; const lb=$('cpLb'); lb.style.display='flex'; document.body.classList.add('cp-lock'); cpLbDraw(); };
 function cpLbDraw(){
   const lb=$('cpLb'), T=CO_I18N[invLang()], x=CP.list[CP.i]; if(!lb||!x) return;
   const col=CP.data.collection, fav=CP.favs.has(x.p.id), many=CP.list.length>1;
-  lb.innerHTML=`<img src="${E(safeUrl(x.p.url))}" alt="${E(col.title)} ${x.i+1}">
+  lb.innerHTML=`<img src="${E(safeUrl((cpSmall()&&x.p.thumb)||x.p.url))}" alt="${E(col.title)} ${x.i+1}">
     <div class="cp-lb-top"><span>${CP.i+1} / ${CP.list.length}</span><div>
       <button type="button" class="${fav?'on':''}" onclick="cpFav(${x.i})" aria-label="${T.fav}">${fav?'♥':'♡'}</button>
       ${col.allow_download?`<button type="button" onclick="cpDl(${x.i})" aria-label="${T.dl}">${ic('download')}</button>`:''}
