@@ -2319,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.83</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.84</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -2566,7 +2566,7 @@ body.svc-photog #collNavGroup{display:block!important}
   </div>
   <div class="panel" id="msgStatusPanel">
     <div class="panel-heading"><div><h2>Message status</h2><p>See which messages reached your guests, which are still on the way and which failed.</p></div>
-      <div class="toolbar"><select id="msView" onchange="renderMsgStatus()" aria-label="View"><option value="now">Latest status</option><option value="hist">History by day</option></select><input id="msQ" type="search" placeholder="Search guests…" oninput="renderMsgStatus()" aria-label="Search" style="max-width:170px"><select id="msFilter" onchange="renderMsgStatus()" aria-label="Filter"><option value="all">All guests</option><option value="Delivered">Delivered</option><option value="Sent">On its way</option><option value="Failed">Failed</option><option value="Manual">Opened on my phone</option><option value="none">Not sent</option></select><button class="gray" type="button" onclick="loadMsgStatus(true)">Refresh</button></div></div>
+      <div class="toolbar"><select id="msView" onchange="renderMsgStatus()" aria-label="View"><option value="now">Latest status</option><option value="hist">History by day</option></select><input id="msQ" type="search" placeholder="Search guests…" oninput="renderMsgStatus()" aria-label="Search" style="max-width:170px"><select id="msFilter" onchange="renderMsgStatus()" aria-label="Filter"><option value="all">All guests</option><option value="Delivered">Delivered</option><option value="Sent">On its way</option><option value="Failed">Failed</option><option value="Manual">Opened on my phone</option><option value="none">Not sent</option></select><button class="gray" type="button" onclick="loadMsgStatus(true)">Refresh</button><button class="primary" type="button" id="msPdfBtn" onclick="msPdf()"><svg class="i"><use href="#i-download"/></svg>PDF report</button></div></div>
     <div id="msSummary" class="ms-sum"></div>
     <div id="msList"></div>
   </div>
@@ -5428,6 +5428,57 @@ function renderMsgHist(ev,sum,box){
       <div class="table-wrap"><table class="ms-table"><thead><tr><th>${S_('Mgeni','Guest')}</th><th>${S_('Simu','Phone')}</th><th>${S_('Njia','Channel')}</th><th>${S_('Hali','Status')}</th><th>${S_('Saa','Time')}</th><th>${S_('Maelezo','Note')}</th></tr></thead><tbody>${rs.slice(0,400).map(r=>{ const lb=MS_LBL[r.st]||MS_LBL.none, l=r.l; const note=l.status==='Failed'?(l.error_message||''):(l.status==='Manual'?S_('Imefunguliwa kwenye simu yako; mfumo hauoni kama ilitumwa.','Opened on your phone; the system cannot see if it was sent.'):(r.st==='Delivered'&&l.delivered_at?S_('Imefika saa ','Delivered at ')+msTime(l.delivered_at):(r.st==='Sent'?S_('Inasubiri mtandao kuthibitisha.','Waiting for the network to confirm.'):'')));
         return `<tr><td><b>${E(r.g?r.g.name:'—')}</b></td><td>${E(r.g?(r.g.phone||''):'')}</td><td>${E(l.channel||'')}</td><td><span class="ms-badge ms-${lb[0]}">${lb[1]}</span></td><td>${E(msTime(l.created_at))}</td><td class="muted">${E(note)}</td></tr>`; }).join('')}</tbody></table></div></details>`; }).join('');
 }
+
+/* V127.84: SMS delivery report as a PDF (per event): how many reached people, how many did not */
+window.msPdf=async function(){
+  const ev=getEvent(currentEventId); if(!ev) return toast(S_('Chagua tukio kwanza.','Please choose an event first.'));
+  if(!navigator.onLine) return toast(S_('Kutengeneza PDF kunahitaji mtandao.','Creating the PDF needs an internet connection.'));
+  const btn=$('msPdfBtn'), old=btn?btn.innerHTML:''; if(btn){ btn.disabled=true; btn.textContent=S_('Inatayarisha PDF…','Preparing PDF…'); }
+  try{
+    await loadMsgStatus(true); if(__ms.eventId!==ev.id) throw new Error(S_('Hali ya ujumbe haikupakia.','The message status could not be loaded.'));
+    const sms=(__ms.logs||[]).filter(l=>l.channel==='SMS'); /* newest first */
+    const norm=st=>st==='Read'?'Delivered':st==='Pending'?'Sent':st;
+    const latest=new Map(); sms.forEach(l=>{ const k=String(l.guest_id); if(!latest.has(k)) latest.set(k,l); });
+    const rows=ev.guests.map(g=>{ const l=latest.get(String(g.id))||null; return {g,l,st:l?norm(l.status):'none'}; });
+    const K=['Delivered','Failed','Sent','Manual','none'];
+    const LB={Delivered:S_('Imefika','Delivered'),Failed:S_('Haikufika','Not delivered'),Sent:S_('Njiani (inasubiri ripoti)','On its way (awaiting report)'),Manual:S_('Imefunguliwa kwenye simu yako','Opened on my phone'),none:S_('Haijatumwa','Not sent')};
+    const COL={Delivered:[22,128,80],Failed:[185,28,28],Sent:[30,90,200],Manual:[160,100,10],none:[110,118,135]};
+    const cnt=k=>rows.filter(r=>r.st===k).length, total=rows.length, sentTo=total-cnt('none');
+    const msgN=k=>sms.filter(l=>norm(l.status)===k).length;
+    const why=l=>{ if(!l) return ''; const d=String(l.delivery_status||'').toUpperCase(); if(d==='UNDELIVERABLE') return S_('Namba haipatikani / si sahihi','Number unreachable or invalid'); if(d==='REJECTED') return S_('Mtandao umekataa','Rejected by the network'); return l.error_message||''; };
+    const tm=t=>t?msDay(t)+' '+msTime(t):'';
+    const JsPDF=await ctEnsurePdfLib(); const doc=new JsPDF({unit:'pt',format:'a4'});
+    const W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight(), M=40;
+    doc.setFillColor(30,58,138); doc.rect(0,0,W,78,'F'); doc.setTextColor(255,255,255);
+    doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.text(pdfTxt(S_('Ripoti ya SMS (Delivery report)','SMS delivery report')),M,38);
+    doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.text(pdfTxt([ev.name,ev.date?fmtDate(ev.date):''].filter(Boolean).join('  |  ')),M,58);
+    doc.setFontSize(8.5); doc.text(pdfTxt(S_('Imetolewa: ','Generated: ')+tm(new Date().toISOString())),W-M,58,{align:'right'});
+    const gap=8, bw=(W-2*M-gap*4)/5, by=96;
+    K.forEach((k,i)=>{ const x=M+i*(bw+gap); doc.setFillColor(243,245,250); doc.roundedRect(x,by,bw,58,6,6,'F'); doc.setTextColor(100,110,130); doc.setFont('helvetica','normal'); doc.setFontSize(7.5);
+      doc.splitTextToSize(pdfTxt(LB[k]),bw-14).slice(0,2).forEach((t,j)=>doc.text(t,x+7,by+14+j*9)); doc.setTextColor(...COL[k]); doc.setFont('helvetica','bold'); doc.setFontSize(18); doc.text(String(cnt(k)),x+7,by+48); });
+    const pct=sentTo?Math.round(cnt('Delivered')/sentTo*100):0;
+    doc.setTextColor(30,35,50); doc.setFont('helvetica','bold'); doc.setFontSize(10.5);
+    doc.text(pdfTxt(S_(`Wageni ${total}: SMS imewafikia ${cnt('Delivered')}, haijawafikia ${cnt('Failed')}, njiani ${cnt('Sent')}, hawajatumiwa ${cnt('none')}.`,`${total} guests: SMS reached ${cnt('Delivered')}, did not reach ${cnt('Failed')}, on its way ${cnt('Sent')}, not sent ${cnt('none')}.`)),M,by+80);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(100,110,130);
+    doc.text(pdfTxt(S_(`Kati ya waliotumiwa (${sentTo}), ${pct}% SMS zimefika. Jumla ya SMS zote zilizotumwa: ${sms.length} (imefika ${msgN('Delivered')}, haikufika ${msgN('Failed')}, njiani ${msgN('Sent')}, simu yako ${msgN('Manual')}).`,`Of the guests sent to (${sentTo}), ${pct}% received the SMS. All SMS sent: ${sms.length} (delivered ${msgN('Delivered')}, failed ${msgN('Failed')}, on its way ${msgN('Sent')}, phone ${msgN('Manual')}).`)),M,by+96,{maxWidth:W-2*M});
+    let y=by+122;
+    const ord={Failed:0,Sent:1,Manual:2,none:3,Delivered:4};
+    const list=rows.slice().sort((a,b)=>(ord[a.st]-ord[b.st])||String(a.g.name||'').localeCompare(String(b.g.name||'')));
+    doc.autoTable({ startY:y, margin:{left:M,right:M,bottom:44}, theme:'striped',
+      head:[['#',S_('Mgeni','Guest'),S_('Simu','Phone'),S_('Hali ya SMS','SMS status'),S_('Saa','Time'),S_('Maelezo','Note')]],
+      body:list.map((r,i)=>[i+1,pdfTxt(r.g.name),pdfTxt(r.g.phone||''),pdfTxt(LB[r.st]),pdfTxt(r.l?tm(r.l.delivered_at||r.l.created_at):''),pdfTxt(r.st==='Failed'?why(r.l):'')]),
+      styles:{font:'helvetica',fontSize:8.5,cellPadding:4,textColor:[30,35,50]}, headStyles:{fillColor:[30,58,138],textColor:255,fontStyle:'bold'}, alternateRowStyles:{fillColor:[248,249,252]},
+      columnStyles:{0:{cellWidth:22,halign:'center'},2:{cellWidth:78},3:{cellWidth:92},4:{cellWidth:72}},
+      didParseCell:d=>{ if(d.section==='body'&&d.column.index===3){ const k=list[d.row.index]&&list[d.row.index].st; if(k&&COL[k]){ d.cell.styles.textColor=COL[k]; d.cell.styles.fontStyle='bold'; } } } });
+    y=doc.lastAutoTable.finalY+18; if(y>H-70){ doc.addPage(); y=60; }
+    doc.setFontSize(8); doc.setTextColor(100,110,130); doc.setFont('helvetica','normal');
+    doc.text(doc.splitTextToSize(pdfTxt(S_('"Imefika" imethibitishwa na ripoti ya mtandao. "Njiani" bado inasubiri ripoti (huchelewa angalau dakika 5). "Imefunguliwa kwenye simu yako" ilitumwa kwa SMS ya simu yako, hivyo mfumo hauwezi kujua kama imefika.','"Delivered" is confirmed by the network report. "On its way" is still waiting for the report (it takes at least 5 minutes). "Opened on my phone" was sent from your own phone, so the system cannot tell whether it arrived.')),W-2*M),M,y);
+    const pages=doc.internal.getNumberOfPages(); for(let i=1;i<=pages;i++){ doc.setPage(i); doc.setFontSize(8); doc.setTextColor(140,148,165); doc.text('SHEREHE HUB  |  sherehehubtz.com',M,H-22); doc.text(`${i} / ${pages}`,W-M,H-22,{align:'right'}); }
+    doc.save(((ev.name||'event').replace(/[^a-z0-9]+/gi,'-'))+'-SMS-delivery-report.pdf');
+    toast(S_('Ripoti ya PDF imepakuliwa.','PDF report downloaded.'));
+  }catch(e){ toast(S_('Imeshindikana: ','Failed: ')+(e.message||e)); }
+  finally{ if(btn){ btn.disabled=false; btn.innerHTML=old; } }
+};
 window.msDayToggle=function(){ window.__msOpen=[...document.querySelectorAll('#msList details.ms-day[open]')].map(d=>d.dataset.d); };
 window.msHistCsv=function(){
   const ev=getEvent(currentEventId); if(!ev) return; const rows=msHistLogs(ev); const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
