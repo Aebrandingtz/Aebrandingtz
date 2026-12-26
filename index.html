@@ -2319,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.82</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.83</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -2765,6 +2765,10 @@ body.svc-photog #collNavGroup{display:block!important}
   <div class="panel">
     <div class="panel-heading"><div><h2>Customers</h2><p>Registered users.</p></div></div>
     <div id="adminCustomers"></div>
+  </div>
+  <div class="panel" id="adminTeamPanel">
+    <div class="panel-heading"><div><h2>Administrators</h2><p>People who run the whole system with you. An administrator can do everything you do: customers, services, payments, packages, events, collections and the Studio.</p></div></div>
+    <div id="adminTeam"></div>
   </div>
   <div class="panel" id="adminSvcPanel">
     <div class="panel-heading"><div><h2>Services and prices</h2><p>What each service costs, and how customers pay. Customers pay by M-Pesa; you then activate them from their View window.</p></div></div>
@@ -7184,7 +7188,7 @@ window.loadAdminData = async function(force){
   try{
     const [events,profiles,guests]=await Promise.all([
       fetchAll(()=>supabaseClient.from('events').select('id,owner_id,event_name,event_type,event_date,venue,created_at,package_id,guest_limit,limit_mode').order('created_at',{ascending:false})),
-      fetchAll(()=>supabaseClient.from('profiles').select('id,full_name,email,phone,role,created_at').order('created_at',{ascending:false})),
+      fetchAll(()=>supabaseClient.from('profiles').select('id,full_name,email,phone,role,is_owner,created_at').order('created_at',{ascending:false})),
       fetchAll(()=>supabaseClient.from('guests').select('id,event_id,rsvp_status,checked_in,sent_whatsapp,sent_sms').order('id'))
     ]);
     let subs=[]; try{ subs=await fetchAll(()=>supabaseClient.from('photographer_subscriptions').select('email,active_until,note,updated_at').order('active_until',{ascending:false})); }catch(e){ subs=null; }
@@ -7193,6 +7197,43 @@ window.loadAdminData = async function(force){
     let reqs=[]; try{ const r=await supabaseClient.from('package_requests').select('*').order('created_at',{ascending:false}).limit(300); if(!r.error) reqs=r.data||[]; }catch(e){}
     window.__admin={events,profiles,guests,subs,ov,pkgs,reqs,at:Date.now()}; renderAdmin();
   }catch(e){ $('adminTable').innerHTML=emptyState('Data could not be loaded',String(e.message||e)); }
+};
+/* ---------- Administrators (V127.83): the owner adds people who run the whole system ---------- */
+window.__adTeam=null;
+window.loadAdminTeam=async function(){
+  const box=$('adminTeam'); if(!box||!isAdmin||!supabaseClient) return;
+  try{ const r=await supabaseClient.rpc('admin_list'); if(r.error) throw r.error; window.__adTeam=r.data||[]; }
+  catch(e){ box.innerHTML=`<div class="hint-box">${ic('alert')}<span>Administrators could not be loaded: ${E(e.message||String(e))}</span></div>`; return; }
+  renderAdminTeam();
+};
+function adIsOwner(){ const me=currentSupabaseUser&&currentSupabaseUser.id; return !!(window.__adTeam||[]).find(a=>a.id===me&&a.is_owner); }
+window.renderAdminTeam=function(){
+  const box=$('adminTeam'); if(!box) return; const list=window.__adTeam||[], own=adIsOwner(), me=currentSupabaseUser&&currentSupabaseUser.id;
+  const rows=list.map(a=>`<tr><td><span class="cell-name">${E(a.full_name||'—')}</span><span class="cell-sub">${E(a.email||'')}</span></td><td>${E(a.phone||'—')}</td><td>${a.is_owner?'<span class="status ok">Owner</span>':'<span class="status ok">Administrator</span>'}${a.id===me?' <span class="tag">You</span>':''}</td><td class="r">${own&&!a.is_owner?`<button class="gray sm" onclick="adTeamRevoke('${E(a.id)}')">${ic('x')}Remove</button>`:''}</td></tr>`).join('');
+  const add=own?`<div class="toolbar"><input id="adTeamEmail" type="email" placeholder="Email of their SHEREHE HUB account" aria-label="Administrator email" style="max-width:320px" onkeydown="if(event.key==='Enter')adTeamAdd()"><button class="primary" type="button" id="adTeamBtn" onclick="adTeamAdd()">${ic('plus')}Add administrator</button></div>
+    <p class="muted" style="margin:0 0 12px">They must first create a SHEREHE HUB account with this email. Only you, the owner, can add or remove administrators.</p>`
+    :`<p class="muted" style="margin:0 0 12px">Only the owner can add or remove administrators.</p>`;
+  box.innerHTML=add+(list.length?`<div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Role</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:emptyState('No administrators',''));
+};
+window.adTeamAdd=async function(){
+  const inp=$('adTeamEmail'), em=(inp&&inp.value||'').trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast('Type a valid email.');
+  if(!(await confirmDialog({title:'Make this person an administrator?',text:`<b>${E(em)}</b><br><span>They will be able to do everything you do in the whole system: see all customers, activate services and payments, change prices and packages. Add only someone you trust.</span>`,ok:'Make administrator',tone:'primary',icon:'shield'}))) return;
+  const b=$('adTeamBtn'); if(b) b.disabled=true;
+  try{
+    const r=await supabaseClient.rpc('admin_grant',{p_email:em}); if(r.error) throw r.error; const d=r.data||{};
+    if(!d.ok){ toast(d.error==='no_account'?'No account uses this email. Ask them to sign up first.':d.error==='already_admin'?'This person is already an administrator.':'Could not add the administrator.'); return; }
+    toast('Administrator added.'); if(inp) inp.value='';
+    await loadAdminTeam(); if(window.loadAdminData) loadAdminData(true);
+  }catch(e){ toast(/owner_only/.test(e.message||'')?'Only the owner can add administrators.':'Failed: '+(e.message||e)); }
+  finally{ if(b) b.disabled=false; }
+};
+window.adTeamRevoke=async function(id){
+  const a=(window.__adTeam||[]).find(x=>x.id===id); if(!a) return;
+  if(!(await confirmDialog({title:'Remove this administrator?',text:`<b>${E(a.full_name||a.email||'')}</b><br><span>They keep their account and their own work, but lose administrator rights at once.</span>`,ok:'Remove',tone:'danger'}))) return;
+  try{ const r=await supabaseClient.rpc('admin_revoke',{p_user:id}); if(r.error) throw r.error; if(!(r.data&&r.data.ok)){ toast('Could not remove this administrator.'); return; }
+    toast('Administrator removed.'); await loadAdminTeam(); if(window.loadAdminData) loadAdminData(true);
+  }catch(e){ toast('Failed: '+(e.message||e)); }
 };
 window.renderAdmin = function(){
   const d=window.__admin; if(!d||!isAdmin){ return; }
@@ -7215,9 +7256,9 @@ window.renderAdmin = function(){
     if(o.pay_notice) k.push('<span class="tag gold">Says paid</span>');
     if(o.blocked) k.push('<span class="tag" style="background:#fde8e8;color:#b42318">Removed</span>');
     return k.length&&!(k.length===1&&p.role==='admin'&&!evByOwner[p.id])?k.join(' '):(p.role==='admin'?k.join(' '):'<span class="status idle">Just signed up</span>'); };
-  const rev=p=>{ if(p.role==='admin') return '<span class="status ok">Owner</span>'; const o=ov[p.id]; if(!o) return '—'; const r=o.review; return r==='approved'?'<span class="status ok">Approved</span>':r==='watch'?'<span class="status warn">Watch</span>':'<span class="status idle">Not reviewed</span>'; };
+  const rev=p=>{ if(p.role==='admin') return p.is_owner?'<span class="status ok">Owner</span>':'<span class="status ok">Administrator</span>'; const o=ov[p.id]; if(!o) return '—'; const r=o.review; return r==='approved'?'<span class="status ok">Approved</span>':r==='watch'?'<span class="status warn">Watch</span>':'<span class="status idle">Not reviewed</span>'; };
   $('adminCustomers').innerHTML = d.profiles.length ? `<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Account type</th><th>Email</th><th>Last seen</th><th>Events</th><th>Guests</th><th>Joined</th><th>Review</th><th></th></tr></thead><tbody>${d.profiles.map(p=>{ const o=ov[p.id]||{}; return `<tr><td><div class="guest-cell"><span class="avatar">${E(initials(p.full_name||p.email))}</span><div style="min-width:0"><span class="cell-name">${E(p.full_name||'(no name)')}</span><span class="cell-sub">${E(p.email||'')}</span></div></div></td><td>${E(p.phone||'—')}</td><td>${kinds(p)}</td><td>${d.ov?(o.confirmed?'<span class="status ok">Verified</span>':'<span class="status warn">Not verified</span>'):'—'}</td><td>${d.ov?E(ago(o.last_sign_in)):'—'}</td><td>${evByOwner[p.id]||0}</td><td>${gByOwner[p.id]||0}</td><td>${p.created_at?new Date(p.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''}</td><td>${rev(p)}</td><td style="white-space:nowrap"><button class="gray" onclick="admCustView(${jq(p.id)})">View</button>${p.role==='admin'?'':` <button class="gray" title="Delete for good" onclick="admMemberDelete(${jq(p.id)},${jq(p.full_name||p.email||'this member')},${jq(p.email||'')})">Delete</button>`}</td></tr>`; }).join('')}</tbody></table></div>${d.ov?'':'<div class="help">Account details could not be loaded. Run the V118 SQL in Supabase.</div>'}` : emptyState('No customers yet','');
-  renderAdminSubs(); if(window.renderAdminSvc) renderAdminSvc();
+  renderAdminSubs(); if(window.renderAdminSvc) renderAdminSvc(); if(window.loadAdminTeam) loadAdminTeam();
   $('adminTable').innerHTML = d.events.length ? `<div class="table-wrap"><table><thead><tr><th>Event</th><th>Organiser</th><th>Date</th><th>Guests</th><th>Invited</th><th>Attending</th><th>Arrived</th></tr></thead><tbody>${d.events.map(e=>{ const x=byEvent[e.id]||{n:0,sent:0,yes:0,in:0}, o=owner[e.owner_id]; return `<tr><td><span class="cell-name">${E(e.event_name)}</span><span class="cell-sub">${E(e.event_type||'')}</span></td><td><span class="cell-name">${E(o?.full_name||'—')}</span><span class="cell-sub">${E(o?.email||'')}</span></td><td>${e.event_date?E(fmtDate(e.event_date)):'—'}</td><td>${x.n}</td><td><div class="progress" title="${pct(x.sent,x.n)}%"><i style="width:${pct(x.sent,x.n)}%"></i></div></td><td>${x.yes}</td><td>${x.in}</td></tr>`; }).join('')}</tbody></table></div>` : emptyState('No events yet','');
 };
 
@@ -15003,6 +15044,29 @@ window.SW_EXACT = {
 "Add the details, poster and guests. The system will generate QR cards and help you send invitations.":"Weka maelezo, poster na wageni. Mfumo utatengeneza kadi za QR na kukusaidia kutuma mialiko.",
 "Admin":"Msimamizi",
 "Admin Console":"Dashibodi ya Msimamizi",
+"Administrators":"Wasimamizi",
+"People who run the whole system with you. An administrator can do everything you do: customers, services, payments, packages, events, collections and the Studio.":"Watu wanaoendesha mfumo mzima pamoja nawe. Msimamizi anaweza kufanya kila unachofanya: wateja, huduma, malipo, vifurushi, matukio, collections na Studio.",
+"Email of their SHEREHE HUB account":"Barua pepe ya akaunti yake ya SHEREHE HUB",
+"Administrator email":"Barua pepe ya msimamizi",
+"Add administrator":"Ongeza msimamizi",
+"They must first create a SHEREHE HUB account with this email. Only you, the owner, can add or remove administrators.":"Lazima kwanza afungue akaunti ya SHEREHE HUB kwa barua pepe hii. Ni wewe tu, mmiliki, unayeweza kuongeza au kuondoa wasimamizi.",
+"Only the owner can add or remove administrators.":"Ni mmiliki tu anayeweza kuongeza au kuondoa wasimamizi.",
+"Owner":"Mmiliki",
+"You":"Wewe",
+"No administrators":"Hakuna wasimamizi",
+"Type a valid email.":"Andika barua pepe sahihi.",
+"Make this person an administrator?":"Kumfanya mtu huyu kuwa msimamizi?",
+"They will be able to do everything you do in the whole system: see all customers, activate services and payments, change prices and packages. Add only someone you trust.":"Ataweza kufanya kila kitu unachofanya kwenye mfumo mzima: kuona wateja wote, kuwasha huduma na malipo, kubadilisha bei na vifurushi. Ongeza mtu unayemwamini tu.",
+"Make administrator":"Mfanye msimamizi",
+"No account uses this email. Ask them to sign up first.":"Hakuna akaunti yenye barua pepe hii. Mwombe ajisajili kwanza.",
+"This person is already an administrator.":"Mtu huyu tayari ni msimamizi.",
+"Could not add the administrator.":"Imeshindikana kumwongeza msimamizi.",
+"Administrator added.":"Msimamizi ameongezwa.",
+"Only the owner can add administrators.":"Ni mmiliki tu anayeweza kuongeza wasimamizi.",
+"Remove this administrator?":"Kumwondoa msimamizi huyu?",
+"They keep their account and their own work, but lose administrator rights at once.":"Anabaki na akaunti yake na kazi zake, lakini anapoteza mamlaka ya msimamizi papo hapo.",
+"Could not remove this administrator.":"Imeshindikana kumwondoa msimamizi huyu.",
+"Administrator removed.":"Msimamizi ameondolewa.",
 "Administration":"Usimamizi",
 "Administrator":"Msimamizi",
 "NextSMS. Requires NEXTSMS_API_TOKEN and NEXTSMS_SENDER in the Edge Function secrets.":"NextSMS. Inahitaji NEXTSMS_API_TOKEN na NEXTSMS_SENDER kwenye siri za Edge Function.",
