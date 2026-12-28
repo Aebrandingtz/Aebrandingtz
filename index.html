@@ -2319,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.84</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.85</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -5870,9 +5870,26 @@ window.sendBulkMessages = async function(){
     if(window.__offlineMode||!navigator.onLine) return toast('Contribution messages need an internet connection.');
     CT.loaded=false; if(!(await ctEnsure(ev.id))) return toast('Contributions could not be loaded. Please try again.');
   }
-  const list=audienceList(ev).filter(g=>normalizeTzPhone(g.phone).replace(/\D/g,'').length>=9);
+  let list=audienceList(ev).filter(g=>normalizeTzPhone(g.phone).replace(/\D/g,'').length>=9);
   if(!list.length) return toast(isCtAud()?'No contributors with valid phone numbers match this selection.':'No guests with valid phone numbers match this selection.');
   if(!isCtAud()) await syncGuestCodes(ev);
+  /* V127.85: an SMS the network refused is charged again on every resend. Guests whose SMS already failed on the
+     network are skipped (after 2 failures always) and get a free WhatsApp button instead. */
+  let smsSkip=[];
+  if(channel==='sms'&&!isCtAud()){
+    try{ if(__ms.eventId!==ev.id||Date.now()-__ms.at>8000) await loadMsgStatus(true); }catch(e){}
+    const nf=smsNetFails(ev.id);
+    const once=list.filter(g=>(nf.get(String(g.id))||0)===1), twice=list.filter(g=>(nf.get(String(g.id))||0)>=2);
+    smsSkip=twice.slice();
+    if(once.length){
+      const skipOnce=await confirmDialog({title:S_(`SMS ilishindwa awali kwa wageni ${once.length}`,`The SMS already failed for ${once.length} guests`),
+        text:S_('Kila SMS inayotumwa upya inatozwa tena na mtandao kama SMS mpya, hata isipofika. Tunapendekeza uwarukie hawa na uwatumie kwa <b>WhatsApp</b> (bure), kitufe kitatokea kwa kila mmoja.','Every resent SMS is charged again by the network as a new SMS, even if it does not arrive. We suggest skipping these guests and sending to them by <b>WhatsApp</b> (free); a button will appear for each one.')+(twice.length?'<br><br>'+S_(`Wageni ${twice.length} ambao SMS imeshindwa mara 2 au zaidi wataruka moja kwa moja.`,`${twice.length} guests whose SMS failed 2 or more times are skipped automatically.`):''),
+        ok:S_('Waruke, nitatumia WhatsApp','Skip them, use WhatsApp'),cancel:S_('Rudia SMS (itatozwa tena)','Resend SMS (charged again)'),tone:'primary',icon:'whatsapp'});
+      if(skipOnce) smsSkip=smsSkip.concat(once);
+    }
+    if(smsSkip.length){ const sk=new Set(smsSkip.map(g=>String(g.id))); list=list.filter(g=>!sk.has(String(g.id))); }
+    if(!list.length){ $('messageResults').innerHTML=smsSkipHtml(smsSkip,nf); return toast(S_('Hakuna SMS iliyotumwa: wote waliobaki ni wa kutumiwa kwa WhatsApp.','No SMS sent: everyone left should get WhatsApp instead.')); }
+  }
   const tpl=$('bulkMessage').value.trim()||buildBulkTemplate(ev);
   const ok=await confirmDialog({title:window.__scMode?'Send cards?':isCtAud()?'Send contribution messages?':['arrived','absent'].includes($('messageAudience')?.value)?'Send thank-you messages?':'Send invitations?',text:`The message will be sent to <b>${list.length}</b> ${isCtAud()?'contributors':'guests'} via <b>${label}</b>.`,ok:'Send now',tone:'primary',icon:'send'});
   if(!ok) return;
@@ -5899,8 +5916,21 @@ window.sendBulkMessages = async function(){
       <div class="queue">${pending.map(g=>`<div class="queue-item"><div class="who"><b>${E(g.name)}</b><span>${E(g.phone)}</span>${whyBy[g.id]?`<span style="color:#b45309;font-size:12px">${E(whyBy[g.id])}</span>`:''}</div><button class="${channel==='whatsapp'?'green':'primary'} sm" onclick="manualSend('${channel}','${g.id}',this)">${ic(channel==='whatsapp'?'whatsapp':'message')}Open ${label}</button></div>`).join('')}</div>`;
     if(sentOk&&!isCtAud()) html+=`<div class="help" style="margin-top:8px">To try again only for the people it did not reach, choose <b>Not sent yet</b> in Recipients and send again.</div>`;
   }else progress.textContent=`Done: ${sentOk} sent.`;
+  if(smsSkip&&smsSkip.length) html+=smsSkipHtml(smsSkip,smsNetFails(ev.id));
   results.innerHTML=html;
 };
+/* network failures (charged) per guest since their last delivered SMS; NextSMS-side rejections are not charged and not counted */
+function smsNetFails(eventId){
+  const m=new Map(), done=new Set(); if(!window.__ms||__ms.eventId!==eventId) return m;
+  (__ms.logs||[]).forEach(l=>{ if(l.channel!=='SMS') return; const k=String(l.guest_id); if(done.has(k)) return;
+    if(l.status==='Delivered'||l.status==='Read'){ done.add(k); return; }
+    if(l.status==='Failed'&&(/UNDELIVERABLE|REJECTED|EXPIRED/i.test(String(l.delivery_status||''))||/^Network:/i.test(String(l.error_message||'')))) m.set(k,(m.get(k)||0)+1); });
+  return m;
+}
+function smsSkipHtml(list,nf){
+  return `<div class="result-note warn" style="margin-top:10px">${ic('whatsapp')} ${S_(`SMS haikutumwa tena kwa wageni ${list.length} kwa sababu ilishindwa kwenye mtandao (ingetozwa tena). Bofya <b>Fungua WhatsApp</b> kwa kila mmoja: ujumbe umeshaandikwa, unabonyeza Tuma tu.`,`The SMS was not resent to ${list.length} guests because it failed on the network (it would be charged again). Click <b>Open WhatsApp</b> for each one: the message is pre-written, you only press Send.`)}</div>
+    <div class="queue">${list.map(g=>`<div class="queue-item"><div class="who"><b>${E(g.name)}</b><span>${E(g.phone)}</span><span style="color:#b45309;font-size:12px">${S_('SMS imeshindwa mara ','SMS failed ')}${nf.get(String(g.id))||1}${S_('',' time(s)')}</span></div><button class="green sm" onclick="manualSend('whatsapp','${g.id}',this)">${ic('whatsapp')}${S_('Fungua WhatsApp','Open WhatsApp')}</button></div>`).join('')}</div>`;
+}
 
 /* ---------- contributions: pledges, payments, balances ---------- */
 const money = n => 'TZS '+Math.round(Number(n||0)).toLocaleString('en-US');
