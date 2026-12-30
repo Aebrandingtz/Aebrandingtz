@@ -2319,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.88</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.89</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -2551,7 +2551,7 @@ body.svc-photog #collNavGroup{display:block!important}
   </div>
   <div class="panel">
     <div class="channel-pick">
-      <div class="field"><label for="messageChannel">Channel</label><select id="messageChannel" onchange="renderMessagingHelp()"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option></select></div>
+      <div class="field"><label for="messageChannel">Channel</label><select id="messageChannel" onchange="msgChannelChanged()"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option></select></div>
       <div class="field"><label for="messageAudience">Recipients</label><select id="messageAudience" onchange="onAudienceChange()"><option value="pending">Not sent yet (includes those it did not reach)</option><option value="sms_unsent">SMS did not go through / not sent by SMS</option><option value="wa_unsent">Not sent by WhatsApp</option><option value="noreply">Invited, no reply yet (reminder)</option><option value="attending">Said Yes, not arrived yet (event-day reminder)</option><option value="all">All guests</option><option value="arrived">Guests who arrived (thank-you)</option><option value="absent">Invited but did not arrive (thank-you)</option><optgroup label="Contributors"><option value="ct_owing">Contributors who still owe (reminder)</option><option value="ct_overdue">Contributors past their due date (reminder)</option><option value="ct_all">All contributors (statement)</option><option value="ct_partial">Paid part, balance remaining (progress)</option><option value="ct_nopay">Pledged but not paid yet (gentle reminder)</option><option value="ct_final">Final call before the event (balance due)</option><option value="ct_thanks">Everyone who gave (thank-you)</option><option value="ct_cleared">Contributors fully paid (thank-you)</option></optgroup></select></div>
       <div class="field" id="ctToneBox" style="display:none"><label for="ctTone">Message style</label><select id="ctTone" onchange="onCtToneChange()"><option value="friendly">Friendly</option><option value="formal">Formal</option><option value="short">Short (saves SMS)</option></select></div>
     </div>
@@ -5662,8 +5662,12 @@ window.buildBulkTemplate = function(ev){
   if(aud==='absent') return 'Habari {{name}}, tulikukumbuka kwenye {{event}}. Asante kwa kuwa sehemu ya wapendwa wetu.'+photosLine;
   const dl = ev && ev.rsvpDeadline, tail = '\n\nUkumbi: {{venue}}'+(ev && ev.maps ? '\n{{map}}' : '');
   if(aud==='attending') return 'Habari {{name}}, tunakukumbusha kuhusu {{event}}.\nTarehe: {{date}}\n\nTunakusubiri! Leta kadi yako ya QR ili uingie kwa haraka:\n{{link}}\nNamba yako ya mlangoni: {{code}}'+tail;
-  if(aud==='noreply') return 'Habari {{name}}, tunakukumbusha mwaliko wako wa {{event}}.\nTarehe: {{date}}\n\nBado hatujapata jibu lako.'+(dl?' Tafadhali jibu kabla ya {{deadline}} hapa:':' Tafadhali thibitisha kuhudhuria hapa:')+'\n{{link}}\nNamba yako ya mlangoni: {{code}}'+tail;
-  return 'Habari {{name}}, tunafurahi kukukaribisha kwenye {{event}}.\nTarehe: {{date}}\n\nTafadhali fungua mwaliko wako (kadi {{card_type}}) na uthibitishe kuhudhuria'+(dl?' kabla ya {{deadline}}':'')+':\n{{link}}\nNamba yako ya mlangoni: {{code}}'+tail;
+  /* V127.89: short invitation (the card picture carries the details) + one-tap Nitafika / Sitafika links.
+     WhatsApp gets bold and emoji; SMS stays plain (emoji would make every SMS cost more). */
+  const wa=(window.__tplCh||$('messageChannel')?.value||'whatsapp')==='whatsapp', B=t=>wa?'*'+t+'*':t;
+  const yesNo=wa?'\u2705 Nitafika: {{yes}}\n\u274C Sitafika: {{no}}':'Nitafika: {{yes}}\nSitafika: {{no}}';
+  if(aud==='noreply') return 'Habari '+B('{{name}}')+', tunakukumbusha mwaliko wako wa '+B('{{event}}')+'.\nBado hatujapata jibu lako'+(dl?' (jibu kabla ya {{deadline}})':'')+'.\n\nKadi yako:\n{{link}}\n\nThibitisha kwa kubofya mara moja:\n'+yesNo+'\n\nCode yako: '+B('{{code}}');
+  return 'Habari '+B('{{name}}')+(wa?' \u{1F389}':'')+'\nUnakaribishwa kwenye '+B('{{event}}')+'.\n\nKadi yako ya mwaliko (yenye QR ya mlangoni):\n{{link}}\n\nThibitisha kwa kubofya mara moja'+(dl?' (kabla ya {{deadline}})':'')+':\n'+yesNo+'\n\nCode yako: '+B('{{code}}');
 };
 function daySw(iso){ const d=new Date(iso); if(isNaN(d)) return ''; try{ return d.toLocaleDateString('sw-TZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(e){ return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); } }
 function timeSw(iso){ const d=new Date(iso); if(isNaN(d)) return ''; const p=n=>String(n).padStart(2,'0'); return p(d.getHours())+':'+p(d.getMinutes()); }
@@ -5722,6 +5726,7 @@ function ctAudience(ev,a){
   if(!(CT.loaded&&CT.eventId===ev.id)) return [];
   return ctPeople().filter(x=>a==='ct_overdue'?x.overdue:a==='ct_owing'||a==='ct_final'?x.left>0:a==='ct_partial'?(x.paid>0&&x.left>0):a==='ct_nopay'?(x.pledged>0&&x.paid<=0):a==='ct_thanks'?x.paid>0:a==='ct_cleared'?(x.pledged>0&&x.left===0):true).map(ctPseudo);
 }
+window.msgChannelChanged=function(){ const m=$('bulkMessage'), ev=getEvent(currentEventId); if(m&&ev&&!m.dataset.dirty&&!isCtAud()) m.value=buildBulkTemplate(ev); renderMessagingHelp(); };
 window.buildGuestMessage = function(ev,g){ return fillTemplate(buildBulkTemplate(ev),ev,g); };
 function audienceList(ev){ sortGuests();
   const a=$('messageAudience')?.value||'pending';
@@ -5835,7 +5840,8 @@ async function sendOne(channel,gid){
   const phone=normalizeTzPhone(g.phone);
   if(phone.replace(/\D/g,'').length<9){ toast('This guest does not have a valid phone number.'); return; }
   if(!g.code) await syncGuestCodes(ev);
-  const message=buildGuestMessage(ev,g), label=channel==='whatsapp'?'WhatsApp':'SMS';
+  window.__tplCh=channel; let message; try{ message=buildGuestMessage(ev,g); } finally{ window.__tplCh=null; }
+  const label=channel==='whatsapp'?'WhatsApp':'SMS';
   if(message.includes('/i/')) await ogCardUp(ev,g);
   if((window.__apiOffCh||{})[channel]){ let sh='na'; if(channel==='whatsapp') sh=await waShareCard(ev,g,message); if(sh==='cancel') return; if(sh==='na'){ copyMsgSafe(message,channel); openLink(manualLink(channel,phone,message),channel); } markSent(g,channel); logGuestMessage(ev,g,label,message,'Manual'); doRefresh(); toast(label+' opened for '+g.name+'.'); return; }
   toast('Sending '+label+' to '+g.name+'…');
