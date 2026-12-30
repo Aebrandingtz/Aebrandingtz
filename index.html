@@ -2319,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.89</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.90</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -5665,9 +5665,9 @@ window.buildBulkTemplate = function(ev){
   /* V127.89: short invitation (the card picture carries the details) + one-tap Nitafika / Sitafika links.
      WhatsApp gets bold and emoji; SMS stays plain (emoji would make every SMS cost more). */
   const wa=(window.__tplCh||$('messageChannel')?.value||'whatsapp')==='whatsapp', B=t=>wa?'*'+t+'*':t;
-  const yesNo=wa?'\u2705 Nitafika: {{yes}}\n\u274C Sitafika: {{no}}':'Nitafika: {{yes}}\nSitafika: {{no}}';
-  if(aud==='noreply') return 'Habari '+B('{{name}}')+', tunakukumbusha mwaliko wako wa '+B('{{event}}')+'.\nBado hatujapata jibu lako'+(dl?' (jibu kabla ya {{deadline}})':'')+'.\n\nKadi yako:\n{{link}}\n\nThibitisha kwa kubofya mara moja:\n'+yesNo+'\n\nCode yako: '+B('{{code}}');
-  return 'Habari '+B('{{name}}')+(wa?' \u{1F389}':'')+'\nUnakaribishwa kwenye '+B('{{event}}')+'.\n\nKadi yako ya mwaliko (yenye QR ya mlangoni):\n{{link}}\n\nThibitisha kwa kubofya mara moja'+(dl?' (kabla ya {{deadline}})':'')+':\n'+yesNo+'\n\nCode yako: '+B('{{code}}');
+  /* V127.90: as short as possible: name, event and ONE link to the guest's card page (card, QR and the Nitafika / Sitafika buttons). No emoji. */
+  if(aud==='noreply') return 'Habari '+B('{{name}}')+',\nTunakukumbusha mwaliko wa '+B('{{event}}')+'. Bado hatujapata jibu lako.\n\nThibitisha kwa kubofya hapa'+(dl?' (kabla ya {{deadline}})':'')+':\n{{link}}';
+  return 'Habari '+B('{{name}}')+',\nUnakaribishwa kwenye '+B('{{event}}')+'.\n\nThibitisha kwa kubofya hapa'+(dl?' (kabla ya {{deadline}})':'')+':\n{{link}}';
 };
 function daySw(iso){ const d=new Date(iso); if(isNaN(d)) return ''; try{ return d.toLocaleDateString('sw-TZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(e){ return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); } }
 function timeSw(iso){ const d=new Date(iso); if(isNaN(d)) return ''; const p=n=>String(n).padStart(2,'0'); return p(d.getHours())+':'+p(d.getMinutes()); }
@@ -5896,8 +5896,8 @@ window.scGo=async function(channel){
   const ch=$('messageChannel'), au=$('messageAudience'), msg=$('bulkMessage'); if(!ch||!au||!msg) return;
   ch.value=channel; au.value=a;
   msg.value=channel==='whatsapp'
-    ? 'Habari *{{name}}* \u{1F389}\nUnakaribishwa kwenye *{{event}}*.\n\nKadi yako ya mwaliko (yenye QR ya mlangoni):\n{{link}}\n\nThibitisha kwa kubofya mara moja:\n\u2705 Nitafika: {{yes}}\n\u274C Sitafika: {{no}}\n\nCode yako: *{{code}}*'
-    : 'Habari {{name}}, unakaribishwa kwenye {{event}}.\nKadi yako: {{link}}\nNitafika: {{yes}}\nSitafika: {{no}}\nCode: {{code}}'; msg.dataset.eventId=ev.id; msg.dataset.dirty='1';
+    ? 'Habari *{{name}}*,\nUnakaribishwa kwenye *{{event}}*.\n\nThibitisha kwa kubofya hapa:\n{{link}}'
+    : 'Habari {{name}}, unakaribishwa kwenye {{event}}.\nThibitisha kwa kubofya hapa:\n{{link}}'; msg.dataset.eventId=ev.id; msg.dataset.dirty='1';
   renderMessagingHelp();
   window.__scMode=true;
   try{ await sendBulkMessages(); } finally { window.__scMode=false; delete msg.dataset.dirty; msg.dataset.eventId=''; }
