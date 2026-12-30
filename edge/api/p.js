@@ -2,6 +2,7 @@
    /i/<event>/<guest>/<type>  -> the guest's invitation page (bots get a poster preview)
    /m/<event>                 -> the venue's Google Maps link (bots get the same poster preview)
    /c/<collection>            -> a photo collection (bots get the cover photo as preview)
+   /r/<event>/<guest>/<type>/<y|n> -> one-tap RSVP: opens the invitation and saves the answer there (robots only get the preview)
    V127.87: /i/ previews show the guest's own card (generated-cards/<event>/og/<guest>.jpg) when the app saved one
    (link-preview robots see the event poster, title and venue name; never the map link) */
 const SB = 'https://ajxybsfhckdxzslpsnjb.supabase.co';
@@ -32,16 +33,17 @@ function safeHttp(u) { try { const x = new URL(u); return /^https?:$/.test(x.pro
 module.exports = async (req, res) => {
   try {
     const q = req.query || {};
-    const k = String(q.k || ''), e = String(q.e || ''), g = String(q.g || ''), t = String(q.t || 'Single');
+    const k = String(q.k || ''), e = String(q.e || ''), g = String(q.g || ''), t = String(q.t || 'Single'), a = String(q.a || '');
     const host = req.headers['x-forwarded-host'] || req.headers.host || 'www.sherehehubtz.com';
     const origin = 'https://' + host;
-    if (!UUID.test(e) || (k === 'i' && !UUID.test(g)) || (k !== 'i' && k !== 'm' && k !== 'c')) { res.statusCode = 302; res.setHeader('Location', '/'); return res.end(); }
+    if (!UUID.test(e) || ((k === 'i' || k === 'r') && !UUID.test(g)) || (k === 'r' && a !== 'y' && a !== 'n') || (k !== 'i' && k !== 'r' && k !== 'm' && k !== 'c')) { res.statusCode = 302; res.setHeader('Location', '/'); return res.end(); }
     const ua = String(req.headers['user-agent'] || '');
     const bot = BOT.test(ua) || q.preview === '1';
 
     if (!bot) {
       let to = '/';
-      if (k === 'i') to = '/#invite=' + encodeURIComponent(e) + '&guest=' + encodeURIComponent(g) + '&type=' + encodeURIComponent(t);
+      if (k === 'r') to = '/#invite=' + encodeURIComponent(e) + '&guest=' + encodeURIComponent(g) + '&type=' + encodeURIComponent(t) + '&rsvp=' + (a === 'y' ? 'yes' : 'no');
+      else if (k === 'i') to = '/#invite=' + encodeURIComponent(e) + '&guest=' + encodeURIComponent(g) + '&type=' + encodeURIComponent(t);
       else if (k === 'c') to = '/#collection=' + encodeURIComponent(e);
       else if (k === 'm') { const m = await meta(e); to = (m && safeHttp(m.maps)) || '/'; }
       res.statusCode = 302; res.setHeader('Location', to); res.setHeader('Cache-Control', 'private, no-store'); res.setHeader('Vary', 'User-Agent');
@@ -49,7 +51,7 @@ module.exports = async (req, res) => {
     }
 
     /* link-preview robots: the event poster (falls back to the SHEREHE HUB logo when the event has none) */
-    const url = origin + (k === 'm' ? '/m/' + e : k === 'c' ? '/c/' + e : '/i/' + e + '/' + g + '/' + encodeURIComponent(t));
+    const url = origin + (k === 'm' ? '/m/' + e : k === 'c' ? '/c/' + e : k === 'r' ? '/r/' + e + '/' + g + '/' + encodeURIComponent(t) + '/' + a : '/i/' + e + '/' + g + '/' + encodeURIComponent(t));
     let title = 'SHEREHE HUB \u2014 Event Invitation Management';
     let desc = 'Create events, manage guests, send WhatsApp/SMS invitations with QR cards and check guests in on the day.';
     let img = origin + '/icon-512.png', big = false;
@@ -71,7 +73,7 @@ module.exports = async (req, res) => {
         if (m.name) { title = String(m.name).slice(0, 80); desc = 'Umealikwa / You are invited' + (m.venue ? ' \u2014 ' + String(m.venue).slice(0, 80) : ''); }
         if (p) { img = p; big = true; }
         /* V127.87: the guest's own card (name + QR + code), saved by the app before the link was sent */
-        if (k === 'i') {
+        if (k === 'i' || k === 'r') {
           const own = SB + '/storage/v1/object/public/generated-cards/' + e + '/og/' + g + '.jpg';
           try {
             const h = await fetch(own, { method: 'HEAD' });

@@ -2319,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.87</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.88</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -2558,7 +2558,7 @@ body.svc-photog #collNavGroup{display:block!important}
     <div class="field" id="welcomeTplBox"><label for="welcomeTpl">Message templates</label><select id="welcomeTpl" onchange="applyWelcomeTpl(this.value)"><option value="">— Choose a ready-made message —</option><option value="warm">Welcome — warm (full details)</option><option value="formal">Welcome — formal invitation</option><option value="short">Welcome — short (saves SMS)</option><option value="dayof">Day of the event — we are waiting for you</option><option value="reset">Back to the automatic message</option></select><small class="muted" id="welcomeTplNote" style="display:block;margin-top:4px">You can edit the message after choosing a template. Each guest’s name, link and door code are filled in automatically.</small></div>
     <div class="field" id="waCardBox"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" id="waCardChk" style="margin-top:3px"><span>Send the card picture together with the message (WhatsApp on a phone). You will have to choose the contact yourself.</span></label></div>
     <div class="field"><label for="bulkMessage">Message</label><textarea id="bulkMessage" rows="6" oninput="this.dataset.dirty='1'"></textarea></div>
-    <div class="help">Placeholders filled in automatically: <code>{{name}}</code> <code>{{table}}</code> <code>{{event}}</code> <code>{{date}}</code> <code>{{day}}</code> <code>{{time}}</code> <code>{{venue}}</code> <code>{{card_type}}</code> <code>{{link}}</code> <code>{{deadline}}</code> <code>{{map}}</code> <code>{{photos}}</code><span id="ctPlaceholders" style="display:none"> · Contributors: <code>{{pledged}}</code> <code>{{paid}}</code> <code>{{balance}}</code> <code>{{due}}</code></span></div>
+    <div class="help">Placeholders filled in automatically: <code>{{name}}</code> <code>{{table}}</code> <code>{{event}}</code> <code>{{date}}</code> <code>{{day}}</code> <code>{{time}}</code> <code>{{venue}}</code> <code>{{card_type}}</code> <code>{{link}}</code> <code>{{yes}}</code> <code>{{no}}</code> <code>{{deadline}}</code> <code>{{map}}</code> <code>{{photos}}</code><span id="ctPlaceholders" style="display:none"> · Contributors: <code>{{pledged}}</code> <code>{{paid}}</code> <code>{{balance}}</code> <code>{{due}}</code></span></div>
     <div id="messageHelp" class="hint-box" style="margin-top:14px"></div>
     <div class="toolbar" style="margin-top:6px"><button class="primary" id="sendBulkBtn" onclick="sendBulkMessages()"><svg class="i"><use href="#i-send"/></svg>Send invitations</button><span id="messageCount" class="muted"></span></div>
     <div id="messageProgress" class="help"></div>
@@ -5667,7 +5667,13 @@ window.buildBulkTemplate = function(ev){
 };
 function daySw(iso){ const d=new Date(iso); if(isNaN(d)) return ''; try{ return d.toLocaleDateString('sw-TZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(e){ return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); } }
 function timeSw(iso){ const d=new Date(iso); if(isNaN(d)) return ''; const p=n=>String(n).padStart(2,'0'); return p(d.getHours())+':'+p(d.getMinutes()); }
+/* V127.88: one-tap RSVP links (/r/<event>/<guest>/<card>/<y|n>): the guest taps, the invitation opens and the answer is saved */
+function rsvpUrl(ev,g,a){
+  if(/(^|\.)sherehehubtz\.com$/i.test(location.hostname)) return location.origin+'/r/'+encodeURIComponent(ev.id)+'/'+encodeURIComponent(g.id)+'/'+encodeURIComponent(g.type||'Single')+'/'+a;
+  return location.href.split('#')[0]+'#invite='+encodeURIComponent(ev.id)+'&guest='+encodeURIComponent(g.id)+'&type='+encodeURIComponent(g.type||'Single')+'&rsvp='+(a==='y'?'yes':'no');
+}
 function fillTemplate(tpl,ev,g){
+  if(!g._ct) tpl=String(tpl).replaceAll('{{yes}}',rsvpUrl(ev,g,'y')).replaceAll('{{no}}',rsvpUrl(ev,g,'n'));
   if(!g.code) tpl=tpl.replace(/\n*[^\n]*\{\{code\}\}[^\n]*/g,'');
   return tpl.replaceAll('{{code}}',g.code||'').replaceAll('{{name}}',g.name).replaceAll('{{event}}',ev.name)
     .replaceAll('{{day}}',ev.date?daySw(ev.date):'itatangazwa').replaceAll('{{time}}',ev.date?timeSw(ev.date):'itatangazwa').replaceAll('{{date}}',ev.date?fmtDate(ev.date):'tarehe itatangazwa').replaceAll('{{venue}}',ev.venue||'ukumbi utatangazwa')
@@ -5883,7 +5889,9 @@ window.scGo=async function(channel){
   showView('messaging');
   const ch=$('messageChannel'), au=$('messageAudience'), msg=$('bulkMessage'); if(!ch||!au||!msg) return;
   ch.value=channel; au.value=a;
-  msg.value='Habari {{name}}, hii ni kadi yako ya mwaliko wa {{event}} (kadi {{card_type}}).\nTarehe: {{date}}\n\nFungua kadi yako hapa (unaweza kuipakua ikiwa na jina lako na QR ya kuingia):\n{{link}}\nNamba yako ya mlangoni: {{code}}\n\nUkumbi: {{venue}}'+(ev.maps?'\n{{map}}':''); msg.dataset.eventId=ev.id; msg.dataset.dirty='1';
+  msg.value=channel==='whatsapp'
+    ? 'Habari *{{name}}* \u{1F389}\nUnakaribishwa kwenye *{{event}}*.\n\nKadi yako ya mwaliko (yenye QR ya mlangoni):\n{{link}}\n\nThibitisha kwa kubofya mara moja:\n\u2705 Nitafika: {{yes}}\n\u274C Sitafika: {{no}}\n\nCode yako: *{{code}}*'
+    : 'Habari {{name}}, unakaribishwa kwenye {{event}}.\nKadi yako: {{link}}\nNitafika: {{yes}}\nSitafika: {{no}}\nCode: {{code}}'; msg.dataset.eventId=ev.id; msg.dataset.dirty='1';
   renderMessagingHelp();
   window.__scMode=true;
   try{ await sendBulkMessages(); } finally { window.__scMode=false; delete msg.dataset.dirty; msg.dataset.eventId=''; }
@@ -7582,6 +7590,13 @@ window.loadPublicInvitationFromSupabase = async function(){
     window.__inv={id:data.event.id,name:data.event.name,date:data.event.date,venue:data.event.venue};
     window.__invStatus = data.guest.rsvp==='Yes' ? 'd_yes' : data.guest.rsvp==='No' ? 'd_no' : '';
     window.__invWish=null; renderInvite(); loadWish();
+    const want=(p.get('rsvp')||'').toLowerCase();
+    if(want==='yes'||want==='no'){
+      try{ history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&rsvp=[^&]*/,'')); }catch(e){}
+      const st=want==='yes'?'Yes':'No', ct=String(data.guest.card_type||type||'Single').toLowerCase()==='double'?'Double':'Single';
+      if(data.guest.rsvp!==st) setTimeout(()=>{ try{ submitPublicRsvp(eventId,guestId,st,ct,null); }catch(e){} },200);
+      else setTimeout(()=>{ const b=$('publicRsvpStatus'); if(b&&b.scrollIntoView) b.scrollIntoView({block:'center',behavior:'smooth'}); },300);
+    }
     return true;
   }catch(err){
     const T2=INV_I18N[invLang()];
