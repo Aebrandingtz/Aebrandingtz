@@ -2319,7 +2319,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.86</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.87</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -5801,12 +5801,36 @@ function openLink(url,channel){
   if(channel==='whatsapp'){ window.open(url,'_blank','noopener'); }
   else{ const a=document.createElement('a'); a.href=url; a.style.display='none'; document.body.appendChild(a); a.click(); a.remove(); }
 }
+/* V127.87: the WhatsApp link preview shows the guest's OWN card (name on it + QR and code), not the empty poster.
+   Before an invitation link is sent, the card is drawn here and saved as generated-cards/<event>/og/<guest>.jpg;
+   the /i/ link preview (api/p.js) uses that picture when it exists. Small JPEG (<300 KB) so WhatsApp shows it. */
+window.__ogDone=window.__ogDone||{};
+function ogKey(ev,g){ return [g.name,g.type,g.code,ev.poster||'',ev.posterDouble||'',ev.updated_at||''].join('|'); }
+async function ogCardUp(ev,g){
+  try{
+    if(!ev||!g||g._ct||!supabaseClient||!navigator.onLine) return false;
+    const key=ogKey(ev,g); if(__ogDone[g.id]===key) return true;
+    const work=(async()=>{
+      const c=await buildCardCanvas(ev,g); const sc=Math.min(1,800/Math.max(1,c.width));
+      const o=document.createElement('canvas'); o.width=Math.round(c.width*sc); o.height=Math.round(c.height*sc);
+      const x=o.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,o.width,o.height); x.imageSmoothingQuality='high'; x.drawImage(c,0,0,o.width,o.height);
+      let q=.82, blob=null; for(let i=0;i<4;i++){ blob=await new Promise(r=>o.toBlob(r,'image/jpeg',q)); if(blob&&blob.size<280000) break; q-=.12; }
+      if(!blob) return false;
+      const r=await supabaseClient.storage.from(GENERATED_CARDS_BUCKET).upload(`${ev.id}/og/${g.id}.jpg`,blob,{contentType:'image/jpeg',cacheControl:'60',upsert:true});
+      if(r.error) return false; __ogDone[g.id]=key; return true;
+    })();
+    return await Promise.race([work,new Promise(r=>setTimeout(()=>r(false),9000))]);
+  }catch(e){ return false; }
+}
+window.ogCardUp=ogCardUp;
+function msgHasInviteLink(tpl){ return /\{\{\s*link\s*\}\}/i.test(String(tpl||'')); }
 async function sendOne(channel,gid){
   const ev=getEvent(currentEventId), g=ev?.guests.find(x=>String(x.id)===String(gid)); if(!ev||!g) return;
   const phone=normalizeTzPhone(g.phone);
   if(phone.replace(/\D/g,'').length<9){ toast('This guest does not have a valid phone number.'); return; }
   if(!g.code) await syncGuestCodes(ev);
   const message=buildGuestMessage(ev,g), label=channel==='whatsapp'?'WhatsApp':'SMS';
+  if(message.includes('/i/')) await ogCardUp(ev,g);
   if((window.__apiOffCh||{})[channel]){ let sh='na'; if(channel==='whatsapp') sh=await waShareCard(ev,g,message); if(sh==='cancel') return; if(sh==='na'){ copyMsgSafe(message,channel); openLink(manualLink(channel,phone,message),channel); } markSent(g,channel); logGuestMessage(ev,g,label,message,'Manual'); doRefresh(); toast(label+' opened for '+g.name+'.'); return; }
   toast('Sending '+label+' to '+g.name+'…');
   const api=await sendViaApi(channel,ev,g,phone,message);
@@ -5824,6 +5848,7 @@ window.sendSMS = gid => sendOne('sms',gid);
 window.manualSend = async function(channel,gid,btn){
   const ev=getEvent(currentEventId), g=ev?.guests.find(x=>x.id===gid)||(ev&&isCtAud()?audienceList(ev).find(x=>x.id===gid):null); if(!g) return;
   const phone=normalizeTzPhone(g.phone), message=fillTemplate($('bulkMessage').value||buildBulkTemplate(ev),ev,g);
+  if(!g._ct&&message.includes('/i/')) await ogCardUp(ev,g);
   let sh='na'; if(channel==='whatsapp') sh=await waShareCard(ev,g,message);
   if(sh==='cancel') return;
   if(sh==='na'){ copyMsgSafe(message,channel); openLink(manualLink(channel,phone,message),channel); }
@@ -5878,6 +5903,7 @@ window.sendBulkMessages = async function(){
   if(!ok) return;
   const btn=$('sendBulkBtn'), progress=$('messageProgress'), results=$('messageResults');
   btn.disabled=true; results.innerHTML='';
+  if(!isCtAud()&&msgHasInviteLink(tpl)){ for(let i=0;i<list.length;i++){ progress.textContent=S_(`Inatayarisha kadi ${i+1}/${list.length}: `,`Preparing card ${i+1}/${list.length}: `)+list[i].name; await ogCardUp(ev,list[i]); } }
   let sentOk=0; const pending=[]; let lastErr=''; const whyBy={};
   for(let i=0;i<list.length;i++){
     const g=list[i];

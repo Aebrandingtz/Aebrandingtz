@@ -2,6 +2,7 @@
    /i/<event>/<guest>/<type>  -> the guest's invitation page (bots get a poster preview)
    /m/<event>                 -> the venue's Google Maps link (bots get the same poster preview)
    /c/<collection>            -> a photo collection (bots get the cover photo as preview)
+   V127.87: /i/ previews show the guest's own card (generated-cards/<event>/og/<guest>.jpg) when the app saved one
    (link-preview robots see the event poster, title and venue name; never the map link) */
 const SB = 'https://ajxybsfhckdxzslpsnjb.supabase.co';
 const KEY = 'sb_publishable_nCCKoniOySrH3SnxwEkupg_GfsmdBp5';
@@ -69,6 +70,14 @@ module.exports = async (req, res) => {
         const p = safeHttp((/double/i.test(t) && m.poster_url_double) || m.poster_url || m.poster_url_double || '');
         if (m.name) { title = String(m.name).slice(0, 80); desc = 'Umealikwa / You are invited' + (m.venue ? ' \u2014 ' + String(m.venue).slice(0, 80) : ''); }
         if (p) { img = p; big = true; }
+        /* V127.87: the guest's own card (name + QR + code), saved by the app before the link was sent */
+        if (k === 'i') {
+          const own = SB + '/storage/v1/object/public/generated-cards/' + e + '/og/' + g + '.jpg';
+          try {
+            const h = await fetch(own, { method: 'HEAD' });
+            if (h.ok) { const lm = Date.parse(h.headers.get('last-modified') || '') || 0; img = own + (lm ? '?v=' + lm : ''); big = true; desc = 'Kadi yako ya mwaliko / Your invitation card' + (m.venue ? ' \u2014 ' + String(m.venue).slice(0, 80) : ''); }
+          } catch (x) { /* keep the poster */ }
+        }
       }
     } catch (x) { /* keep the default preview */ }
     const html = '<!doctype html><html lang="sw"><head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
