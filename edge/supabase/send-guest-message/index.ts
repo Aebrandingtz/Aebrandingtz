@@ -13,6 +13,8 @@
 //          image header = the guest's own card (generated-cards/<event>/og/<guest>.jpg),
 //          body {name} {event}, "Visit website" button ending with <event>/<guest>/<type> (opens the guest's /i/ link).
 //          Send { test: true } to validate with NextSMS's test endpoint (nothing sent, nothing charged).
+// V127.93: template sherehe_kadi_ramani: body {name} {event} {date} {venue} {map}.
+//          NEXTSMS_WA_OWNER_ONLY=1 keeps the template path for the owner's own events only (rollout / testing).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const WHATSAPP_TOKEN = Deno.env.get("WHATSAPP_TOKEN") || "";
@@ -22,6 +24,14 @@ const NEXTSMS_SENDER = Deno.env.get("NEXTSMS_SENDER") || "";
 const NEXTSMS_BASE_URL = (Deno.env.get("NEXTSMS_BASE_URL") || "https://messaging-service.co.tz").replace(/\/+$/, "");
 const NEXTSMS_WA_TEMPLATE = (Deno.env.get("NEXTSMS_WA_TEMPLATE") || "").trim();
 const NEXTSMS_WA_ACCOUNT = (Deno.env.get("NEXTSMS_WA_ACCOUNT") || "Sherehehub Tz").trim();
+const NEXTSMS_WA_OWNER_ONLY = (Deno.env.get("NEXTSMS_WA_OWNER_ONLY") || "") === "1";
+const SITE = "https://www.sherehehubtz.com";
+const SW_MONTHS = ["Januari", "Februari", "Machi", "Aprili", "Mei", "Juni", "Julai", "Agosti", "Septemba", "Oktoba", "Novemba", "Desemba"];
+function swDate(d: string | null): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || ""));
+  if (!m) return "itakayotangazwa";
+  return `${Number(m[3])} ${SW_MONTHS[Number(m[2]) - 1] || ""} ${m[1]}`.trim();
+}
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
 const DAILY_CAP = Math.max(1, Number(Deno.env.get("DAILY_MESSAGE_CAP") || "500"));
@@ -89,7 +99,7 @@ async function sendSmsNextSms(to: string, message: string) {
 }
 
 // NextSMS WhatsApp template: POST /api/whatsapp/v2/text/single (or /test/ for a dry run).
-async function sendWhatsAppNextSms(o: { to: string; name: string; event: string; image: string; linkTail: string; ref: string; test: boolean }) {
+async function sendWhatsAppNextSms(o: { to: string; vars: Record<string, string>; image: string; linkTail: string; ref: string; test: boolean }) {
   if (!NEXTSMS_API_TOKEN) throw new Error("WhatsApp gateway is not configured (NEXTSMS_API_TOKEN).");
   const e164 = toE164(o.to);
   if (!validTz(e164)) throw new Error(`The phone number ${String(o.to).slice(0, 20)} is not a valid Tanzanian mobile number (use e.g. 0712 345 678).`);
@@ -97,7 +107,7 @@ async function sendWhatsAppNextSms(o: { to: string; name: string; event: string;
     account: NEXTSMS_WA_ACCOUNT,
     template: NEXTSMS_WA_TEMPLATE,
     to: [Number(e164.replace("+", ""))],
-    personalisation: [{ name: o.name || "Mgeni", event: o.event || "Sherehe" }],
+    personalisation: [o.vars],
     header: { images: [{ file: o.image, name: "" }] },
     button: { personalisation: { url_link: { parameters: [o.linkTail] } } },
     reference: o.ref.slice(0, 50),
@@ -150,14 +160,29 @@ Deno.serve(async (req) => {
 
     let providerMessageId: string | null = null, provider = channel;
     if (channel === "whatsapp") {
-      if (NEXTSMS_WA_TEMPLATE && guest) {
-        const { data: ev } = await userClient.from("events").select("id,event_name").eq("id", event_id).maybeSingle();
+      let useTpl = !!(NEXTSMS_WA_TEMPLATE && guest);
+      if (useTpl && NEXTSMS_WA_OWNER_ONLY) {
+        const { data: u } = await userClient.auth.getUser();
+        const { data: prof } = u?.user ? await userClient.from("profiles").select("is_owner").eq("id", u.user.id).maybeSingle() : { data: null };
+        const { data: own } = u?.user ? await userClient.from("events").select("id").eq("id", event_id).eq("owner_id", u.user.id).maybeSingle() : { data: null };
+        useTpl = !!(prof?.is_owner && own);
+      }
+      if (useTpl && guest) {
+        const { data: ev } = await userClient.from("events").select("id,event_name,event_date,venue,maps_url,google_maps_url").eq("id", event_id).maybeSingle();
         if (!ev) throw new Error("You do not have permission to message guests of this event.");
         const image = `${SUPABASE_URL}/storage/v1/object/public/generated-cards/${encodeURIComponent(String(event_id))}/og/${encodeURIComponent(String(guest.id))}.jpg`;
         const head = await fetch(image, { method: "HEAD" }).catch(() => null);
         if (!head || !head.ok) throw new Error("The guest's card image is not ready yet. Open the invitation once (or press Send again) so the card can be prepared.");
         const linkTail = [event_id, guest.id, guest.card_type || "Single"].map((s) => encodeURIComponent(String(s))).join("/");
-        const result = await sendWhatsAppNextSms({ to: phone, name: String(guest.name || "").trim(), event: String(ev.event_name || "").trim(), image: image + "?v=" + Date.now(), linkTail, ref: "inv-" + String(guest.id).replace(/[^a-z0-9]/gi, "").slice(0, 40), test: !!test });
+        const hasMap = !!String(ev.google_maps_url || ev.maps_url || "").trim();
+        const vars = {
+          name: String(guest.name || "").trim() || "Mgeni",
+          event: String(ev.event_name || "").trim() || "Sherehe",
+          date: swDate(ev.event_date),
+          venue: String(ev.venue || "").trim() || "Utajulishwa",
+          map: hasMap ? `${SITE}/m/${encodeURIComponent(String(event_id))}` : `${SITE}/i/${linkTail}`,
+        };
+        const result = await sendWhatsAppNextSms({ to: phone, vars, image: image + "?v=" + Date.now(), linkTail, ref: "inv-" + String(guest.id).replace(/[^a-z0-9]/gi, "").slice(0, 40), test: !!test });
         providerMessageId = result.id; provider = result.provider;
         if (test) return json({ ok: true, test: true, provider, status: result.status });
       } else {
