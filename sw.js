@@ -1,5 +1,5 @@
 /* SHEREHE HUB service worker: lets the app open and run check-in with no internet. */
-const VERSION = 'sherehe-v127-91';
+const VERSION = 'sherehe-v127-92';
 const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // Short links (/i/, /m/, /c/, /og/) and payment endpoints (/api/) are redirects handled by the server: never answer them from the cache.
-  if (/^\/(i|m|c|r|og|api)\//.test(url.pathname)) return;
+  if (/^\/(i|m|c|r|v|og|api)\//.test(url.pathname)) return;
 
   // The app page: network first (always the newest version), cached copy when the network is slow or gone.
   if (req.mode === 'navigate' && url.origin === location.origin) {

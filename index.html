@@ -2181,6 +2181,7 @@ body.svc-photog #collNavGroup{display:block!important}
     <p>Event Invitation &amp; Guest Management Portal</p>
     <p hidden><a class="auth-tickets-link" href="#tickets">Browse event tickets</a></p>
   </header>
+  <section id="sokoHome" class="soko" hidden aria-label="Event Marketplace"></section>
   <div class="auth-card">
   <section class="auth-art" aria-label="About SHEREHE HUB TZ">
     <div class="auth-pitch">
@@ -2309,6 +2310,11 @@ body.svc-photog #collNavGroup{display:block!important}
     <button class="nav" data-view="vikoba" onclick="showView('vikoba',this)"><svg class="i"><use href="#i-wallet"/></svg>Savings groups</button>
   </div>
 
+  <div id="sokoNavGroup" style="display:none">
+    <div class="side-label">Marketplace</div>
+    <button class="nav" data-view="soko" onclick="showView('soko',this)"><svg class="i"><use href="#i-users"/></svg>Event services</button>
+  </div>
+
   <div id="adminNavGroup" style="display:none">
     <div class="side-label">Administration</div>
     <button class="nav" id="adminNavBtn" data-view="admin" onclick="showView('admin',this)"><svg class="i"><use href="#i-shield"/></svg>Admin Console</button>
@@ -2319,7 +2325,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.91</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.92</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -2615,6 +2621,7 @@ body.svc-photog #collNavGroup{display:block!important}
 <section id="tickets" class="view"><div id="tkBox"></div></section>
 <section id="sms" class="view"><div id="smBox"></div></section>
 <section id="vikoba" class="view"><div id="vkBox"></div></section>
+<section id="soko" class="view"><div id="sokoApp"></div></section>
 
 <!-- ============ GUEST MESSAGES ============ -->
 <section id="wishes" class="view">
@@ -2769,6 +2776,10 @@ body.svc-photog #collNavGroup{display:block!important}
   <div class="panel" id="adminTeamPanel">
     <div class="panel-heading"><div><h2>Administrators</h2><p>People who run the whole system with you. An administrator can do everything you do: customers, services, payments, packages, events, collections and the Studio.</p></div></div>
     <div id="adminTeam"></div>
+  </div>
+  <div class="panel" id="adminSokoPanel">
+    <div class="panel-heading"><div><h2>Event Marketplace</h2><p>Review providers before customers see them, and turn the marketplace on for everyone when ready.</p></div></div>
+    <div id="adminSoko"></div>
   </div>
   <div class="panel" id="adminSvcPanel">
     <div class="panel-heading"><div><h2>Services and prices</h2><p>What each service costs, and how customers pay. Customers pay by M-Pesa; you then activate them from their View window.</p></div></div>
@@ -4690,7 +4701,7 @@ const VIEW_META = {
   create:['Create Event','New event'], guests:['Guests','Guest list'],
   cards:['Cards & QR','Guest cards'], messaging:['Messaging','Send invitations'],
   rsvp:['Check-in','Event day'], reports:['Reports','Event statistics'],
-  contributions:['Contributions','Contributions and pledges'], seating:['Seating plan','Arrange guests by table'], photos:['Photos','Event photos and gallery'], collections:['Collections','Your photo galleries'], tickets:['Tickets','Sell tickets, scan at the gate'], sms:['Bulk SMS','Message guests, parents, members and customers'], wishes:['Guest messages','Messages from your guests'], tasks:['Tasks','Committee to-do list'], studio:['Design Studio','Design invitations, posters and graphics'], admin:['Admin Console','Customers and system usage']
+  contributions:['Contributions','Contributions and pledges'], seating:['Seating plan','Arrange guests by table'], photos:['Photos','Event photos and gallery'], collections:['Collections','Your photo galleries'], tickets:['Tickets','Sell tickets, scan at the gate'], sms:['Bulk SMS','Message guests, parents, members and customers'], wishes:['Guest messages','Messages from your guests'], tasks:['Tasks','Committee to-do list'], studio:['Design Studio','Design invitations, posters and graphics'], admin:['Admin Console','Customers and system usage'], soko:['Event services','Find providers or list your business']
 };
 window.showView = function(id,btn){
   if(id==='studio') id='dashboard'; /* Design Studio is switched off for now */
@@ -15145,6 +15156,10 @@ window.SW_EXACT = {
 "Add the details, poster and guests. The system will generate QR cards and help you send invitations.":"Weka maelezo, poster na wageni. Mfumo utatengeneza kadi za QR na kukusaidia kutuma mialiko.",
 "Admin":"Msimamizi",
 "Admin Console":"Dashibodi ya Msimamizi",
+"Marketplace":"Soko la Sherehe",
+"Event services":"Wahudumu wa sherehe",
+"Event Marketplace":"Soko la Sherehe",
+"Review providers before customers see them, and turn the marketplace on for everyone when ready.":"Kagua wahudumu kabla wateja hawajawaona, kisha washa Soko kwa kila mtu ukiwa tayari.",
 "Administrators":"Wasimamizi",
 "People who run the whole system with you. An administrator can do everything you do: customers, services, payments, packages, events, collections and the Studio.":"Watu wanaoendesha mfumo mzima pamoja nawe. Msimamizi anaweza kufanya kila unachofanya: wateja, huduma, malipo, vifurushi, matukio, collections na Studio.",
 "Email of their SHEREHE HUB account":"Barua pepe ya akaunti yake ya SHEREHE HUB",
@@ -15260,6 +15275,7 @@ window.SW_EXACT = {
 "Customer":"Mteja",
 "Customers":"Wateja",
 "Customers and system usage":"Wateja na matumizi ya mfumo",
+"Find providers or list your business":"Tafuta wahudumu au sajili biashara yako",
 "DOUBLE CARD":"KADI YA DOUBLE",
 "Dashboard":"Dashibodi",
 "Database, login, storage and data security (RLS).":"Hifadhidata, kuingia, hifadhi na usalama wa data (RLS).",
@@ -17992,6 +18008,411 @@ window.vkCopyGroup=async function(){ const t=$('vkGrpTxt'); if(!t) return; try{ 
 
 window.__vkRender=render;
 window.addEventListener('langchange',()=>{ try{ vkClose(); if($('vkBox')&&(V.loaded||V.gid)) render(); }catch(e){} });
+})();
+</script>
+<!-- ============ V127.92: SOKO LA SHEREHE (event services directory). Hidden until app_flags.soko_public = true; preview with ?soko=preview ============ -->
+<style id="sokoCss">
+.soko{flex-shrink:0;background:#fff;border-radius:22px;margin:0 auto 22px;max-width:1080px;width:calc(100% - 40px);box-shadow:0 18px 50px -22px rgba(15,27,51,.35);overflow:hidden;position:relative;z-index:1}
+.soko[hidden]{display:none!important}
+.sk-hero{background:linear-gradient(135deg,var(--navy,#1d2f7a),var(--blue,#2a45b4));color:#fff;padding:26px 26px 22px;position:relative}
+.sk-hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,51,.35),transparent 70%)}
+.sk-kick{display:inline-flex;align-items:center;gap:6px;background:rgba(255,201,51,.18);color:var(--gold-l,#ffc933);font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.sk-hero h2{font:700 clamp(22px,3vw,30px)/1.2 var(--font-display);margin:10px 0 6px;color:#fff}
+.sk-hero p{color:#d8def7;font-size:14px;max-width:640px}
+.sk-search{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px;margin-top:16px;position:relative;z-index:1}
+.sk-search input,.sk-search select{height:46px;border-radius:12px;border:0;padding:0 14px;background:#fff;color:#14213d;font-size:14px;min-width:0}
+.sk-search button{height:46px;border-radius:12px;border:0;background:var(--gold-l,#ffc933);color:#1d2f7a;font-weight:700;padding:0 20px;cursor:pointer;white-space:nowrap}
+.sk-body{padding:18px 22px 22px}
+.sk-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 0 10px}
+.sk-h h3{font:700 16px/1.3 var(--font-display);color:#14213d}
+.sk-h button{background:none;border:0;color:var(--blue,#2a45b4);font-weight:600;cursor:pointer;font-size:13px}
+.sk-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+button.sk-cat{white-space:normal!important;height:auto!important}
+.sk-cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:1px solid #e3e8f4;background:#f7f9fe;border-radius:14px;padding:12px 6px 10px;cursor:pointer;min-height:92px;transition:.15s}
+.sk-cat:hover,.sk-cat.on{border-color:var(--blue,#2a45b4);background:#eef2ff;transform:translateY(-1px)}
+.sk-cat .ic{font-size:26px;line-height:1}
+.sk-cat .nm{font-size:12.5px;font-weight:600;color:#14213d;line-height:1.25}
+.sk-cat .ct{font-size:11px;color:#6b7591}
+.sk-more{display:block;margin:10px auto 0;background:#fff;border:1px solid #d6ddef;border-radius:999px;padding:7px 16px;font-weight:600;color:var(--blue,#2a45b4);cursor:pointer}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sk-card{border:1px solid #e3e8f4;border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:.15s}
+.sk-card:hover{box-shadow:0 10px 26px -14px rgba(15,27,51,.35);transform:translateY(-2px)}
+button.sk-card{align-items:stretch!important;justify-content:flex-start!important;white-space:normal!important;height:auto!important;min-height:0!important;gap:0!important;font-weight:400}
+.sk-card .cv{width:100%;aspect-ratio:4/3;background:#eef2ff center/cover no-repeat;display:grid;place-items:center;font-size:40px;position:relative}
+.sk-card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+.sk-card .nm{font-weight:700;color:#14213d;font-size:14px;line-height:1.3}
+.sk-card .mt{font-size:12px;color:#6b7591}
+.sk-card .pr{font-size:12.5px;color:var(--ok,#0f7b53);font-weight:600}
+.sk-badge{position:absolute;left:8px;top:8px;background:#fff;border-radius:999px;font-size:10.5px;font-weight:700;padding:3px 8px;color:#1d2f7a;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.sk-badge.gold{background:var(--gold-l,#ffc933)}
+.sk-ver{color:#0f7b53;font-weight:700}
+.sk-empty{border:1px dashed #cfd7ea;border-radius:14px;padding:22px;text-align:center;color:#6b7591;font-size:13.5px}
+.sk-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;background:linear-gradient(90deg,#fff7dc,#fff);border:1px solid #f3dc8f;border-radius:16px;padding:14px 16px}
+.sk-cta .tx{flex:1;min-width:220px}
+.sk-cta b{display:block;color:#14213d;font-size:15px}
+.sk-cta span{color:#6b5a1e;font-size:13px}
+.sk-cta button{background:var(--navy,#1d2f7a);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer}
+.sk-prev{position:absolute;right:14px;top:12px;z-index:2;background:#fff3;color:#fff;border:1px solid #fff6;border-radius:999px;font-size:11px;padding:3px 9px;font-weight:600}
+.sk-ov{position:fixed;inset:0;z-index:400;background:rgba(10,18,40,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.sk-ov[hidden]{display:none!important}
+.sk-box{background:#fff;border-radius:20px;max-width:760px;width:100%;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.5);position:relative}
+.sk-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:#fffe;cursor:pointer;font-size:20px;line-height:1;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.sk-pcv{aspect-ratio:16/7;background:#eef2ff center/cover no-repeat;display:grid;place-items:center;font-size:64px}
+.sk-pb{padding:18px 20px 22px}
+.sk-pb h2{font:700 22px/1.25 var(--font-display);color:#14213d}
+.sk-pm{color:#6b7591;font-size:13.5px;margin-top:4px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.sk-about{margin-top:12px;white-space:pre-wrap;color:#2c3550;font-size:14px;line-height:1.6}
+.sk-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:14px}
+.sk-gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in;background:#eef2ff}
+.sk-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk-acts a,.sk-acts button{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:11px 16px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:14px}
+.sk-call{background:var(--navy,#1d2f7a);color:#fff}
+.sk-wa{background:#1fa855;color:#fff}
+.sk-sh{background:#eef2ff;color:#1d2f7a}
+.sk-lock{background:#fff7dc;border:1px solid #f3dc8f;color:#6b5a1e;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+.sk-lock button{margin-left:6px;background:none;border:0;color:var(--blue,#2a45b4);font-weight:700;cursor:pointer;padding:0}
+.sk-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.sk-tabs button{border:1px solid #d6ddef;background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+.sk-tabs button.on{background:var(--navy,#1d2f7a);color:#fff;border-color:var(--navy,#1d2f7a)}
+.sk-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sk-form label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px;color:#2c3550}
+.sk-form label.full{grid-column:1/-1}
+.sk-form input,.sk-form select,.sk-form textarea{border:1px solid #d6ddef;border-radius:10px;padding:10px 12px;font-weight:400;background:#fff;min-width:0}
+.sk-form textarea{min-height:110px;resize:vertical}
+.sk-form small{font-weight:400;color:#6b7591}
+.sk-st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-weight:700;font-size:12px}
+.sk-st.pending{background:#fff2d6;color:#9a6200}.sk-st.approved{background:#e3f4ec;color:#0f7b53}.sk-st.rejected{background:#fdeceb;color:#b42318}.sk-st.hidden{background:#eceff5;color:#4a5470}
+.sk-ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.sk-ph .t{position:relative;aspect-ratio:1;border-radius:10px;background:#eef2ff center/cover no-repeat;border:1px solid #e3e8f4}
+.sk-ph .t button{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer;line-height:1}
+.sk-ph .t.cv:after{content:"Cover";position:absolute;left:4px;bottom:4px;background:var(--gold-l,#ffc933);color:#1d2f7a;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px}
+.sk-ph .add{display:grid;place-items:center;aspect-ratio:1;border:1.5px dashed #b9c4e2;border-radius:10px;color:var(--blue,#2a45b4);font-weight:700;cursor:pointer;font-size:12px;text-align:center;padding:6px}
+.sk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sk-adm{display:flex;flex-direction:column;gap:8px}
+.sk-adm .it{display:flex;gap:12px;align-items:center;border:1px solid #e3e8f4;border-radius:14px;padding:10px;flex-wrap:wrap}
+.sk-adm .im{width:56px;height:56px;border-radius:10px;background:#eef2ff center/cover no-repeat;display:grid;place-items:center;font-size:24px;flex:none}
+.sk-adm .in{flex:1;min-width:180px}
+.sk-adm .in b{display:block}
+.sk-adm .in small{color:#6b7591}
+.sk-sw{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f7f9fe;border:1px solid #e3e8f4;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.sk-sw .tg{width:50px;height:28px;border-radius:999px;background:#c9d1e6;position:relative;border:0;cursor:pointer;flex:none}
+.sk-sw .tg:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.sk-sw .tg.on{background:#0f7b53}.sk-sw .tg.on:after{left:25px}
+#soko .sk-body{padding:0}
+#soko .soko{margin:0 0 16px;width:100%;max-width:none}
+@media (max-width:760px){
+  .soko{width:calc(100% - 24px);border-radius:18px;margin-bottom:16px}
+  .sk-hero{padding:20px 16px 16px}
+  .sk-search{grid-template-columns:1fr 1fr}
+  .sk-search input{grid-column:1/-1}
+  .sk-search button{grid-column:1/-1}
+  .sk-body{padding:14px 14px 18px}
+  .sk-cats{grid-template-columns:repeat(3,1fr)}
+  .sk-cat{min-height:84px;padding:10px 4px 8px}
+  .sk-cat .nm{font-size:11.5px}
+  .sk-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .sk-card .nm{font-size:13px}
+  .sk-form{grid-template-columns:1fr}
+  .sk-pb{padding:14px 14px 18px}
+  .sk-acts a,.sk-acts button{flex:1;justify-content:center}
+}
+</style>
+<div id="sokoModal" class="sk-ov" hidden onclick="if(event.target===this)sokoClose()"><div class="sk-box" id="sokoModalBox" role="dialog" aria-modal="true"></div></div>
+<script>
+(function(){
+const SB=()=>{ try{ return supabaseClient||null; }catch(e){ return null; } };
+const CU=()=>{ try{ return currentSupabaseUser||null; }catch(e){ return null; } };
+const ADM=()=>{ try{ return !!isAdmin; }catch(e){ return false; } };
+const $$=id=>document.getElementById(id);
+const L=(sw,en)=>((window.currentLang?window.currentLang():(window.invLang?invLang():'sw'))==='en'?en:sw);
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const REGIONS=['Arusha','Dar es Salaam','Dodoma','Geita','Iringa','Kagera','Katavi','Kigoma','Kilimanjaro','Lindi','Manyara','Mara','Mbeya','Morogoro','Mtwara','Mwanza','Njombe','Pemba Kaskazini','Pemba Kusini','Pwani','Rukwa','Ruvuma','Shinyanga','Simiyu','Singida','Songwe','Tabora','Tanga','Unguja Kaskazini','Unguja Kusini','Unguja Mjini Magharibi'];
+const GROUPS={sherehe:['Sherehe yenyewe','The celebration'],burudani:['Burudani','Entertainment'],chakula:['Chakula na vinywaji','Food and drinks'],picha:['Picha na video','Photo and video'],muonekano:['Mavazi na urembo','Fashion and beauty'],usafiri:['Usafiri na malazi','Transport and stays'],mengineyo:['Mengineyo','Other']};
+const K={cats:[],counts:{},pub:false,preview:false,loaded:false,f:{q:'',cat:'',region:''},res:null,feat:[],allCats:false,mine:null,media:[],tab:'browse',admin:{list:[],filter:'pending'},uid:null,adm:false,busy:false};
+try{ if(/[?&]soko=preview\b/.test(location.search)) sessionStorage.setItem('soko_prev','1'); K.preview=sessionStorage.getItem('soko_prev')==='1'; }catch(e){}
+const enabled=()=>K.pub||K.preview||K.adm;
+const catName=c=>c?L(c.sw,c.en):'';
+const catById=id=>K.cats.find(c=>c.id===id);
+const fmtTZS=n=>n==null||n===''?'':'TZS '+Number(n).toLocaleString('en-US');
+const thumbOf=v=>v&&v.cover_url?v.cover_url:'';
+const loggedIn=()=>{ const u=CU(); return !!(u&&u.id&&!u.offline); };
+const VCOLS='id,slug,business_name,category_id,region,district,about,price_from,instagram,cover_url,status,featured,verified,created_at';
+
+async function loadBase(){
+  const sb=SB(); if(!sb) return false;
+  try{
+    const [f,c,n]=await Promise.all([
+      sb.from('app_flags').select('value').eq('key','soko_public').maybeSingle(),
+      sb.from('soko_categories').select('*').eq('active',true).order('sort'),
+      sb.rpc('soko_counts')
+    ]);
+    K.pub=!!(f&&f.data&&f.data.value===true);
+    K.cats=(c&&c.data)||[];
+    K.counts={}; ((n&&n.data)||[]).forEach(r=>K.counts[r.category_id]=Number(r.n)||0);
+    K.loaded=true; return true;
+  }catch(e){ return false; }
+}
+async function loadFeatured(){
+  const sb=SB(); if(!sb) return;
+  const {data}=await sb.from('soko_vendors').select(VCOLS).eq('status','approved').order('featured',{ascending:false}).order('created_at',{ascending:false}).limit(8);
+  K.feat=data||[];
+}
+async function search(){
+  const sb=SB(); if(!sb) return;
+  K.busy=true; renderAll();
+  let q=sb.from('soko_vendors').select(VCOLS).eq('status','approved');
+  if(K.f.cat) q=q.eq('category_id',K.f.cat);
+  if(K.f.region) q=q.eq('region',K.f.region);
+  const t=K.f.q.trim().replace(/[%,()]/g,' ').trim();
+  if(t) q=q.or(`business_name.ilike.%${t}%,about.ilike.%${t}%,district.ilike.%${t}%`);
+  const {data}=await q.order('featured',{ascending:false}).order('verified',{ascending:false}).order('created_at',{ascending:false}).limit(60);
+  K.res=data||[]; K.busy=false; renderAll();
+}
+
+function card(v){
+  const c=catById(v.category_id), im=thumbOf(v);
+  return `<button type="button" class="sk-card" onclick="sokoOpen('${E(v.slug)}')">
+    <div class="cv" style="${im?`background-image:url('${E(im)}')`:''}">${im?'':E(c?c.icon:'✨')}${v.featured?`<span class="sk-badge gold">★ ${L('Pendekezo','Featured')}</span>`:''}</div>
+    <div class="bd"><span class="nm">${E(v.business_name)}${v.verified?' <span class="sk-ver" title="'+L('Imethibitishwa','Verified')+'">✓</span>':''}</span>
+    <span class="mt">${E(catName(c))} · ${E(v.region)}</span>
+    ${v.price_from!=null?`<span class="pr">${L('Kuanzia','From')} ${fmtTZS(v.price_from)}</span>`:''}</div></button>`;
+}
+function catsHtml(){
+  const list=K.allCats?K.cats:K.cats.slice(0,12);
+  return `<div class="sk-cats">${list.map(c=>`<button type="button" class="sk-cat${K.f.cat===c.id?' on':''}" onclick="sokoPickCat('${c.id}')"><span class="ic">${E(c.icon)}</span><span class="nm">${E(catName(c))}</span><span class="ct">${K.counts[c.id]||0}</span></button>`).join('')}</div>
+  ${K.cats.length>12?`<button type="button" class="sk-more" onclick="sokoAllCats()">${K.allCats?L('Onyesha vichache','Show fewer'):L('Vitengo vyote','All categories')+' ('+K.cats.length+')'}</button>`:''}`;
+}
+function catOptions(sel,blank){
+  return (blank?`<option value="">${E(blank)}</option>`:'')+Object.keys(GROUPS).map(g=>{
+    const cs=K.cats.filter(c=>c.grp===g); if(!cs.length) return '';
+    return `<optgroup label="${E(L(GROUPS[g][0],GROUPS[g][1]))}">${cs.map(c=>`<option value="${c.id}"${sel===c.id?' selected':''}>${E(c.icon+' '+catName(c))}</option>`).join('')}</optgroup>`;
+  }).join('');
+}
+function regionOptions(sel,blank){ return (blank?`<option value="">${E(blank)}</option>`:'')+REGIONS.map(r=>`<option${sel===r?' selected':''}>${E(r)}</option>`).join(''); }
+
+function browseHtml(inApp){
+  const searching=K.res!==null;
+  const list=searching?K.res:K.feat;
+  const cur=catById(K.f.cat);
+  return `<div class="sk-hero">${(!K.pub&&!inApp)?`<span class="sk-prev">${L('Majaribio: haionekani kwa umma','Preview: not public yet')}</span>`:''}
+    <span class="sk-kick">✨ ${L('Soko la Sherehe','Event Marketplace')}</span>
+    <h2>${L('Pata kila mhudumu wa sherehe yako hapa','Find every service for your celebration here')}</h2>
+    <p>${L('MC, DJ, ukumbi, chakula, mapambo, wapiga picha, mavazi, usafiri na wengine wengi kote Tanzania.','MCs, DJs, venues, catering, decor, photographers, fashion, transport and many more across Tanzania.')}</p>
+    <form class="sk-search" onsubmit="event.preventDefault();sokoDoSearch(this)">
+      <input name="q" value="${E(K.f.q)}" placeholder="${E(L('Tafuta jina au huduma…','Search a name or service…'))}" aria-label="${E(L('Tafuta','Search'))}">
+      <select name="cat" aria-label="${E(L('Huduma','Service'))}">${catOptions(K.f.cat,L('Huduma zote','All services'))}</select>
+      <select name="region" aria-label="${E(L('Mkoa','Region'))}">${regionOptions(K.f.region,L('Mikoa yote','All regions'))}</select>
+      <button type="submit">🔍 ${L('Tafuta','Search')}</button>
+    </form></div>
+  <div class="sk-body">
+    <div class="sk-h"><h3>${L('Vitengo','Categories')}</h3></div>
+    ${catsHtml()}
+    <div class="sk-h" style="margin-top:18px"><h3>${searching?(cur?E(cur.icon+' '+catName(cur)):L('Matokeo ya utafutaji','Search results'))+(K.f.region?' · '+E(K.f.region):''):L('Wanaopendekezwa','Featured providers')}</h3>${searching?`<button type="button" onclick="sokoReset()">${L('Ondoa vichujio','Clear filters')}</button>`:''}</div>
+    ${K.busy?`<div class="sk-empty">${L('Inatafuta…','Searching…')}</div>`:list.length?`<div class="sk-grid">${list.map(card).join('')}</div>`:`<div class="sk-empty">${searching?L('Bado hakuna mhudumu hapa. Kuwa wa kwanza kujisajili!','No providers here yet. Be the first to list your business!'):L('Wahudumu wa kwanza wataonekana hapa hivi karibuni.','The first providers will appear here soon.')}</div>`}
+    <div class="sk-cta"><div class="tx"><b>${L('Wewe ni mhudumu wa sherehe?','Do you provide event services?')}</b><span>${L('Jisajili bure. Wateja wakuone, wakupigie na wakutumie WhatsApp moja kwa moja.','List your business free. Customers find you, call you and WhatsApp you directly.')}</span></div><button type="button" onclick="sokoJoin()">🎤 ${L('Jisajili kama mhudumu','List my business')}</button></div>
+  </div>`;
+}
+
+function renderHome(){
+  const box=$$('sokoHome'); if(!box) return;
+  if(!enabled()||!K.loaded){ box.hidden=true; return; }
+  box.hidden=false; box.innerHTML=browseHtml(false);
+}
+function renderAll(){ renderHome(); if($$('soko')&&$$('soko').classList.contains('active')) renderApp(); }
+
+/* ---------- vendor profile ---------- */
+window.sokoOpen=async function(slug){
+  const sb=SB(); if(!sb) return;
+  const ov=$$('sokoModal'), box=$$('sokoModalBox'); ov.hidden=false; document.body.style.overflow='hidden';
+  box.innerHTML=`<button class="sk-x" onclick="sokoClose()" aria-label="${E(L('Funga','Close'))}">×</button><div class="sk-pb">${L('Inapakia…','Loading…')}</div>`;
+  const {data:v}=await sb.from('soko_vendors').select(VCOLS).eq('slug',slug).maybeSingle();
+  if(!v){ box.innerHTML=`<button class="sk-x" onclick="sokoClose()">×</button><div class="sk-pb">${L('Mhudumu huyu hapatikani.','This provider was not found.')}</div>`; return; }
+  const [{data:media},contact]=await Promise.all([
+    sb.from('soko_media').select('url,thumb_url,sort').eq('vendor_id',v.id).order('sort'),
+    loggedIn()?sb.from('soko_vendors').select('phone,whatsapp').eq('id',v.id).maybeSingle():Promise.resolve({data:null})
+  ]);
+  try{ const k='skv_'+slug; if(!sessionStorage.getItem(k)&&v.status==='approved'){ sessionStorage.setItem(k,'1'); sb.rpc('soko_view',{p_slug:slug}); } }catch(e){}
+  const c=catById(v.category_id), ph=contact&&contact.data;
+  const digits=s=>{ let d=String(s||'').replace(/\D/g,''); if(d.startsWith('0')) d='255'+d.slice(1); else if(d.length===9) d='255'+d; return d; };
+  const waNum=ph?digits(ph.whatsapp||ph.phone):'';
+  const waText=encodeURIComponent(L(`Habari ${v.business_name}, nimekuona kwenye SHEREHE HUB (Soko la Sherehe). Ningependa kujua zaidi kuhusu huduma yako.`,`Hello ${v.business_name}, I found you on SHEREHE HUB (Event Marketplace). I would like to know more about your service.`));
+  const gal=(media||[]).filter(m=>m.url!==v.cover_url);
+  box.innerHTML=`<button class="sk-x" onclick="sokoClose()" aria-label="${E(L('Funga','Close'))}">×</button>
+   <div class="sk-pcv" style="${v.cover_url?`background-image:url('${E(v.cover_url)}')`:''}">${v.cover_url?'':E(c?c.icon:'✨')}</div>
+   <div class="sk-pb">
+    <h2>${E(v.business_name)}${v.verified?` <span class="sk-ver" title="${E(L('Imethibitishwa','Verified'))}">✓</span>`:''}</h2>
+    <div class="sk-pm"><span>${E((c?c.icon+' ':'')+catName(c))}</span><span>📍 ${E(v.region)}${v.district?', '+E(v.district):''}</span>${v.price_from!=null?`<span>💰 ${L('Kuanzia','From')} ${fmtTZS(v.price_from)}</span>`:''}${v.instagram?`<span>📸 @${E(String(v.instagram).replace(/^@/,''))}</span>`:''}</div>
+    ${v.status!=='approved'?`<div class="sk-lock">${L('Ukurasa huu bado unasubiri ukaguzi wa SHEREHE HUB.','This page is still waiting for SHEREHE HUB review.')}</div>`:''}
+    ${v.about?`<div class="sk-about">${E(v.about)}</div>`:''}
+    ${gal.length?`<div class="sk-gal">${gal.map(m=>`<img loading="lazy" src="${E(m.thumb_url||m.url)}" alt="" onclick="window.open('${E(m.url)}','_blank')">`).join('')}</div>`:''}
+    ${ph?`<div class="sk-acts"><a class="sk-call" href="tel:+${digits(ph.phone)}">📞 ${L('Piga simu','Call')}</a><a class="sk-wa" href="https://wa.me/${waNum}?text=${waText}" target="_blank" rel="noopener">💬 WhatsApp</a><button type="button" class="sk-sh" onclick="sokoShare('${E(v.slug)}')">🔗 ${L('Shiriki','Share')}</button></div>`
+      :`<div class="sk-lock">🔒 ${L('Ingia au jisajili bure kuona namba ya simu na WhatsApp.','Log in or register free to see the phone number and WhatsApp.')} <button type="button" onclick="sokoGoLogin()">${L('Ingia sasa','Log in now')}</button></div><div class="sk-acts"><button type="button" class="sk-sh" onclick="sokoShare('${E(v.slug)}')">🔗 ${L('Shiriki','Share')}</button></div>`}
+   </div>`;
+};
+window.sokoClose=function(){ $$('sokoModal').hidden=true; document.body.style.overflow=''; if(/^#soko\//.test(location.hash)) history.replaceState(null,'',location.pathname+location.search); };
+window.sokoShare=async function(slug){
+  const url=location.origin+'/v/'+encodeURIComponent(slug);
+  try{ if(navigator.share){ await navigator.share({url,title:'SHEREHE HUB'}); return; } }catch(e){ return; }
+  try{ await navigator.clipboard.writeText(url); toast(L('Link imenakiliwa.','Link copied.')); }catch(e){ window.prompt(L('Nakili link hii:','Copy this link:'),url); }
+};
+window.sokoGoLogin=function(){ sokoClose(); if(loggedIn()) return; try{ setAuthMode('login'); }catch(e){} const f=document.querySelector('#authScreen .auth-panel'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); };
+
+/* ---------- browse actions ---------- */
+window.sokoDoSearch=function(f){ K.f.q=f.q.value||''; K.f.cat=f.cat.value||''; K.f.region=f.region.value||''; if(!K.f.q&&!K.f.cat&&!K.f.region){ K.res=null; renderAll(); return; } search(); };
+window.sokoPickCat=function(id){ K.f.cat=K.f.cat===id?'':id; if(!K.f.q&&!K.f.cat&&!K.f.region){ K.res=null; renderAll(); return; } search(); };
+window.sokoReset=function(){ K.f={q:'',cat:'',region:''}; K.res=null; renderAll(); };
+window.sokoAllCats=function(){ K.allCats=!K.allCats; renderAll(); };
+window.sokoJoin=function(){
+  if(loggedIn()){ K.tab='mine'; const b=document.querySelector('[data-view="soko"]'); showView('soko',b); return; }
+  try{ sessionStorage.setItem('soko_after_login','1'); }catch(e){}
+  try{ setAuthMode('register'); }catch(e){}
+  const f=document.querySelector('#authScreen .auth-panel'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'});
+  toast(L('Fungua akaunti au ingia kwanza, kisha utajaza taarifa za biashara yako.','Create an account or log in first, then you will fill in your business details.'));
+};
+
+/* ---------- in-app view ---------- */
+async function loadMine(){
+  const sb=SB(); if(!sb||!loggedIn()) return;
+  const {data}=await sb.from('soko_vendors').select('*').eq('owner_id',CU().id).order('created_at').limit(1);
+  K.mine=(data&&data[0])||null; K.media=[];
+  if(K.mine){ const {data:m}=await sb.from('soko_media').select('*').eq('vendor_id',K.mine.id).order('sort'); K.media=m||[]; }
+}
+const ST={pending:['Inasubiri ukaguzi','Waiting for review'],approved:['Inaonekana kwa wateja','Live for customers'],rejected:['Imekataliwa','Not approved'],hidden:['Imefichwa','Hidden']};
+function mineHtml(){
+  const v=K.mine||{}; const isNew=!K.mine;
+  const status=v.status?`<div class="sk-row" style="margin-bottom:12px"><span class="sk-st ${v.status}">${E(L(ST[v.status][0],ST[v.status][1]))}</span>${v.status==='rejected'&&v.reject_reason?`<span class="muted">${E(v.reject_reason)}</span>`:''}${v.status==='approved'?`<button type="button" class="gray" onclick="sokoOpen('${E(v.slug)}')">${L('Ona ukurasa wangu','View my page')}</button><button type="button" class="gray" onclick="sokoShare('${E(v.slug)}')">🔗 ${L('Shiriki link','Share link')}</button>`:''}</div>`:'';
+  return `<div class="panel"><div class="panel-heading"><div><h2>${isNew?L('Sajili biashara yako','List your business'):L('Biashara yangu','My business')}</h2><p>${L('Taarifa hizi zitaonekana kwenye Soko la Sherehe baada ya SHEREHE HUB kuzikagua. Ukibadilisha kitu, ukurasa unarudi kwenye ukaguzi.','These details appear in the Event Marketplace after SHEREHE HUB reviews them. If you change anything, the page goes back to review.')}</p></div></div>
+  ${status}
+  <form class="sk-form" id="skForm" onsubmit="event.preventDefault();sokoSave()">
+    <label class="full">${L('Jina la biashara','Business name')} *<input name="business_name" maxlength="80" required value="${E(v.business_name||'')}" placeholder="${E(L('mf. MC Juma wa Kwanza','e.g. MC Juma the First'))}"></label>
+    <label>${L('Huduma unayotoa','Service you offer')} *<select name="category_id" required>${catOptions(v.category_id||'',L('Chagua huduma','Choose a service'))}</select></label>
+    <label>${L('Kuanzia bei (TZS)','Starting price (TZS)')}<input name="price_from" type="number" min="0" step="1000" value="${v.price_from!=null?E(v.price_from):''}" placeholder="300000"></label>
+    <label>${L('Mkoa','Region')} *<select name="region" required>${regionOptions(v.region||'',L('Chagua mkoa','Choose a region'))}</select></label>
+    <label>${L('Wilaya / Eneo','District / Area')}<input name="district" maxlength="60" value="${E(v.district||'')}" placeholder="${E(L('mf. Kinondoni','e.g. Kinondoni'))}"></label>
+    <label>${L('Namba ya simu','Phone number')} *<input name="phone" type="tel" required value="${E(v.phone||K.myPhone||'')}" placeholder="0712 345 678"><small>${L('Inaonekana kwa walioingia tu.','Shown to signed-in users only.')}</small></label>
+    <label>WhatsApp<input name="whatsapp" type="tel" value="${E(v.whatsapp||'')}" placeholder="${E(L('Kama ni tofauti na simu','If different from phone'))}"></label>
+    <label class="full">Instagram<input name="instagram" maxlength="60" value="${E(v.instagram||'')}" placeholder="@jina_lako"></label>
+    <label class="full">${L('Maelezo ya huduma yako','About your service')}<textarea name="about" maxlength="1200" placeholder="${E(L('Eleza unachofanya, uzoefu wako, vifurushi vyako na maeneo unayofika.','Describe what you do, your experience, your packages and the areas you cover.'))}">${E(v.about||'')}</textarea></label>
+    <div class="full" style="grid-column:1/-1"><div style="font-weight:600;font-size:13px;margin-bottom:6px">${L('Picha za kazi zako','Photos of your work')} <small class="muted">(${L('hadi 8; ya kwanza ni picha kuu','up to 8; the first is the cover')})</small></div>
+      ${isNew?`<div class="sk-empty">${L('Hifadhi taarifa kwanza, kisha utaweka picha.','Save your details first, then add photos.')}</div>`:`<div class="sk-ph">${K.media.map((m,i)=>`<div class="t${m.url===v.cover_url?' cv':''}" style="background-image:url('${E(m.thumb_url||m.url)}')" onclick="sokoCover('${m.id}')" title="${E(L('Bonyeza kuifanya picha kuu','Tap to make it the cover'))}"><button type="button" onclick="event.stopPropagation();sokoDelPhoto('${m.id}')" aria-label="${E(L('Futa','Delete'))}">×</button></div>`).join('')}${K.media.length<8?`<label class="add">＋ ${L('Ongeza picha','Add photos')}<input type="file" accept="image/*" multiple hidden onchange="sokoUpload(this)"></label>`:''}</div>`}
+    </div>
+    <div class="sk-row full" style="grid-column:1/-1;margin-top:4px"><button type="submit" class="primary" id="skSave">${isNew?L('Tuma kwa ukaguzi','Submit for review'):L('Hifadhi mabadiliko','Save changes')}</button>${!isNew&&v.status!=='hidden'?`<button type="button" class="gray" onclick="sokoHide(true)">${L('Ficha ukurasa wangu','Hide my page')}</button>`:''}${!isNew&&v.status==='hidden'?`<button type="button" class="gray" onclick="sokoHide(false)">${L('Rudisha ukurasa wangu','Show my page again')}</button>`:''}</div>
+  </form></div>`;
+}
+async function renderApp(){
+  const box=$$('sokoApp'); if(!box) return;
+  if(!K.loaded) await loadBase();
+  if(K.tab==='mine'&&K.mine===null&&loggedIn()&&!K._mineLoaded){ K._mineLoaded=true; box.innerHTML=`<div class="panel">${L('Inapakia…','Loading…')}</div>`; await loadMine(); await loadMyPhone(); }
+  box.innerHTML=`<div class="sk-tabs"><button type="button" class="${K.tab==='browse'?'on':''}" onclick="sokoTab('browse')">🔍 ${L('Tafuta wahudumu','Find providers')}</button><button type="button" class="${K.tab==='mine'?'on':''}" onclick="sokoTab('mine')">🎤 ${L('Biashara yangu','My business')}</button></div>`
+    +(K.tab==='browse'?`<div class="soko">${browseHtml(true)}</div>`:mineHtml());
+}
+async function loadMyPhone(){ try{ const {data}=await SB().from('profiles').select('phone').eq('id',CU().id).maybeSingle(); K.myPhone=(data&&data.phone)||''; }catch(e){} }
+window.sokoTab=async function(t){ K.tab=t; if(t==='mine'&&!K._mineLoaded){ K._mineLoaded=true; await loadMine(); await loadMyPhone(); } if(t==='browse'&&!K.feat.length) await loadFeatured(); renderApp(); };
+window.sokoAppOpen=async function(){ if(!K.loaded) await loadBase(); if(!K.feat.length) await loadFeatured(); renderApp(); };
+const slugify=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'huduma';
+window.sokoSave=async function(){
+  const f=$$('skForm'); if(!f) return; const sb=SB(); const btn=$$('skSave');
+  const d=Object.fromEntries(new FormData(f).entries());
+  const phone=String(d.phone||'').trim();
+  if(String(phone).replace(/\D/g,'').length<9){ toast(L('Weka namba sahihi ya simu.','Enter a valid phone number.')); return; }
+  const row={business_name:d.business_name.trim(),category_id:d.category_id,region:d.region,district:(d.district||'').trim()||null,phone,whatsapp:(d.whatsapp||'').trim()||null,instagram:(d.instagram||'').trim().replace(/^@/,'')||null,about:(d.about||'').trim()||null,price_from:d.price_from===''?null:Number(d.price_from)};
+  btn.disabled=true;
+  let res;
+  if(K.mine) res=await sb.from('soko_vendors').update(row).eq('id',K.mine.id).select('*').maybeSingle();
+  else res=await sb.from('soko_vendors').insert(Object.assign({owner_id:CU().id,slug:slugify(row.business_name)+'-'+Math.random().toString(36).slice(2,6)},row)).select('*').maybeSingle();
+  btn.disabled=false;
+  if(res.error){ toast(L('Imeshindikana kuhifadhi: ','Could not save: ')+String(res.error.message||'').slice(0,90)); return; }
+  K.mine=res.data; toast(L('Imehifadhiwa. SHEREHE HUB itakagua ukurasa wako hivi karibuni.','Saved. SHEREHE HUB will review your page soon.')); renderApp();
+};
+window.sokoHide=async function(h){
+  if(!K.mine) return; const {data,error}=await SB().from('soko_vendors').update({status:h?'hidden':'pending'}).eq('id',K.mine.id).select('*').maybeSingle();
+  if(error){ toast(String(error.message).slice(0,90)); return; } K.mine=data; toast(h?L('Ukurasa wako umefichwa.','Your page is hidden.'):L('Ukurasa umerudishwa kwenye ukaguzi.','Your page is back in review.')); renderApp();
+};
+function shrink(file,max,q){ return new Promise((ok,no)=>{ const im=new Image(); const u=URL.createObjectURL(file); im.onload=()=>{ const r=Math.min(1,max/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*r); c.height=Math.round(im.height*r); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',q); }; im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('img')); }; im.src=u; }); }
+window.sokoUpload=async function(inp){
+  const sb=SB(); if(!K.mine) return; const files=[...inp.files].slice(0,8-K.media.length); inp.value='';
+  if(!files.length) return; toast(L('Inapakia picha…','Uploading photos…'));
+  const uid=CU().id; let n=0;
+  for(const file of files){
+    try{
+      const big=await shrink(file,1280,.82), sm=await shrink(file,420,.78);
+      const key=uid+'/'+K.mine.id+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      const a=await sb.storage.from('soko').upload(key+'.jpg',big,{contentType:'image/jpeg',cacheControl:'31536000'}); if(a.error) throw a.error;
+      const b=await sb.storage.from('soko').upload(key+'_t.jpg',sm,{contentType:'image/jpeg',cacheControl:'31536000'}); if(b.error) throw b.error;
+      const url=sb.storage.from('soko').getPublicUrl(key+'.jpg').data.publicUrl, thumb=sb.storage.from('soko').getPublicUrl(key+'_t.jpg').data.publicUrl;
+      const {data,error}=await sb.from('soko_media').insert({vendor_id:K.mine.id,url,thumb_url:thumb,sort:K.media.length}).select('*').maybeSingle(); if(error) throw error;
+      K.media.push(data); n++;
+      if(!K.mine.cover_url){ const r=await sb.from('soko_vendors').update({cover_url:thumb}).eq('id',K.mine.id).select('*').maybeSingle(); if(r.data) K.mine=r.data; }
+    }catch(e){ toast(L('Picha moja imeshindikana: ','One photo failed: ')+String(e.message||e).slice(0,60)); }
+  }
+  if(n) toast(L(`Picha ${n} zimeongezwa.`,`${n} photo(s) added.`)); renderApp();
+};
+window.sokoCover=async function(mid){ const m=K.media.find(x=>x.id===mid); if(!m||!K.mine) return; const r=await SB().from('soko_vendors').update({cover_url:m.thumb_url||m.url}).eq('id',K.mine.id).select('*').maybeSingle(); if(r.data){ K.mine=r.data; toast(L('Picha kuu imebadilishwa.','Cover photo changed.')); renderApp(); } };
+window.sokoDelPhoto=async function(mid){
+  const m=K.media.find(x=>x.id===mid); if(!m) return; const sb=SB();
+  const {error}=await sb.from('soko_media').delete().eq('id',mid); if(error){ toast(String(error.message).slice(0,80)); return; }
+  try{ const path=u=>decodeURIComponent(String(u).split('/object/public/soko/')[1]||''); await sb.storage.from('soko').remove([path(m.url),path(m.thumb_url)].filter(Boolean)); }catch(e){}
+  K.media=K.media.filter(x=>x.id!==mid);
+  if(K.mine&&(K.mine.cover_url===m.thumb_url||K.mine.cover_url===m.url)){ const nx=K.media[0]; const r=await sb.from('soko_vendors').update({cover_url:nx?(nx.thumb_url||nx.url):null}).eq('id',K.mine.id).select('*').maybeSingle(); if(r.data) K.mine=r.data; }
+  renderApp();
+};
+
+/* ---------- admin ---------- */
+window.sokoAdminLoad=async function(){
+  const box=$$('adminSoko'); if(!box||!ADM()) return; const sb=SB(); if(!sb) return;
+  if(!K.loaded) await loadBase();
+  const {data}=await sb.from('soko_vendors').select('*').order('created_at',{ascending:false}).limit(300);
+  K.admin.list=data||[]; renderAdmin();
+};
+function renderAdmin(){
+  const box=$$('adminSoko'); if(!box) return; const A=K.admin;
+  const cnt=s=>A.list.filter(v=>s==='all'||v.status===s).length;
+  const list=A.list.filter(v=>A.filter==='all'||v.status===A.filter);
+  box.innerHTML=`<div class="sk-sw"><button type="button" class="tg${K.pub?' on':''}" onclick="sokoTogglePublic()" aria-label="${E(L('Washa au zima','Turn on or off'))}"></button><div style="flex:1;min-width:200px"><b>${K.pub?L('Soko liko HEWANI kwa kila mtu','The marketplace is LIVE for everyone'):L('Soko limefichwa (majaribio)','The marketplace is hidden (preview)')}</b><div class="muted" style="font-size:12.5px">${K.pub?L('Kila mtu anaona Soko juu ya ukurasa wa kuingia.','Everyone sees the marketplace above the login page.'):L('Ni wasimamizi tu na link ya majaribio (?soko=preview) wanaoliona.','Only administrators and the preview link (?soko=preview) can see it.')}</div></div><a class="gray" style="padding:8px 12px;border-radius:10px;text-decoration:none" href="/?soko=preview" target="_blank" rel="noopener">${L('Fungua majaribio','Open preview')}</a></div>
+  <div class="sk-tabs">${[['pending',L('Wanasubiri','Waiting')],['approved',L('Hewani','Live')],['rejected',L('Waliokataliwa','Not approved')],['hidden',L('Waliojificha','Hidden')],['all',L('Wote','All')]].map(([k,t])=>`<button type="button" class="${A.filter===k?'on':''}" onclick="sokoAdmFilter('${k}')">${t} (${cnt(k)})</button>`).join('')}</div>
+  <div class="sk-adm">${list.length?list.map(v=>{ const c=catById(v.category_id); return `<div class="it"><div class="im" style="${v.cover_url?`background-image:url('${E(v.cover_url)}')`:''}">${v.cover_url?'':E(c?c.icon:'✨')}</div>
+    <div class="in"><b>${E(v.business_name)} ${v.verified?'<span class="sk-ver">✓</span>':''} ${v.featured?'★':''}</b><small>${E(catName(c))} · ${E(v.region)}${v.district?', '+E(v.district):''} · ${E(v.phone)} · ${L('Waliotazama','Views')}: ${v.views||0}</small><br><span class="sk-st ${v.status}">${E(L(ST[v.status][0],ST[v.status][1]))}</span>${v.reject_reason?` <small>${E(v.reject_reason)}</small>`:''}</div>
+    <div class="sk-row"><button type="button" class="gray" onclick="sokoOpen('${E(v.slug)}')">${L('Tazama','View')}</button>${v.status!=='approved'?`<button type="button" class="primary" onclick="sokoAdm('${v.id}','approve')">${L('Idhinisha','Approve')}</button>`:''}${v.status!=='rejected'?`<button type="button" class="gray" onclick="sokoAdm('${v.id}','reject')">${L('Kataa','Reject')}</button>`:''}<button type="button" class="gray" onclick="sokoAdm('${v.id}','feature')">${v.featured?L('Ondoa pendekezo','Unfeature'):'★ '+L('Pendekeza','Feature')}</button><button type="button" class="gray" onclick="sokoAdm('${v.id}','verify')">${v.verified?L('Ondoa ✓','Remove ✓'):'✓ '+L('Thibitisha','Verify')}</button></div></div>`; }).join(''):`<div class="sk-empty">${L('Hakuna mhudumu hapa.','No providers here.')}</div>`}</div>`;
+}
+window.sokoAdmFilter=function(f){ K.admin.filter=f; renderAdmin(); };
+window.sokoTogglePublic=async function(){
+  const nv=!K.pub; const ok=await window.confirmDialog({title:nv?L('Weka Soko hewani?','Make the marketplace live?'):L('Ficha Soko?','Hide the marketplace?'),text:nv?L('Kila mtu ataona Soko la Sherehe juu ya ukurasa wa kuingia.','Everyone will see the Event Marketplace above the login page.'):L('Soko litaonekana kwa wasimamizi na link ya majaribio tu.','Only administrators and the preview link will see the marketplace.'),ok:nv?L('Weka hewani','Go live'):L('Ficha','Hide'),cancel:L('Ghairi','Cancel'),tone:'primary',icon:'info'});
+  if(!ok) return;
+  const {error}=await SB().from('app_flags').upsert({key:'soko_public',value:nv,updated_at:new Date().toISOString()});
+  if(error){ toast(String(error.message).slice(0,90)); return; } K.pub=nv; renderAdmin(); renderHome(); toast(nv?L('Soko liko hewani.','The marketplace is live.'):L('Soko limefichwa.','The marketplace is hidden.'));
+};
+window.sokoAdm=async function(id,act){
+  const v=K.admin.list.find(x=>x.id===id); if(!v) return; let patch={};
+  if(act==='approve') patch={status:'approved',reject_reason:null};
+  if(act==='reject'){ const r=window.prompt(L('Sababu ya kukataa (mhudumu ataiona):','Reason (the provider will see it):'),''); if(r===null) return; patch={status:'rejected',reject_reason:r.trim()||null}; }
+  if(act==='feature') patch={featured:!v.featured};
+  if(act==='verify') patch={verified:!v.verified};
+  const {data,error}=await SB().from('soko_vendors').update(patch).eq('id',id).select('*').maybeSingle();
+  if(error){ toast(String(error.message).slice(0,90)); return; }
+  Object.assign(v,data); renderAdmin(); const n=await SB().rpc('soko_counts'); K.counts={}; ((n&&n.data)||[]).forEach(r=>K.counts[r.category_id]=Number(r.n)||0); await loadFeatured(); renderHome();
+};
+
+/* ---------- boot + auth watch ---------- */
+async function boot(){
+  for(let i=0;i<40&&!SB();i++) await new Promise(r=>setTimeout(r,250));
+  if(!SB()) return;
+  await loadBase(); await loadFeatured();
+  sync(); renderHome();
+  const m=location.hash.match(/^#soko\/([a-z0-9-]+)/i); if(m&&enabled()) sokoOpen(m[1]);
+}
+function sync(){
+  const uid=loggedIn()?CU().id:null, adm=ADM();
+  const changed=uid!==K.uid||adm!==K.adm; K.uid=uid; K.adm=adm;
+  const g=$$('sokoNavGroup'); if(g) g.style.display=(uid&&(K.pub||K.preview||adm))?'':'none';
+  if(changed){ K.mine=null; K._mineLoaded=false; renderHome();
+    if(uid){ let go=false; try{ go=sessionStorage.getItem('soko_after_login')==='1'; if(go) sessionStorage.removeItem('soko_after_login'); }catch(e){} if(go&&enabled()){ K.tab='mine'; setTimeout(()=>{ const b=document.querySelector('[data-view="soko"]'); showView('soko',b); },600); } }
+  }
+}
+setInterval(()=>{ if(K.loaded) sync(); },1500);
+window.addEventListener('langchange',()=>{ try{ renderAll(); if($$('adminSoko')&&K.admin.list.length) renderAdmin(); if(!$$('sokoModal').hidden) sokoClose(); }catch(e){} });
+const _sv=window.showView; window.showView=function(id,btn){ const r=_sv.apply(this,arguments); if(id==='soko'){ sokoAppOpen(); } if(id==='admin'){ setTimeout(()=>sokoAdminLoad(),300); } return r; };
+window.__soko=K;
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
 </body>
