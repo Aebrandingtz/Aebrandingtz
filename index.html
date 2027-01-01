@@ -163,14 +163,26 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 #authError{display:none;background:var(--bad-soft);color:var(--bad);border:1px solid #f3c5c0;padding:10px 12px;border-radius:var(--r-sm);margin:0 0 14px;font-size:13px}
 .auth-form label{margin:12px 0 6px}
 .auth-input{position:relative}
-.auth-svc{border:0;padding:0;margin:14px 0 4px;display:grid;gap:8px;min-width:0}
-.auth-svc legend{font-weight:600;font-size:14px;margin-bottom:8px;padding:0}
-.auth-svc label{display:flex;align-items:flex-start;gap:10px;border:1px solid #d7deec;border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff;margin:0;transition:border-color .15s,background .15s}
-.auth-svc input{margin:3px 0 0;accent-color:#1d2f7a;flex:none;width:16px;height:16px}
-.auth-svc span{display:flex;flex-direction:column;gap:2px;font-weight:400}
-.auth-svc b{font-size:14px;color:#1a2240}.auth-svc small{font-size:12px;color:#5f6a86;line-height:1.35}
-.auth-svc label:has(input:checked){border-color:#1d2f7a;background:#f1f4fc}
-.auth-svc label:focus-within{outline:2px solid #1d2f7a;outline-offset:1px}
+.auth-svc{border:0;padding:0;margin:16px 0 6px;display:grid;gap:10px;min-width:0}
+.auth-svc legend{font-weight:600;font-size:14px;margin-bottom:10px;padding:0;color:#1a2240}
+.auth-svc>label{--ac:#2c4bd6;position:relative;display:flex;align-items:center;gap:14px;border:1px solid #e1e6f0;border-radius:14px;padding:12px 14px;cursor:pointer;background:#fff;margin:0;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:border-color .18s,box-shadow .18s,background .18s}
+.auth-svc>label:hover{border-color:color-mix(in srgb,var(--ac) 45%,#e1e6f0);box-shadow:0 4px 14px -6px color-mix(in srgb,var(--ac) 35%,transparent)}
+.auth-svc>label input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.auth-svc .as-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 11%,#fff);color:var(--ac)}
+.auth-svc .as-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.auth-svc .as-tx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0;font-weight:400}
+.auth-svc b{font-size:14.5px;color:#141a33;font-weight:600}.auth-svc small{font-size:12.5px;color:#667091;line-height:1.4}
+.auth-svc .as-ck{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #cdd4e3;display:grid;place-items:center;transition:background .18s,border-color .18s}
+.auth-svc .as-ck svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.auth-svc>label:has(input:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 5%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 14%,transparent)}
+.auth-svc>label:has(input:checked) .as-ic{background:var(--ac);color:#fff}
+.auth-svc>label:has(input:checked) .as-ck{background:var(--ac);border-color:var(--ac)}.auth-svc>label:has(input:checked) .as-ck svg{opacity:1}
+.auth-svc>label:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
+.auth.is-register.svc-vendor label[for=authPassword],.auth.is-register.svc-vendor .auth-input.has-eye{display:none}
+.auth-svc-sub{margin:-2px 0 2px 14px;padding:12px 14px;border-left:2px solid #7c3aed;background:#faf8ff;border-radius:0 12px 12px 0}
+.auth-svc-sub label{font-size:13px;font-weight:600;color:#3b2a6b;margin:0 0 6px;display:block}
+.auth-svc-sub select{width:100%;border:1px solid #d9d2ee;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff}
+@media (prefers-reduced-motion:reduce){.auth-svc>label,.auth-svc .as-ck{transition:none}}
 .auth-input input{padding-left:42px;min-height:46px;border-radius:6px}
 .auth-input .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .auth-input .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;padding:8px;color:var(--muted)}
@@ -2234,11 +2246,12 @@ body.svc-photog #collNavGroup{display:block!important}
         <div class="auth-input"><svg class="i ico"><use href="#i-phone"/></svg><input id="authPhone" type="tel" placeholder="0712 345 678" autocomplete="tel"></div>
         <fieldset class="auth-svc" id="authSvc">
           <legend>I am joining as</legend>
-          <label><input type="radio" name="authSvc" value="host"><span><b>Event host</b><small>Weddings, send-offs, birthdays: guests, cards, invitations and check-in</small></span></label>
-          <label><input type="radio" name="authSvc" value="vendor"><span><b>Event service provider</b><small>MC, DJ, photographer, venue, decor, catering and more: list your business</small></span></label>
-          <label><input type="radio" name="authSvc" value="tickets"><span><b>Ticket seller</b><small>Sell tickets for your event and scan them at the gate</small></span></label>
-          <label><input type="radio" name="authSvc" value="sms"><span><b>Bulk SMS</b><small>Send SMS to customers, members and parents</small></span></label>
-          <label><input type="radio" name="authSvc" value="vikoba"><span><b>Vikoba (savings group)</b><small>Members, contributions, loans and the share-out</small></span></label>
+          <label style="--ac:#2c4bd6"><input type="radio" name="authSvc" value="host" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/><path d="M12 2v3"/></svg></span><span class="as-tx"><b>Event host</b><small>Weddings, send-offs, birthdays: guests, cards, invitations and check-in</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+          <label style="--ac:#7c3aed"><input type="radio" name="authSvc" value="vendor" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5 14v6h14v-6"/></svg></span><span class="as-tx"><b>Event service provider</b><small>MC, DJ, photographer, venue, decor, catering and more: list your business</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+          <div class="auth-svc-sub" id="authSvcSub" hidden><label for="authCat">Which service do you offer?</label><select id="authCat"></select></div>
+          <label style="--ac:#b7791f"><input type="radio" name="authSvc" value="tickets" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3z" transform="translate(0 2)"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span><span class="as-tx"><b>Ticket seller</b><small>Sell tickets for your event and scan them at the gate</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+          <label style="--ac:#15803d"><input type="radio" name="authSvc" value="sms" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="as-tx"><b>Bulk SMS</b><small>Send SMS to customers, members and parents</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+          <label style="--ac:#0f766e"><input type="radio" name="authSvc" value="vikoba" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg></span><span class="as-tx"><b>Vikoba (savings group)</b><small>Members, contributions, loans and the share-out</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
         </fieldset>
       </div>
 
@@ -2341,7 +2354,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.96</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.97</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -4638,6 +4651,13 @@ window.setAuthMode = function(mode){
 };
 window.toggleAuthField = function(id){ const i=$(id); if(i) i.type = i.type==='password'?'text':'password'; };
 
+window.authSvcChange=function(){
+  const v=(document.querySelector('input[name="authSvc"]:checked')||{}).value, sub=$('authSvcSub'), sel=$('authCat'); if(!sub) return;
+  sub.hidden=v!=='vendor'; const au=$('authScreen'); if(au) au.classList.toggle('svc-vendor',v==='vendor');
+  if(v==='vendor'&&sel&&window.sokoCatOptions){ const cur=sel.value; sel.innerHTML=window.sokoCatOptions(cur); if(sel.options.length<2) setTimeout(()=>{ try{ if(!sub.hidden&&sel.options.length<2) authSvcChange(); }catch(e){} },1200); }
+  const btn=document.querySelector('.auth-register-btn'); if(btn) btn.textContent=v==='vendor'?'Continue':'Create account';
+};
+window.addEventListener('langchange',()=>{ try{ if(document.querySelector('input[name="authSvc"]:checked')) authSvcChange(); }catch(e){} });
 window.signUp = async function(){
   clearAuthError();
   if(!supabaseClient) initSupabaseAuth();
@@ -4649,7 +4669,7 @@ window.signUp = async function(){
   if(!email) return showAuthError('Please enter your email.');
   const svcEl=document.querySelector('input[name="authSvc"]:checked'); const svc=svcEl?svcEl.value:'';
   if(!svc){ const fs=$('authSvc'); if(fs) fs.scrollIntoView({block:'center',behavior:'smooth'}); return showAuthError('Please choose what you are joining as.'); }
-  if(svc==='vendor'){ if(window.sokoJoin){ await window.sokoJoin({full_name:name,phone,email}); } return; }
+  if(svc==='vendor'){ const cat=($('authCat')||{}).value||''; if(!cat){ $('authCat')&&$('authCat').focus(); return showAuthError('Please choose the service you offer.'); } if(window.sokoJoin){ await window.sokoJoin({full_name:name,phone,email,category_id:cat}); } return; }
   if(password.length<8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) return showAuthError('Your password needs at least 8 characters, with both letters and numbers.');
   const btn=document.querySelector('.auth-register-btn'); btn.disabled=true; const old=btn.textContent; btn.textContent='Creating your account…';
   try{
@@ -10018,7 +10038,7 @@ function svcShowChooser(first){
   else SVC.picked=new Set(SVC_PICK.filter(k=>svcSt(k).chosen));
   el.innerHTML=`<div class="svc-box"><h1>${first?'What do you need SHEREHE HUB for?':'My services'}</h1>
     <p>${first?'Choose the service you need. You will only see that part of the app. You can add another service later.':'Add or remove services. Paid services need an active subscription.'}</p>
-    <div class="svc-grid">${(first?SVC_PICK.filter(k=>k!=='photographer'):SVC_PICK).map(k=>svcCardHtml(k,SVC.picked.has(k))).join('')}${first?`<button type="button" class="svc-card" style="--sc:#7c3aed" onclick="svcVendor()"><span class="svc-tick"></span><b>${S_('Mhudumu wa sherehe','Event service provider')}</b><span>${S_('MC, DJ, mpiga picha, ukumbi, mapambo, chakula na wengine: sajili biashara yako kwenye Soko la Sherehe bila malipo.','MC, DJ, photographer, venue, decor, catering and more: list your business in the Event Marketplace for free.')}</span></button>`:''}</div>
+    <div class="svc-grid">${(first?SVC_PICK.filter(k=>k!=='photographer'):SVC_PICK).map(k=>svcCardHtml(k,SVC.picked.has(k))).join('')}${(first||!(SVC.me&&SVC.me.is_vendor))?`<button type="button" class="svc-card" style="--sc:#7c3aed" onclick="svcVendor()"><span class="svc-tick"></span><b>${S_('Mhudumu wa sherehe','Event service provider')}</b><span>${S_('MC, DJ, mpiga picha, ukumbi, mapambo, chakula na wengine: sajili biashara yako kwenye Soko la Sherehe bila malipo.','MC, DJ, photographer, venue, decor, catering and more: list your business in the Event Marketplace for free.')}</span></button>`:''}</div>
     <div id="svcPkgBox"></div>
     <div class="svc-actions"><button class="primary" id="svcGo" type="button" onclick="svcSave()" ${SVC.picked.size?'':'disabled'}>${first?'Continue':'Save'}</button>${first?'':'<button class="gray" type="button" onclick="svcCloseChooser()">Cancel</button>'}<button class="gray" type="button" onclick="logout()">Sign out</button></div></div>`;
   try{ svcPkgLoad(); }catch(e){}
@@ -14955,6 +14975,8 @@ window.openAuthContact=function(){ const o=document.getElementById('acOv'); if(o
 window.closeAuthContact=function(){ const o=document.getElementById('acOv'); if(o) o.style.display='none'; };
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') window.closeAuthContact(); });
 window.SW_EXACT = {
+"Which service do you offer?":"Unatoa huduma gani?",
+"Please choose the service you offer.":"Tafadhali chagua huduma unayotoa.",
 "I am joining as":"Ninajiunga kama",
 "Event host":"Mwenyeji wa sherehe",
 "Weddings, send-offs, birthdays: guests, cards, invitations and check-in":"Harusi, send-off, birthday: wageni, kadi, mialiko na kupokea wageni",
@@ -18691,7 +18713,7 @@ window.sokoJoin=async function(pre){
   if(!K.loaded) await loadBase();
   const ov=$$('sokoModal'), box=$$('sokoModalBox'); ov.hidden=false; document.body.style.overflow='hidden';
   let d={}; try{ d=JSON.parse(localStorage.getItem('soko_draft')||'{}')||{}; }catch(e){}
-  pre=(pre&&typeof pre==='object')?pre:{}; if(pre.phone&&!d.phone) d.phone=pre.phone;
+  pre=(pre&&typeof pre==='object')?pre:{}; if(pre.phone&&!d.phone) d.phone=pre.phone; if(pre.category_id) d.category_id=pre.category_id;
   box.innerHTML=`${X()}<div class="sk-pb sk-join">
     <h2 id="skTitle">${L('Sajili biashara yako','List your business')}</h2>
     <p class="muted">${L('Bila malipo. Jaza taarifa za huduma yako na ufungue akaunti yako hapa hapa. SHEREHE HUB ikishakagua, wateja wataanza kukuona na kukupigia moja kwa moja.','Free. Fill in your service details and create your account right here. Once SHEREHE HUB reviews it, customers will start finding you and contacting you directly.')}</p>
@@ -18715,6 +18737,7 @@ window.sokoJoin=async function(pre){
       <p class="full muted" style="font-size:12px;margin:0">${L('Kwa kusajili unakubali taarifa za biashara yako zionyeshwe kwa umma kwenye SHEREHE HUB baada ya ukaguzi.','By listing you agree that your business details are shown publicly on SHEREHE HUB after review.')}</p>
     </form></div>`;
 };
+window.sokoCatOptions=function(sel){ const b=L('Chagua huduma yako','Choose your service'); return K.loaded?catOptions(sel||'',b):`<option value="">${E(b)}</option>`; };
 window.sokoJoinLogin=function(){ try{ sessionStorage.setItem('soko_after_login','1'); }catch(e){} sokoGoLogin(); toast(L('Ingia kwenye akaunti yako, kisha utajaza taarifa za biashara yako.','Log in to your account, then fill in your business details.')); };
 window.sokoJoinSend=async function(){
   const f=$$('skJoinForm'); if(!f) return; const sb=SB(); const btn=$$('skJoinBtn');
