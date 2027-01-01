@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.104</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.105</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -18555,6 +18555,21 @@ button.sk-cat.on .go{background:var(--gc);color:#fff}
 @media (prefers-reduced-motion:reduce){.sk-col img{transition:none}.sk-col figure[role=link]:hover img{transform:none}}
 @media (max-width:900px){ .sk-hero{grid-template-columns:1fr;gap:24px;padding:32px 26px 28px} .sk-col{height:300px} }
 @media (max-width:760px){ .sk-hero{padding:26px 18px 22px} .sk-hero h2{font-size:30px} .sk-col{height:230px;gap:6px} .sk-col figure{border-radius:10px} }
+
+/* ---- v4b: desktop hero layout: text + search on the left, picture on the right ---- */
+@media (min-width:901px){
+  .sk-hero:not(.no-art):not(.in-app){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"txt art" "srch art";grid-template-rows:auto 1fr;column-gap:48px;row-gap:22px;align-items:start;padding:48px 48px 44px}
+  .sk-hero:not(.no-art):not(.in-app) .sk-hin{grid-area:txt;align-self:end}
+  .sk-hero:not(.no-art):not(.in-app) .sk-hsearch{grid-area:srch;grid-column:auto;align-self:start}
+  .sk-hero:not(.no-art):not(.in-app) .sk-col{grid-area:art;align-self:center}
+  .sk-hero:not(.no-art):not(.in-app) .sk-col.n1{justify-items:end}
+  .sk-hero:not(.no-art):not(.in-app) .sk-col.n1 figure{max-width:100%;width:fit-content}
+  .sk-hero:not(.no-art):not(.in-app) .sk-col.n1 img{max-height:500px;width:auto;max-width:100%}
+  .sk-hero:not(.no-art):not(.in-app) .sk-search{flex-wrap:wrap}
+  .sk-hero:not(.no-art):not(.in-app) .sk-search .fld.q{flex:1 1 100%;border-bottom:1px solid var(--sk-line)}
+  .sk-hero:not(.no-art):not(.in-app) .sk-search .fld.q+.fld{border-left:0}
+  .sk-hero:not(.no-art):not(.in-app) .sk-search input,.sk-hero:not(.no-art):not(.in-app) .sk-search select{height:52px}
+}
 </style>
 <div id="sokoModal" class="sk-ov" hidden onclick="if(event.target===this)sokoClose()"><div class="sk-box" id="sokoModalBox" role="dialog" aria-modal="true"></div></div>
 <script>
