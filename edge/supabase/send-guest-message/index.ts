@@ -113,12 +113,22 @@ async function sendWhatsAppNextSms(o: { to: string; vars: Record<string, string>
     reference: o.ref.slice(0, 50),
   };
   const path = o.test ? "/api/whatsapp/v2/test/text/single" : "/api/whatsapp/v2/text/single";
-  const res = await fetch(`${NEXTSMS_BASE_URL}${path}`, {
-    method: "POST",
-    headers: { Authorization: bearer(NEXTSMS_API_TOKEN), "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(body),
-  });
-  return readNextSms(res, await res.text(), "WhatsApp");
+  /* V127.113: NextSMS keeps the template under its display name ("Sherehe Kadi Ramani"), while the secret may hold the
+     Meta-style name ("sherehe_kadi_ramani"). Try the name as set first, then the display form, only when NextSMS says the
+     template name is unknown. */
+  const names = [...new Set([NEXTSMS_WA_TEMPLATE, NEXTSMS_WA_TEMPLATE.replace(/_/g, " ").replace(/\s+/g, " ").trim().replace(/\b\w/g, (c) => c.toUpperCase())])].filter(Boolean);
+  let last: Response | null = null, lastText = "";
+  for (const name of names) {
+    const res = await fetch(`${NEXTSMS_BASE_URL}${path}`, {
+      method: "POST",
+      headers: { Authorization: bearer(NEXTSMS_API_TOKEN), "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ ...body, template: name }),
+    });
+    const text = await res.text();
+    last = res; lastText = text;
+    if (!(res.status === 422 && /template name/i.test(text))) break;
+  }
+  return readNextSms(last as Response, lastText, "WhatsApp");
 }
 
 Deno.serve(async (req) => {
