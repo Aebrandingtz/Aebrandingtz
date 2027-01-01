@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.106</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.107</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -18795,10 +18795,7 @@ function browseHtml(inApp){
     <section class="sk-sec" id="skResults"><div class="sk-h"><h3>${E(title)} ${count}</h3>${filtersOn()?`<button type="button" class="lnk" onclick="sokoReset()">${L('Ondoa vichujio','Clear filters')}</button>`:''}</div>
     ${searching?toolbar():''}
     ${K.busy?`<div class="sk-empty">${L('Inatafuta…','Searching…')}</div>`:list.length?`<div class="sk-grid">${list.map(card).join('')}</div>`:`<div class="sk-empty">${searching?L('Hakuna mhudumu anayelingana na utafutaji huu bado. Jaribu mkoa mwingine, huduma nyingine au ondoa tarehe.','No providers match this search yet. Try another region or service, or remove the date.'):L('Wahudumu wa kwanza wataonekana hapa hivi karibuni.','The first providers will appear here soon.')}</div>`}</section>
-    ${inApp?'':`<section class="sk-sec sk-how"><div class="sk-h"><h3>${L('Jinsi inavyofanya kazi','How it works')}</h3></div><ol>
-      <li><span class="hi">${ui('search')}</span><b>${L('Tafuta huduma','Search for a service')}</b><span>${L('Chagua huduma, mkoa na tarehe ya sherehe yako.','Choose the service, region and date of your event.')}</span></li>
-      <li><span class="hi">${ui('eye')}</span><b>${L('Linganisha','Compare')}</b><span>${L('Tazama picha za kazi, vifurushi, bei na tarehe zilizojaa.','Look at photos of their work, packages, prices and booked dates.')}</span></li>
-      <li><span class="hi">${ui('send')}</span><b>${L('Omba bei','Ask for a quote')}</b><span>${L('Tuma ombi lako au wasiliana nao kwa simu na WhatsApp.','Send your request or contact them by phone and WhatsApp.')}</span></li></ol></section>`}
+
     <div class="sk-cta"><div class="tx"><b>${L('Unatoa huduma za sherehe?','Do you provide event services?')}</b><span>${L('Weka biashara yako hapa bila malipo. Onyesha kazi zako na vifurushi vyako, upokee maombi ya bei kutoka kwa wateja wa kweli.','List your business here for free. Show your work and packages, and receive quote requests from real customers.')}</span>
       <ul class="sk-ben"><li>${ui('check')}${L('Usajili ni bure','Free to list')}</li><li>${ui('check')}${L('Wateja wanakupigia moja kwa moja','Customers call you directly')}</li><li>${ui('check')}${L('Picha, vifurushi na tarehe zako','Your photos, packages and dates')}</li></ul></div>
       <div class="sk-ctb"><button type="button" onclick="sokoJoin()">${L('Sajili biashara yako','List your business')}</button><small>${L('Inachukua dakika 3','Takes about 3 minutes')}</small></div></div>
