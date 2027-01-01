@@ -23,6 +23,7 @@ const NEXTSMS_API_TOKEN = Deno.env.get("NEXTSMS_API_TOKEN") || "";
 const NEXTSMS_SENDER = Deno.env.get("NEXTSMS_SENDER") || "";
 const NEXTSMS_BASE_URL = (Deno.env.get("NEXTSMS_BASE_URL") || "https://messaging-service.co.tz").replace(/\/+$/, "");
 const NEXTSMS_WA_TEMPLATE = (Deno.env.get("NEXTSMS_WA_TEMPLATE") || "").trim();
+const LEGACY_TPL = /kadi[ _]?ramani/i.test(NEXTSMS_WA_TEMPLATE);
 const NEXTSMS_WA_ACCOUNT = (Deno.env.get("NEXTSMS_WA_ACCOUNT") || "Sherehehub Tz").trim();
 const NEXTSMS_WA_OWNER_ONLY = (Deno.env.get("NEXTSMS_WA_OWNER_ONLY") || "") === "1";
 const SITE = "https://www.sherehehubtz.com";
@@ -109,7 +110,11 @@ async function sendWhatsAppNextSms(o: { to: string; vars: Record<string, string>
     to: [Number(e164.replace("+", ""))],
     /* V127.113: the template text was saved with double braces ({{name}}), so NextSMS reads its keys as "{name".
        Send each value under both spellings so it works whichever way the template is stored. */
-    personalisation: [{ ...o.vars, ...Object.fromEntries(Object.entries(o.vars).map(([k, v]) => ["{" + k, v])) }],
+    /* V127.113: the first template ("Sherehe Kadi Ramani") was saved with double braces, so NextSMS reads its keys as "{name"
+       and it has no {type}. Newer templates use single braces and also show the card type. */
+    personalisation: [LEGACY_TPL
+      ? Object.fromEntries(Object.entries(o.vars).filter(([k]) => k !== "type").flatMap(([k, v]) => [[k, v], ["{" + k, v]]))
+      : o.vars],
     header: { images: [{ file: o.image, name: "" }] },
     button: { personalisation: { url_link: { parameters: [o.linkTail] } } },
     reference: o.ref.slice(0, 50),
@@ -192,6 +197,7 @@ Deno.serve(async (req) => {
           event: String(ev.event_name || "").trim() || "Sherehe",
           date: swDate(ev.event_date),
           venue: String(ev.venue || "").trim() || "Utajulishwa",
+          type: String(guest.card_type || "Single").trim().toUpperCase(),
           map: hasMap ? `${SITE}/m/${encodeURIComponent(String(event_id))}` : `${SITE}/i/${linkTail}`,
         };
         const result = await sendWhatsAppNextSms({ to: phone, vars, image: image + "?v=" + Date.now(), linkTail, ref: "inv-" + String(guest.id).replace(/[^a-z0-9]/gi, "").slice(0, 40), test: !!test });
