@@ -107,7 +107,9 @@ async function sendWhatsAppNextSms(o: { to: string; vars: Record<string, string>
     account: NEXTSMS_WA_ACCOUNT,
     template: NEXTSMS_WA_TEMPLATE,
     to: [Number(e164.replace("+", ""))],
-    personalisation: [o.vars],
+    /* V127.113: the template text was saved with double braces ({{name}}), so NextSMS reads its keys as "{name".
+       Send each value under both spellings so it works whichever way the template is stored. */
+    personalisation: [{ ...o.vars, ...Object.fromEntries(Object.entries(o.vars).map(([k, v]) => ["{" + k, v])) }],
     header: { images: [{ file: o.image, name: "" }] },
     button: { personalisation: { url_link: { parameters: [o.linkTail] } } },
     reference: o.ref.slice(0, 50),
