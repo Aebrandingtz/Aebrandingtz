@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.111</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.112</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -19489,6 +19489,52 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   .lp-close .cta .lp-btn{flex:1 1 100%}
   .lp-foot .g{grid-template-columns:1fr}
 }
+
+/* ---- V127.112: bolder hero (brand navy, gold call to action, depth) ---- */
+.lp-wrap{width:min(1200px,calc(100% - 48px))}
+.lp-hero{background:#15216b;border-bottom:0;color:#fff;position:relative;overflow:hidden}
+.lp-hero:before{content:"";position:absolute;right:-8%;top:-30%;width:62%;aspect-ratio:1;border-radius:50%;background:#1d2f8a}
+.lp-hero:after{content:"";position:absolute;left:-12%;bottom:-55%;width:40%;aspect-ratio:1;border-radius:50%;background:#1a2878}
+.lp-hero .lp-wrap{position:relative;z-index:1;padding:80px 0 88px}
+.lp-hero h1{color:#fff;font-size:clamp(36px,4.8vw,64px)}
+.lp-hero p.lead{color:#c9d3f5;font-size:18px}
+.lp-hero .lp-badge{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.lp-hero .cta .lp-btn.pri{background:#f2b705;color:#1a1400;box-shadow:0 14px 30px -14px rgba(242,183,5,.8)}
+.lp-hero .cta .lp-btn.pri:hover{background:#ffc93c}
+.lp-hero .cta .lp-btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.lp-hero .cta .lp-btn.sec:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.lp-hero .lp-kinds{color:#a9b5e6}.lp-hero .lp-kinds b{color:#fff}
+.lp-stage{min-height:540px}
+.lp-stage:before{background:rgba(255,255,255,.06);width:min(84%,460px)}
+.lp-phone{z-index:2;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.lp-chip{z-index:3}
+.lp-back{position:absolute;z-index:1;right:2%;top:12%;width:250px;background:#fff;border-radius:18px;padding:16px;color:#10183a;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transform:rotate(6deg);animation:lpFloat 7s ease-in-out infinite;animation-delay:-3s}
+.lp-back .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11px;color:#8a93ab}
+.lp-back .hd b{font-size:12.5px;color:#10183a}
+.lp-back .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.lp-back .row div{background:#f4f6fb;border-radius:10px;padding:8px 10px}
+.lp-back .row b{display:block;font:700 20px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.lp-back .row small{font-size:10.5px;color:#6b7591}
+.lp-back .bars{display:flex;align-items:flex-end;gap:6px;height:56px}
+.lp-back .bars i{flex:1;height:var(--h);border-radius:4px 4px 1px 1px;background:#2a45b4}
+.lp-back .bars i:nth-child(even){background:#f2b705}
+.lp-hero .lp-stage{justify-self:end;width:100%}
+.lp-phone{margin-right:170px}
+.lp-back{right:-10px;top:9%;width:330px;padding-left:108px}
+.lp-chip.c2{right:20px;top:auto;bottom:96px}
+/* livelier cards */
+.lp-b{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.lp-b:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(16,26,74,.45);border-color:#d5dcec}
+.lp-b h3{display:flex;align-items:center;gap:10px}
+.lp-b h3:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--bc,#2a45b4);flex:none}
+.lp-b:nth-child(1){--bc:#0f7b53}.lp-b:nth-child(2){--bc:#b7791f}.lp-b:nth-child(3){--bc:#16a34a}.lp-b:nth-child(4){--bc:#2a45b4}.lp-b:nth-child(5){--bc:#c2410c}.lp-b:nth-child(6){--bc:#7c3aed}
+.lp-feat,.lp-use{transition:transform .25s ease,box-shadow .25s}
+.lp-use:hover{transform:translateY(-3px);box-shadow:0 18px 34px -24px rgba(16,26,74,.45)}
+.lp-strip{background:#fff}
+.lp-sec{padding:88px 0}
+@media (prefers-reduced-motion:reduce){.lp-back{animation:none}.lp-b:hover,.lp-use:hover{transform:none}}
+@media (max-width:960px){ .lp-hero .lp-wrap{padding:52px 0 56px} .lp-hero .lp-stage{justify-self:center} .lp-phone{margin-right:0} .lp-back{right:0;top:6%;width:210px} }
+@media (max-width:620px){ .lp-wrap{width:calc(100% - 32px)} .lp-back{display:none} .lp-hero h1{font-size:36px} .lp-hero p.lead{font-size:16px} .lp-stage{min-height:470px} .lp-sec{padding:60px 0} }
 </style>
 <script>
 /* V127.108: SHEREHE HUB front page, shown above the sign-in form. Text follows the language switch. */
@@ -19608,6 +19654,7 @@ function top(){
       <p class="lp-kinds"><b>${L('Kwa kila sherehe:','For every celebration:')}</b> ${L('harusi, send-off, kitchen party, birthday, matukio ya kanisa, harambee na mikutano.','weddings, send-offs, kitchen parties, birthdays, church events, fundraisers and conferences.')}</p>
     </div>
     <div class="lp-stage" aria-hidden="true">
+      <div class="lp-back"><div class="hd"><b>${L('Dashibodi','Dashboard')}</b><span>${L('Leo','Today')}</span></div><div class="row"><div><b data-count="200">200</b><small>${L('Wageni','Guests')}</small></div><div><b data-count="142">142</b><small>${L('Wamethibitisha','Confirmed')}</small></div></div><div class="bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:72%"></i><i style="--h:95%"></i></div></div>
       <div class="lp-phone"><div class="lp-scr"><span class="t1">${L('UMEALIKWA','YOU ARE INVITED')}</span><div class="nm">Daudi<span class="amp">&amp;</span>Neema</div><div class="mt">${L('Jumamosi, 12 Desemba','Saturday, 12 December')}<br>${L('Ukumbi wa Karimjee, Dar es Salaam','Karimjee Hall, Dar es Salaam')}</div><div class="lp-qrw"><div class="qr">${qr()}</div><span class="sl"></span></div><span class="ty">DOUBLE</span><div class="btn">${L('Thibitisha kuhudhuria','Confirm attendance')}</div></div></div>
       <div class="lp-chip c1"><span class="ci">${sv('rsvp')}</span><span><b>${L('Amethibitisha','Confirmed')}</b>${L('Asha atahudhuria','Asha will attend')}</span></div>
       <div class="lp-chip c2"><span class="ci">${sv('scan')}</span><span><b>${L('Scan QR mlangoni','Scan QR at the door')}</b>${L('Wageni','Guests arrived:')} <span data-count="184">184</span>${L(' wamefika','')}</span></div>
