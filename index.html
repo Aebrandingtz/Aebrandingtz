@@ -179,6 +179,20 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .auth-svc>label:has(input:checked) .as-ck{background:var(--ac);border-color:var(--ac)}.auth-svc>label:has(input:checked) .as-ck svg{opacity:1}
 .auth-svc>label:has(input:focus-visible){outline:2px solid var(--ac);outline-offset:2px}
 .auth.is-register.svc-vendor label[for=authPassword],.auth.is-register.svc-vendor .auth-input.has-eye{display:none}
+.auth-svc>label.as-soon{cursor:not-allowed;background:#fafbfd;box-shadow:none}
+.auth-svc>label.as-soon:hover{border-color:#e1e6f0;box-shadow:none}
+.auth-svc>label.as-soon .as-ic{filter:grayscale(1);opacity:.55}.auth-svc>label.as-soon .as-tx small{color:#9aa2b8}.auth-svc>label.as-soon .as-tx b{color:#6b7391}
+.auth-svc>label.as-soon .as-ck{visibility:hidden}
+.as-badge{display:inline-block;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:#8a5a00;background:#fff4d6;border:1px solid #f3dea3;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.auth-svc-sub.as-host{border-left-color:#2c4bd6;background:#f6f8fe}
+.as-sublbl{display:block;font-size:13px;font-weight:600;color:#22306b;margin:0 0 8px}
+.as-kinds{display:flex;flex-wrap:wrap;gap:7px}
+.as-kinds label{margin:0;cursor:pointer;display:inline-flex}
+.as-kinds input{position:absolute;opacity:0;width:1px;height:1px}
+.as-kinds span{display:inline-block;border:1px solid #cfd7ea;background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:500;color:#26304f;transition:background .15s,border-color .15s,color .15s}
+.as-kinds label:hover span{border-color:#2c4bd6}
+.as-kinds input:checked+span{background:#2c4bd6;border-color:#2c4bd6;color:#fff}
+.as-kinds input:focus-visible+span{outline:2px solid #2c4bd6;outline-offset:2px}
 .auth-svc-sub{margin:-2px 0 2px 14px;padding:12px 14px;border-left:2px solid #7c3aed;background:#faf8ff;border-radius:0 12px 12px 0}
 .auth-svc-sub label{font-size:13px;font-weight:600;color:#3b2a6b;margin:0 0 6px;display:block}
 .auth-svc-sub select{width:100%;border:1px solid #d9d2ee;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff}
@@ -2247,11 +2261,12 @@ body.svc-photog #collNavGroup{display:block!important}
         <fieldset class="auth-svc" id="authSvc">
           <legend>I am joining as</legend>
           <label style="--ac:#2c4bd6"><input type="radio" name="authSvc" value="host" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/><path d="M12 2v3"/></svg></span><span class="as-tx"><b>Event host</b><small>Weddings, send-offs, birthdays: guests, cards, invitations and check-in</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+          <div class="auth-svc-sub as-host" id="authHostSub" hidden><span class="as-sublbl" id="authKindLbl">What kind of event are you planning?</span><div class="as-kinds" role="radiogroup" aria-labelledby="authKindLbl"><label><input type="radio" name="authKind" value="Wedding"><span>Wedding</span></label><label><input type="radio" name="authKind" value="Send Off"><span>Send Off</span></label><label><input type="radio" name="authKind" value="Kitchen Party"><span>Kitchen Party</span></label><label><input type="radio" name="authKind" value="Birthday"><span>Birthday</span></label><label><input type="radio" name="authKind" value="Graduation"><span>Graduation</span></label><label><input type="radio" name="authKind" value="Church Event"><span>Church Event</span></label><label><input type="radio" name="authKind" value="Harambee"><span>Harambee</span></label><label><input type="radio" name="authKind" value="Baby Shower"><span>Baby Shower</span></label><label><input type="radio" name="authKind" value="Fundraising"><span>Fundraising</span></label><label><input type="radio" name="authKind" value="Other"><span>Other</span></label></div></div>
           <label style="--ac:#7c3aed"><input type="radio" name="authSvc" value="vendor" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5 14v6h14v-6"/></svg></span><span class="as-tx"><b>Event service provider</b><small>MC, DJ, photographer, venue, decor, catering and more: list your business</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
           <div class="auth-svc-sub" id="authSvcSub" hidden><label for="authCat">Which service do you offer?</label><select id="authCat"></select></div>
           <label style="--ac:#b7791f"><input type="radio" name="authSvc" value="tickets" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3z" transform="translate(0 2)"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span><span class="as-tx"><b>Ticket seller</b><small>Sell tickets for your event and scan them at the gate</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
-          <label style="--ac:#15803d"><input type="radio" name="authSvc" value="sms" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="as-tx"><b>Bulk SMS</b><small>Send SMS to customers, members and parents</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
-          <label style="--ac:#0f766e"><input type="radio" name="authSvc" value="vikoba" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg></span><span class="as-tx"><b>Vikoba (savings group)</b><small>Members, contributions, loans and the share-out</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+          <label class="as-soon" style="--ac:#15803d"><input type="radio" name="authSvc" value="sms" disabled aria-disabled="true"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span><span class="as-tx"><b>Bulk SMS <em class="as-badge">Coming soon</em></b><small>Send SMS to customers, members and parents</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
+          <label class="as-soon" style="--ac:#0f766e"><input type="radio" name="authSvc" value="vikoba" disabled aria-disabled="true"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg></span><span class="as-tx"><b>Vikoba (savings group) <em class="as-badge">Coming soon</em></b><small>Members, contributions, loans and the share-out</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
         </fieldset>
       </div>
 
@@ -2354,7 +2369,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.97</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.98</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -4653,7 +4668,7 @@ window.toggleAuthField = function(id){ const i=$(id); if(i) i.type = i.type==='p
 
 window.authSvcChange=function(){
   const v=(document.querySelector('input[name="authSvc"]:checked')||{}).value, sub=$('authSvcSub'), sel=$('authCat'); if(!sub) return;
-  sub.hidden=v!=='vendor'; const au=$('authScreen'); if(au) au.classList.toggle('svc-vendor',v==='vendor');
+  sub.hidden=v!=='vendor'; const hs=$('authHostSub'); if(hs) hs.hidden=v!=='host'; const au=$('authScreen'); if(au) au.classList.toggle('svc-vendor',v==='vendor');
   if(v==='vendor'&&sel&&window.sokoCatOptions){ const cur=sel.value; sel.innerHTML=window.sokoCatOptions(cur); if(sel.options.length<2) setTimeout(()=>{ try{ if(!sub.hidden&&sel.options.length<2) authSvcChange(); }catch(e){} },1200); }
   const btn=document.querySelector('.auth-register-btn'); if(btn) btn.textContent=v==='vendor'?'Continue':'Create account';
 };
@@ -4668,12 +4683,13 @@ window.signUp = async function(){
   if(!phone) return showAuthError('Please enter your phone number.');
   if(!email) return showAuthError('Please enter your email.');
   const svcEl=document.querySelector('input[name="authSvc"]:checked'); const svc=svcEl?svcEl.value:'';
+  if(svc==='sms'||svc==='vikoba') return showAuthError('This service is coming soon. Please choose another one for now.');
   if(!svc){ const fs=$('authSvc'); if(fs) fs.scrollIntoView({block:'center',behavior:'smooth'}); return showAuthError('Please choose what you are joining as.'); }
   if(svc==='vendor'){ const cat=($('authCat')||{}).value||''; if(!cat){ $('authCat')&&$('authCat').focus(); return showAuthError('Please choose the service you offer.'); } if(window.sokoJoin){ await window.sokoJoin({full_name:name,phone,email,category_id:cat}); } return; }
   if(password.length<8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) return showAuthError('Your password needs at least 8 characters, with both letters and numbers.');
   const btn=document.querySelector('.auth-register-btn'); btn.disabled=true; const old=btn.textContent; btn.textContent='Creating your account…';
   try{
-    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,phone,svc}}});
+    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:Object.assign({full_name:name,phone,svc},(svc==='host'&&document.querySelector('input[name="authKind"]:checked'))?{event_kind:document.querySelector('input[name="authKind"]:checked').value}:{})}});
     if(error) throw error;
     if(data && data.session){ toast('Welcome, '+name.split(' ')[0]+'! Your account is ready.'); }
     else{ setAuthMode('login'); showAuthNotice('Account created! Check your email ('+email+'), confirm your address, then sign in.'); }
@@ -10049,6 +10065,13 @@ window.svcPick=function(k){
   const g=$('svcGo'); if(g) g.disabled=!SVC.picked.size;
   try{ svcPkgRender(); }catch(e){}
 };
+window.__applyEventKind=function(){
+  try{ const k=currentSupabaseUser&&currentSupabaseUser.user_metadata&&currentSupabaseUser.user_metadata.event_kind; if(!k) return;
+    const key='sh_kind_done_'+currentSupabaseUser.id; if(localStorage.getItem(key)) return;
+    if(((db&&db.events)||[]).length){ localStorage.setItem(key,'1'); return; }
+    const el=[...document.querySelectorAll('#eventTypes .type')].find(x=>(x.getAttribute('onclick')||'').includes("'"+k+"'")); if(el){ el.click(); localStorage.setItem(key,'1'); }
+  }catch(e){}
+};
 window.svcVendor=function(){ svcCloseChooser(); if(window.__soko) window.__soko.tab='mine'; try{ window.showView('soko',document.querySelector('[data-view="soko"]')); }catch(e){} };
 window.svcCloseChooser=function(){ const el=$('svcChooser'); if(el) el.remove(); };
 window.svcManage=function(){ if(SVC.me) svcShowChooser(false); };
@@ -14975,6 +14998,9 @@ window.openAuthContact=function(){ const o=document.getElementById('acOv'); if(o
 window.closeAuthContact=function(){ const o=document.getElementById('acOv'); if(o) o.style.display='none'; };
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') window.closeAuthContact(); });
 window.SW_EXACT = {
+"What kind of event are you planning?":"Unaandaa sherehe ya aina gani?",
+"Coming soon":"Inakuja hivi karibuni",
+"This service is coming soon. Please choose another one for now.":"Huduma hii inakuja hivi karibuni. Kwa sasa chagua nyingine.",
 "Which service do you offer?":"Unatoa huduma gani?",
 "Please choose the service you offer.":"Tafadhali chagua huduma unayotoa.",
 "I am joining as":"Ninajiunga kama",
@@ -18973,7 +18999,7 @@ function sync(){
 setInterval(()=>{ if(K.loaded) sync(); },1500);
 window.addEventListener('langchange',()=>{ try{ renderAll(); if($$('adminSoko')&&K.admin.list.length) renderAdmin(); if(!$$('sokoModal').hidden&&CUR) profileView(); }catch(e){} });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$$('sokoModal').hidden) sokoClose(); });
-const _sv=window.showView; window.showView=function(id,btn){ const r=_sv.apply(this,arguments); if(id==='soko'){ sokoAppOpen(); } if(id==='admin'){ setTimeout(()=>sokoAdminLoad(),300); } return r; };
+const _sv=window.showView; window.showView=function(id,btn){ const r=_sv.apply(this,arguments); if(id==='soko'){ sokoAppOpen(); } if(id==='admin'){ setTimeout(()=>sokoAdminLoad(),300); } if(id==='create'&&window.__applyEventKind){ setTimeout(window.__applyEventKind,200); } return r; };
 window.__soko=K;
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
