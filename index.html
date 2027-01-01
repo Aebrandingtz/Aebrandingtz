@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.101</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.102</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -18517,6 +18517,42 @@ button.sk-cat.on .go{background:var(--gc);color:#fff}
   .sk-cat .nm{font-size:13.5px}
   .sk-cat .go{display:none}
 }
+
+/* ---- v4: photo-led, editorial hero (replaces the navy gradient) ---- */
+.sk-hero{background:#fff;color:var(--sk-ink);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:44px 44px 36px;border-bottom:1px solid var(--sk-line)}
+.sk-hero:after{display:none}
+.sk-hero.no-art{grid-template-columns:1fr}
+.sk-hero h2{color:#10183a;font-size:clamp(30px,3.8vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:700;max-width:14ch}
+.sk-hero.no-art h2{max-width:22ch}
+.sk-hero p{color:#4d5878;font-size:16.5px;max-width:46ch;margin-top:16px}
+.sk-prev{background:#fff6dc;border-color:#f1dc9c;color:#8a5a00}
+.sk-col{display:grid;gap:10px;height:clamp(280px,30vw,380px);position:relative;z-index:1}
+.sk-col.n1{grid-template-columns:1fr}
+.sk-col.n2{grid-template-columns:1.2fr 1fr}
+.sk-col.n3{grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr}
+.sk-col.n3 .p0{grid-row:1/3}
+.sk-col figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#eef1f6;min-height:0}
+.sk-col figure[role=link]{cursor:pointer}
+.sk-col img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.sk-col figure[role=link]:hover img{transform:scale(1.03)}
+.sk-col figure:focus-visible{outline:3px solid #2a45b4;outline-offset:3px}
+.sk-col figcaption{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;pointer-events:none}
+.sk-col figcaption b,.sk-col figcaption span{background:rgba(255,255,255,.95);color:#10183a;border-radius:7px;padding:3px 8px;font-size:12.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-col figcaption span{font-weight:500;color:#4d5878;font-size:11.5px;border-radius:0 0 7px 7px;margin-top:-2px}
+.sk-hsearch .sk-search{margin-top:8px;border:1px solid #cfd6e6;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.sk-search button{background:#1d2f7a;color:#fff}
+.sk-search button:hover{background:#2a45b4}
+.sk-pop{color:#5b6680}
+.sk-pop button{background:#fff;border-color:#dfe4ee;color:#26304f}
+.sk-pop button:hover{background:#f4f6fb;border-color:#c5cde0}
+.sk-pop button.on{background:#1d2f7a;border-color:#1d2f7a;color:#fff}
+.sk-herom{border:1px solid #e3e8f2;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.sk-herom .hd{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.sk-herom .hd .muted{font-size:12.5px}
+.sk-herom .sk-ph .t{aspect-ratio:4/3}
+.sk-herom .cap{position:absolute;left:5px;right:5px;bottom:5px;border:0;border-radius:6px;padding:4px 6px;font-size:11.5px;background:rgba(255,255,255,.95);width:auto}
+@media (prefers-reduced-motion:reduce){.sk-col img{transition:none}.sk-col figure[role=link]:hover img{transform:none}}
+@media (max-width:900px){ .sk-hero{grid-template-columns:1fr;gap:24px;padding:32px 26px 28px} .sk-col{height:300px} }
+@media (max-width:760px){ .sk-hero{padding:26px 18px 22px} .sk-hero h2{font-size:30px} .sk-col{height:230px;gap:6px} .sk-col figure{border-radius:10px} }
 </style>
 <div id="sokoModal" class="sk-ov" hidden onclick="if(event.target===this)sokoClose()"><div class="sk-box" id="sokoModalBox" role="dialog" aria-modal="true"></div></div>
 <script>
@@ -18585,7 +18621,7 @@ const catIc=id=>svg(IP[id]||IP._);
 const ui=k=>svg(UI[k]);
 const VER=()=>`<span class="sk-ver" title="${E(L('Imethibitishwa na SHEREHE HUB','Verified by SHEREHE HUB'))}">${ui('check')}</span>`;
 
-const K={cats:[],counts:{},stats:{vendors:0,regions:0},pub:false,preview:false,loaded:false,f:{q:'',cat:'',region:'',date:'',sort:'rec',ver:false},res:null,feat:[],allCats:false,mine:null,media:[],inq:[],tab:'browse',saves:new Set(),savedList:[],admin:{list:[],filter:'pending',reports:{}},uid:null,adm:false,busy:false};
+const K={cats:[],counts:{},stats:{vendors:0,regions:0},pub:false,preview:false,loaded:false,f:{q:'',cat:'',region:'',date:'',sort:'rec',ver:false},res:null,feat:[],hero:[],allCats:false,mine:null,media:[],inq:[],tab:'browse',saves:new Set(),savedList:[],admin:{list:[],filter:'pending',reports:{}},uid:null,adm:false,busy:false};
 try{ if(/[?&]soko=preview\b/.test(location.search)) sessionStorage.setItem('soko_prev','1'); K.preview=sessionStorage.getItem('soko_prev')==='1'; }catch(e){}
 const isVendor=()=>!!K.mine||!!(window.SVC&&window.SVC.me&&window.SVC.me.is_vendor);
 const enabled=()=>K.pub||K.preview||K.adm;
@@ -18619,6 +18655,7 @@ Object.assign(UI,{
 async function loadBase(){
   const sb=SB(); if(!sb) return false;
   try{
+    sb.from('app_flags').select('value').eq('key','soko_hero').maybeSingle().then(r=>{ const v=r&&r.data&&r.data.value; K.hero=Array.isArray(v)?v.filter(x=>x&&x.url):[]; try{ renderAll(); }catch(e){} }).catch(()=>{});
     const [f,c,n,st]=await Promise.all([
       sb.from('app_flags').select('value').eq('key','soko_public').maybeSingle(),
       sb.from('soko_categories').select('*').eq('active',true).order('sort'),
@@ -18674,8 +18711,13 @@ function card(v){
 }
 const GCOL={sherehe:'#2c4bd6',burudani:'#7c3aed',chakula:'#c2410c',picha:'#be123c',muonekano:'#db2777',usafiri:'#0f766e',mengineyo:'#475569'};
 const gcol=c=>GCOL[c&&c.grp]||'#2c4bd6';
-function heroArt(){ const top=[...K.cats].sort((a,b)=>(K.counts[b.id]||0)-(K.counts[a.id]||0)).slice(0,6);
-  return `<div class="sk-art">${top.map((c,i)=>{ const n=K.counts[c.id]||0; return `<button type="button" class="sk-at a${i}" style="--gc:${gcol(c)}" onclick="sokoPickCat('${c.id}')"><span class="ai">${catIc(c.id)}</span><span class="at"><b>${E(catName(c))}</b><small>${n?(n===1?L('Mhudumu 1','1 provider'):L(`Wahudumu ${n}`,`${n} providers`)):L('Tazama','Explore')}</small></span></button>`; }).join('')}</div>`; }
+function heroPhotos(){
+  const out=(K.hero||[]).map(h=>({url:h.url,cap:h.cap||'',slug:''}));
+  (K.feat||[]).filter(v=>v.cover_url).forEach(v=>{ const c=catById(v.category_id); out.push({url:bigOf(v.cover_url),cap:v.business_name,sub:c?catName(c):'',slug:v.slug}); });
+  return out.slice(0,3);
+}
+function heroArt(){ const ph=heroPhotos(); if(!ph.length) return '';
+  return `<div class="sk-col n${ph.length}">${ph.map((p,i)=>`<figure class="p${i}"${p.slug?` role="link" tabindex="0" onclick="sokoOpen('${E(p.slug)}')" onkeydown="if(event.key==='Enter')sokoOpen('${E(p.slug)}')"`:''}><img src="${E(p.url)}" alt="${E(p.cap||L('Picha ya sherehe','Event photo'))}" loading="${i?'lazy':'eager'}">${p.cap?`<figcaption translate="no"><b>${E(p.cap)}</b>${p.sub?`<span>${E(p.sub)}</span>`:''}</figcaption>`:''}</figure>`).join('')}</div>`; }
 function catTile(c){ const n=K.counts[c.id]||0; return `<button type="button" style="--gc:${gcol(c)}" class="sk-cat${K.f.cat===c.id?' on':''}" onclick="sokoPickCat('${c.id}')" aria-pressed="${K.f.cat===c.id}"><span class="sk-ic">${catIc(c.id)}</span><span class="t"><span class="nm">${E(catName(c))}</span><span class="ct">${n?(n===1?L('Mhudumu 1','1 provider'):L(`Wahudumu ${n}`,`${n} providers`)):L('Tazama','Explore')}</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`; }
 function catsHtml(){
   if(!K.allCats){
@@ -18714,7 +18756,8 @@ function browseHtml(inApp){
   const title=searching?(cur?catName(cur):L('Matokeo','Results'))+(K.f.region?' '+L('mkoani','in')+' '+K.f.region:''):L('Wanaopendekezwa','Featured providers');
   const count=searching&&!K.busy?`<span class="sk-cnt">${list.length===1?L('mhudumu 1','1 provider'):L(`wahudumu ${list.length}`,`${list.length} providers`)}</span>`:'';
   const total=Object.values(K.counts).reduce((a,b)=>a+(Number(b)||0),0);
-  return `<div class="sk-hero${inApp?' in-app':''}" id="skTopAnchor"><div class="sk-hin">${(!K.pub&&!inApp)?`<span class="sk-prev">${L('Hali ya majaribio. Umma hauoni sehemu hii bado.','Preview mode. The public cannot see this section yet.')}</span>`:''}
+  const hasArt=!inApp&&heroPhotos().length>0;
+  return `<div class="sk-hero${inApp?' in-app':''}${hasArt?'':' no-art'}" id="skTopAnchor"><div class="sk-hin">${(!K.pub&&!inApp)?`<span class="sk-prev">${L('Hali ya majaribio. Umma hauoni sehemu hii bado.','Preview mode. The public cannot see this section yet.')}</span>`:''}
     <h2>${L('Wahudumu wa sherehe, mahali pamoja','Event services, all in one place')}</h2>
     <p>${L('Tafuta MC, DJ, ukumbi, chakula, mapambo, wapiga picha na wengine kote Tanzania. Ona kazi zao na vifurushi vyao, kisha omba bei moja kwa moja.','Find MCs, DJs, venues, caterers, decorators, photographers and more across Tanzania. See their work and packages, then ask for a quote directly.')}</p>
     </div>${inApp?'':heroArt()}<div class="sk-hsearch">
@@ -19101,12 +19144,21 @@ function renderAdmin(){
   const cnt=s=>A.list.filter(v=>inF(v,s)).length;
   const list=A.list.filter(v=>inF(v,A.filter));
   box.innerHTML=`<div class="sk-sw"><button type="button" class="tg${K.pub?' on':''}" onclick="sokoTogglePublic()" role="switch" aria-checked="${K.pub}" aria-label="${E(L('Washa au zima Soko kwa umma','Turn the marketplace on or off for the public'))}"></button><div style="flex:1;min-width:200px"><b>${K.pub?L('Soko liko hewani kwa kila mtu','The marketplace is live for everyone'):L('Soko limefichwa (majaribio)','The marketplace is hidden (preview)')}</b><div class="muted" style="font-size:12.5px">${K.pub?L('Kila mtu anaona Soko juu ya ukurasa wa kuingia.','Everyone sees the marketplace above the login page.'):L('Ni wasimamizi na link ya majaribio (?soko=preview) tu wanaoliona.','Only administrators and the preview link (?soko=preview) can see it.')}</div></div><a class="gray" style="padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600" href="/?soko=preview" target="_blank" rel="noopener">${L('Fungua majaribio','Open preview')}</a></div>
+  <div class="sk-herom"><div class="hd"><b>${L('Picha za juu ya Soko','Marketplace top photos')}</b><span class="muted">${L('Hadi picha 3 za sherehe halisi (zako au za wahudumu waliokuruhusu). Zisipokuwepo, zinatumika picha za wahudumu waliopendekezwa.','Up to 3 real event photos (yours or from providers who allowed it). Without them, featured providers\' photos are used.')}</span></div>
+    <div class="sk-ph">${(K.hero||[]).map((h,i)=>`<div class="t" style="background-image:url('${E(h.url)}')"><button type="button" onclick="sokoHeroDel(${i})" aria-label="${E(L('Ondoa picha','Remove photo'))}">${ui('x')}</button><input class="cap" value="${E(h.cap||'')}" maxlength="40" placeholder="${E(L('Maelezo (hiari)','Caption (optional)'))}" onchange="sokoHeroCap(${i},this.value)"></div>`).join('')}${(K.hero||[]).length<3?`<label class="add">${ui('plus')}${L('Ongeza picha','Add photo')}<input type="file" accept="image/*" hidden onchange="sokoHeroUp(this)"></label>`:''}</div></div>
   <div class="sk-tabs">${[['pending',L('Wanasubiri','Waiting')],['approved',L('Hewani','Live')],['reported',L('Walioripotiwa','Reported')],['rejected',L('Hawajaidhinishwa','Not approved')],['hidden',L('Wamejificha','Hidden')],['all',L('Wote','All')]].map(([k,t])=>`<button type="button" class="${A.filter===k?'on':''}" onclick="sokoAdmFilter('${k}')">${t} (${cnt(k)})</button>`).join('')}</div>
   <div class="sk-adm">${list.length?list.map(v=>{ const c=catById(v.category_id), rp=A.reports[v.id]||[]; return `<div class="it"><div class="im" style="${v.cover_url?`background-image:url('${E(v.cover_url)}')`:''}">${v.cover_url?'':catIc(v.category_id)}</div>
     <div class="in"><b translate="no">${E(v.business_name)}${v.verified?VER():''}${v.featured?`<span class="sk-st approved" style="font-size:11px">${L('Anapendekezwa','Featured')}</span>`:''}</b><small>${E(catName(c))}, ${E(v.region)}${v.district?', '+E(v.district):''}. ${L('Simu','Phone')} ${E(v.phone)}. ${L('Waliotazama','Views')} ${v.views||0}. ${L('Mibonyezo','Taps')} ${v.contact_clicks||0}</small><span class="sk-st ${v.status}">${E(L(ST[v.status][0],ST[v.status][1]))}</span>${v.reject_reason?` <small style="display:inline">${E(v.reject_reason)}</small>`:''}
     ${rp.length?`<details class="sk-rp"><summary>${rp.length===1?L('Ripoti 1','1 report'):L(`Ripoti ${rp.length}`,`${rp.length} reports`)}</summary>${rp.map(r=>`<p>${E(r.reason)}</p>`).join('')}</details>`:''}</div>
     <div class="sk-row"><button type="button" class="gray" onclick="sokoOpen('${E(v.slug)}')">${L('Tazama','View')}</button>${v.status!=='approved'?`<button type="button" class="primary" onclick="sokoAdm('${v.id}','approve')">${L('Idhinisha','Approve')}</button>`:''}${v.status!=='rejected'?`<button type="button" class="gray" onclick="sokoAdm('${v.id}','reject')">${L('Kataa','Reject')}</button>`:''}<button type="button" class="gray" onclick="sokoAdm('${v.id}','feature')">${v.featured?L('Ondoa pendekezo','Unfeature'):L('Pendekeza','Feature')}</button><button type="button" class="gray" onclick="sokoAdm('${v.id}','verify')">${v.verified?L('Ondoa uthibitisho','Unverify'):L('Thibitisha','Verify')}</button></div></div>`; }).join(''):`<div class="empty">${L('Hakuna mhudumu kwenye orodha hii.','No providers in this list.')}</div>`}</div>`;
 }
+async function saveHero(){ const {error}=await SB().from('app_flags').upsert({key:'soko_hero',value:K.hero||[],updated_at:new Date().toISOString()}); if(error){ toast(String(error.message).slice(0,90)); return false; } renderAdmin(); renderAll(); return true; }
+window.sokoHeroUp=async function(inp){ const f=inp.files&&inp.files[0]; inp.value=''; if(!f) return; toast(L('Inapakia picha…','Uploading photo…'));
+  try{ const big=await shrink(f,1800,.86); const key=CU().id+'/site/hero-'+Date.now().toString(36)+'.jpg'; const a=await SB().storage.from('soko').upload(key,big,{contentType:'image/jpeg',cacheControl:'31536000'}); if(a.error) throw a.error;
+    K.hero=(K.hero||[]).concat([{url:SB().storage.from('soko').getPublicUrl(key).data.publicUrl,cap:''}]).slice(0,3); if(await saveHero()) toast(L('Picha imeongezwa.','Photo added.')); }
+  catch(e){ toast(L('Picha haikupakiwa: ','Photo not uploaded: ')+String(e.message||e).slice(0,70)); } };
+window.sokoHeroDel=async function(i){ K.hero=(K.hero||[]).filter((_,k)=>k!==i); await saveHero(); };
+window.sokoHeroCap=async function(i,v){ if(!K.hero||!K.hero[i]) return; K.hero[i].cap=String(v||'').trim().slice(0,40); await saveHero(); };
 window.sokoAdmFilter=function(f){ K.admin.filter=f; renderAdmin(); };
 window.sokoTogglePublic=async function(){
   const nv=!K.pub;
