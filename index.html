@@ -7635,7 +7635,7 @@ function renderInvite(){
     rows.push(`<div class="inv-dl ${past?'past':soon?'soon':''}">${ic('clock')}<div><b>${E(label)}</b></div></div>`); } }
   if(g.code) rows.push(`<div class="inv-table inv-code">${ic('check')}<div><span>${L==='sw'?'Namba yako ya mlangoni':'Your gate code'}</span><b>${E(g.code)}</b><small>${L==='sw'?'Itaje mlangoni kama huna simu kubwa.':'Say it at the door if you do not have a smartphone.'}</small></div></div>`);
   if(g.table) rows.push(`<div class="inv-table">${ic('users')}<div><span>${T.tbl}</span><b>${E(g.table)}</b><small>${T.tblh}</small></div></div>`);
-  invShell(`${ev.poster_url?`<img class="inv-poster" src="${E(ev.poster_url)}" alt="${T.alt}">`:''}
+  invShell(`${(window.__invCardUrl||ev.poster_url)?`<img class="inv-poster" id="invPoster" src="${E(window.__invCardUrl||ev.poster_url)}" alt="${T.alt}">`:''}
     <div class="inv-getcard"><button class="primary" type="button" onclick="downloadMyCard(this)">${T.dlcard}</button><small>${T.dlcard_h}</small></div>
     <div class="inv-body"><div class="inv-hello">${T.hello} ${E((g.name||'').trim())},</div>
     <h1 class="inv-title">${E(ev.name||'Event')}</h1>
@@ -7675,7 +7675,7 @@ window.loadPublicInvitationFromSupabase = async function(){
     window.__invData=data;
     window.__inv={id:data.event.id,name:data.event.name,date:data.event.date,venue:data.event.venue};
     window.__invStatus = data.guest.rsvp==='Yes' ? 'd_yes' : data.guest.rsvp==='No' ? 'd_no' : '';
-    window.__invWish=null; renderInvite(); loadWish();
+    window.__invWish=null; renderInvite(); loadWish(); invShowCard();
     const want=(p.get('rsvp')||'').toLowerCase();
     if(want==='yes'||want==='no'){
       try{ history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&rsvp=[^&]*/,'')); }catch(e){}
@@ -7691,15 +7691,33 @@ window.loadPublicInvitationFromSupabase = async function(){
     return true;
   }
 };
+/* V127.113: the guest sees their OWN card at the top of the invitation (poster + their name + QR), not the plain poster.
+   Built once in the browser with the same drawing as "Download your card"; the plain poster stays if drawing fails. */
+async function invCardCanvas(){
+  const d=window.__invData; if(!d) throw new Error('no invitation');
+  const ev=d.event, g=d.guest, p=ev.name_pos||{left:50,top:68,size:28,font:'Arial',color:'#111111',basis:480};
+  const np={left:String(p.left)+'%',top:String(p.top)+'%',size:Number(p.size)||28,font:p.font||'Arial',color:p.color||'#111111',basis:Number(p.basis)||480};
+  const evx={id:ev.id,poster:ev.poster_url,posterDouble:'',namePos:np,namePosDouble:np};
+  const gx={id:g.id||window.__invGuestId,name:(g.name||'').trim(),type:g.card_type||'Single',label:g.card_label,code:g.code||''};
+  return {c:await buildCardCanvas(evx,gx),gx,ev};
+}
+async function invShowCard(){
+  const d=window.__invData; if(!d||!d.event||!d.event.poster_url) return;
+  const key=String(d.event.id)+'/'+String(d.guest.id||window.__invGuestId);
+  if(window.__invCardKey===key&&window.__invCardUrl) return;
+  try{
+    const {c}=await invCardCanvas();
+    const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('JPG')),'image/jpeg',0.9));
+    if(window.__invCardUrl) try{ URL.revokeObjectURL(window.__invCardUrl); }catch(e){}
+    window.__invCardUrl=URL.createObjectURL(blob); window.__invCardKey=key;
+    const im=$('invPoster'); if(im) im.src=window.__invCardUrl;
+  }catch(e){ console.warn('own card:',e&&e.message||e); }
+}
 window.downloadMyCard = async function(btn){
   const d=window.__invData; if(!d) return; const T=INV_I18N[invLang()], old=btn.textContent;
   btn.disabled=true; btn.textContent=T.dlcard_busy;
   try{
-    const ev=d.event, g=d.guest, p=ev.name_pos||{left:50,top:68,size:28,font:'Arial',color:'#111111',basis:480};
-    const np={left:String(p.left)+'%',top:String(p.top)+'%',size:Number(p.size)||28,font:p.font||'Arial',color:p.color||'#111111',basis:Number(p.basis)||480};
-    const evx={id:ev.id,poster:ev.poster_url,posterDouble:'',namePos:np,namePosDouble:np};
-    const gx={id:g.id||window.__invGuestId,name:(g.name||'').trim(),type:g.card_type||'Single',label:g.card_label,code:g.code||''};
-    const c=await buildCardCanvas(evx,gx);
+    const {c,gx,ev}=await invCardCanvas();
     const blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('PNG')),'image/png'));
     const safe=s=>String(s||'').replace(/[^a-zA-Z0-9._-]+/g,'_').replace(/^_+|_+$/g,'');
     downloadBlobFile(blob,(safe(gx.name)||'kadi')+'-'+(safe(ev.name)||'sherehe')+'.png');
