@@ -2261,7 +2261,6 @@ body.svc-photog #collNavGroup{display:block!important}
         <fieldset class="auth-svc" id="authSvc">
           <legend>I am joining as</legend>
           <label style="--ac:#2c4bd6"><input type="radio" name="authSvc" value="host" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/><path d="M12 2v3"/></svg></span><span class="as-tx"><b>Event host</b><small>Weddings, send-offs, birthdays: guests, cards, invitations and check-in</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
-          <div class="auth-svc-sub as-host" id="authHostSub" hidden><span class="as-sublbl" id="authKindLbl">What kind of event are you planning?</span><div class="as-kinds" role="radiogroup" aria-labelledby="authKindLbl"><label><input type="radio" name="authKind" value="Wedding"><span>Wedding</span></label><label><input type="radio" name="authKind" value="Send Off"><span>Send Off</span></label><label><input type="radio" name="authKind" value="Kitchen Party"><span>Kitchen Party</span></label><label><input type="radio" name="authKind" value="Birthday"><span>Birthday</span></label><label><input type="radio" name="authKind" value="Graduation"><span>Graduation</span></label><label><input type="radio" name="authKind" value="Church Event"><span>Church Event</span></label><label><input type="radio" name="authKind" value="Harambee"><span>Harambee</span></label><label><input type="radio" name="authKind" value="Baby Shower"><span>Baby Shower</span></label><label><input type="radio" name="authKind" value="Fundraising"><span>Fundraising</span></label><label><input type="radio" name="authKind" value="Other"><span>Other</span></label></div></div>
           <label style="--ac:#7c3aed"><input type="radio" name="authSvc" value="vendor" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11z"/><path d="M5 14v6h14v-6"/></svg></span><span class="as-tx"><b>Event service provider</b><small>MC, DJ, photographer, venue, decor, catering and more: list your business</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
           <div class="auth-svc-sub" id="authSvcSub" hidden><label for="authCat">Which service do you offer?</label><select id="authCat"></select></div>
           <label style="--ac:#b7791f"><input type="radio" name="authSvc" value="tickets" onchange="authSvcChange()"><span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3z" transform="translate(0 2)"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span><span class="as-tx"><b>Ticket seller</b><small>Sell tickets for your event and scan them at the gate</small></span><span class="as-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></label>
@@ -2369,7 +2368,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.98</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.99</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -4668,7 +4667,7 @@ window.toggleAuthField = function(id){ const i=$(id); if(i) i.type = i.type==='p
 
 window.authSvcChange=function(){
   const v=(document.querySelector('input[name="authSvc"]:checked')||{}).value, sub=$('authSvcSub'), sel=$('authCat'); if(!sub) return;
-  sub.hidden=v!=='vendor'; const hs=$('authHostSub'); if(hs) hs.hidden=v!=='host'; const au=$('authScreen'); if(au) au.classList.toggle('svc-vendor',v==='vendor');
+  sub.hidden=v!=='vendor'; const au=$('authScreen'); if(au) au.classList.toggle('svc-vendor',v==='vendor');
   if(v==='vendor'&&sel&&window.sokoCatOptions){ const cur=sel.value; sel.innerHTML=window.sokoCatOptions(cur); if(sel.options.length<2) setTimeout(()=>{ try{ if(!sub.hidden&&sel.options.length<2) authSvcChange(); }catch(e){} },1200); }
   const btn=document.querySelector('.auth-register-btn'); if(btn) btn.textContent=v==='vendor'?'Continue':'Create account';
 };
@@ -4689,7 +4688,7 @@ window.signUp = async function(){
   if(password.length<8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) return showAuthError('Your password needs at least 8 characters, with both letters and numbers.');
   const btn=document.querySelector('.auth-register-btn'); btn.disabled=true; const old=btn.textContent; btn.textContent='Creating your account…';
   try{
-    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:Object.assign({full_name:name,phone,svc},(svc==='host'&&document.querySelector('input[name="authKind"]:checked'))?{event_kind:document.querySelector('input[name="authKind"]:checked').value}:{})}});
+    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,phone,svc}}});
     if(error) throw error;
     if(data && data.session){ toast('Welcome, '+name.split(' ')[0]+'! Your account is ready.'); }
     else{ setAuthMode('login'); showAuthNotice('Account created! Check your email ('+email+'), confirm your address, then sign in.'); }
@@ -18375,6 +18374,109 @@ a.sk-sh{color:#1d2f7a}
   .sk-tools{gap:10px}
   .sk-tl{width:100%;justify-content:space-between}
 }
+
+/* ---- v3: professional landing (V127.99) ---- */
+.soko{border-radius:24px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 30px 60px -32px rgba(16,26,74,.55)}
+.sk-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center;padding:48px 44px 44px;border-bottom:0;color:#fff;
+  background:radial-gradient(120% 140% at 100% 0%,#3550c9 0%,rgba(53,80,201,0) 55%),radial-gradient(90% 120% at 0% 100%,#0c1440 0%,rgba(12,20,64,0) 60%),linear-gradient(135deg,#1a2a78 0%,#142063 55%,#0f1a52 100%);overflow:hidden}
+.sk-hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent 35%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);pointer-events:none}
+.sk-hero.in-app{grid-template-columns:1fr;padding:32px 30px;border-radius:0}
+.sk-hin{position:relative;z-index:1;min-width:0}
+.sk-hsearch{grid-column:1/-1;position:relative;z-index:1;min-width:0}
+.sk-hsearch .sk-search{margin-top:4px}
+.sk-hero h2{color:#fff;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:700;max-width:16ch}
+.sk-hero p{color:#c9d2f2;font-size:16px;line-height:1.6;max-width:50ch;margin-top:14px}
+.sk-prev{background:rgba(255,214,90,.14);border-color:rgba(255,214,90,.45);color:#ffd75a}
+.sk-search{margin-top:26px;border:0;border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);max-width:none}
+.sk-search .fld:focus-within{background:#f4f6fc}
+.sk-search button{background:#e8a900;color:#1a1400;font-weight:700;padding:0 28px;margin:7px;border-radius:11px}
+.sk-search button:hover{background:#ffc21a}
+.sk-pop{color:#aab6e3;margin-top:16px}
+.sk-pop button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.sk-pop button:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35)}
+.sk-pop button.on{background:#fff;color:#1a2a78;border-color:#fff}
+.sk-art{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sk-at{--gc:#2c4bd6;display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.97);border:0;border-radius:16px;padding:14px;cursor:pointer;color:#141a33;box-shadow:0 14px 30px -16px rgba(0,0,0,.55);transition:transform .2s,box-shadow .2s;height:auto;min-height:0;white-space:normal;font-weight:400}
+.sk-at:nth-child(even){transform:translateY(18px)}
+.sk-at:hover{transform:translateY(-3px);box-shadow:0 20px 36px -16px rgba(0,0,0,.6)}
+.sk-at:nth-child(even):hover{transform:translateY(15px)}
+.sk-at .ai{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--gc);color:#fff}
+.sk-at .ai svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sk-at .at{display:flex;flex-direction:column;min-width:0}
+.sk-at b{font-size:14px;font-weight:600;line-height:1.25}
+.sk-at small{font-size:12px;color:#667091;margin-top:2px}
+.sk-at:focus-visible{outline:2px solid #ffd75a;outline-offset:3px}
+.sk-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-bottom:1px solid var(--sk-line);background:#fbfcfe}
+.sk-trust>div{display:flex;align-items:center;gap:12px;padding:18px 24px}
+.sk-trust>div+div{border-left:1px solid var(--sk-line)}
+.sk-trust svg{width:22px;height:22px;flex:none;fill:none;stroke:#1d2f7a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sk-trust span{display:flex;flex-direction:column;font-size:12.5px;color:var(--sk-sub);line-height:1.35}
+.sk-trust b{font:700 18px/1.15 var(--font-display);color:var(--sk-ink);letter-spacing:-.01em}
+.sk-body{padding:34px 44px 40px}
+.sk-sec+.sk-sec{margin-top:40px}
+.sk-h{margin-bottom:18px}
+.sk-h h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.sk-cats{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+button.sk-cat{--gc:#2c4bd6;border-radius:14px;padding:14px;min-height:72px;gap:13px;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:border-color .18s,box-shadow .18s,transform .18s}
+button.sk-cat:hover{background:#fff;border-color:color-mix(in srgb,var(--gc) 40%,#e3e8f2);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--gc) 55%,transparent);transform:translateY(-2px)}
+.sk-ic{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--gc,#2c4bd6) 11%,#fff);color:var(--gc,#1d2f7a)}
+.sk-ic svg{width:22px;height:22px;stroke-width:1.6}
+button.sk-cat.on{border-color:var(--gc);background:color-mix(in srgb,var(--gc) 6%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 16%,transparent)}
+button.sk-cat.on .sk-ic{background:var(--gc);color:#fff}
+.sk-cat .nm{font-size:14px}
+.sk-grid{gap:24px 18px}
+.sk-card .cv{border-radius:16px;border:0;box-shadow:0 1px 2px rgba(16,24,40,.06),0 12px 26px -18px rgba(16,26,74,.5);transition:transform .25s,box-shadow .25s}
+div.sk-card:hover .cv{transform:translateY(-3px);box-shadow:0 1px 2px rgba(16,24,40,.06),0 22px 36px -20px rgba(16,26,74,.6)}
+div.sk-card:hover .nm{text-decoration:none;color:#2a45b4}
+.sk-card .bd{padding:12px 2px 0}
+.sk-card .nm{font-size:15.5px}
+.sk-empty{border:1px dashed #cdd5e6;border-radius:16px;background:#fbfcfe;padding:34px 20px}
+.sk-how ol{gap:18px;position:relative}
+.sk-how li{border:1px solid var(--sk-line);border-radius:16px;padding:22px 20px 20px;background:#fff;position:relative}
+.sk-how li:before{position:absolute;right:18px;top:18px;margin:0;font:700 44px/1 var(--font-display);color:#eef1f8;letter-spacing:-.04em}
+.sk-how .hi{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#1d2f7a;color:#fff;margin-bottom:16px;position:relative;z-index:1}
+.sk-how .hi svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sk-how li b{font-size:16px;position:relative}
+.sk-how li span:not(.hi){font-size:14px;margin-top:6px;position:relative}
+.sk-cta{margin-top:44px;padding:34px 36px;border-radius:20px;gap:28px;align-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(80% 140% at 100% 100%,rgba(232,169,0,.22) 0%,rgba(232,169,0,0) 60%),linear-gradient(135deg,#1a2a78 0%,#0f1a52 100%)}
+.sk-cta b{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.02em}
+.sk-cta .tx>span{color:#c9d2f2;font-size:15px;margin-top:8px}
+.sk-ben{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.sk-ben li{display:flex;align-items:center;gap:8px;font-size:14px;color:#fff;font-weight:500}
+.sk-ben svg{width:18px;height:18px;padding:3px;border-radius:50%;background:#e8a900;stroke:#1a1400;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sk-ctb{display:flex;flex-direction:column;align-items:center;gap:8px}
+.sk-cta button{background:#e8a900;color:#1a1400;font-weight:700;padding:15px 26px;border-radius:12px;font-size:15px;box-shadow:0 12px 26px -12px rgba(232,169,0,.7)}
+.sk-cta button:hover{background:#ffc21a}
+.sk-ctb small{color:#aab6e3;font-size:12.5px}
+@media (prefers-reduced-motion:reduce){.sk-at,button.sk-cat,.sk-card .cv{transition:none}.sk-at:hover,button.sk-cat:hover,div.sk-card:hover .cv{transform:none}.sk-at:nth-child(even),.sk-at:nth-child(even):hover{transform:translateY(18px)}}
+@media (max-width:900px){
+  .sk-hero{grid-template-columns:1fr;padding:34px 26px 30px;gap:26px}
+  .sk-art{grid-template-columns:repeat(3,1fr)}
+  .sk-at:nth-child(even),.sk-at:nth-child(even):hover{transform:none}
+}
+@media (max-width:760px){
+  .soko{border-radius:18px}
+  .sk-hero{padding:28px 18px 24px}
+  .sk-hero h2{font-size:28px}
+  .sk-hero p{font-size:14.5px}
+  .sk-art{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px;gap:10px}
+  .sk-at{flex:none;width:200px;padding:12px}
+  .sk-trust{grid-template-columns:1fr 1fr}
+  .sk-trust>div{padding:14px 16px;gap:10px}
+  .sk-trust>div+div{border-left:0}
+  .sk-trust>div:nth-child(even){border-left:1px solid var(--sk-line)}
+  .sk-trust>div:nth-child(n+3){border-top:1px solid var(--sk-line)}
+  .sk-trust b{font-size:16px}
+  .sk-body{padding:26px 18px 28px}
+  .sk-h h3{font-size:19px}
+  .sk-cats{grid-template-columns:1fr 1fr;gap:8px}
+  button.sk-cat{padding:10px;min-height:60px;gap:10px}
+  .sk-ic{width:36px;height:36px}
+  .sk-cta{padding:24px 20px;gap:18px}
+  .sk-ctb{width:100%}
+  .sk-cta button{width:100%}
+}
 </style>
 <div id="sokoModal" class="sk-ov" hidden onclick="if(event.target===this)sokoClose()"><div class="sk-box" id="sokoModalBox" role="dialog" aria-modal="true"></div></div>
 <script>
@@ -18530,7 +18632,11 @@ function card(v){
     <span class="mt" translate="no">${E(v.region)}${v.district?', '+E(v.district):''}</span>
     ${v.price_from!=null?`<span class="pr">${L('Kuanzia','From')} <b>${fmtTZS(v.price_from)}</b></span>`:''}</span></div>`;
 }
-function catTile(c){ const n=K.counts[c.id]||0; return `<button type="button" class="sk-cat${K.f.cat===c.id?' on':''}" onclick="sokoPickCat('${c.id}')" aria-pressed="${K.f.cat===c.id}"><span class="sk-ic">${catIc(c.id)}</span><span class="t"><span class="nm">${E(catName(c))}</span>${n?`<span class="ct">${n===1?L('Mhudumu 1','1 provider'):L(`Wahudumu ${n}`,`${n} providers`)}</span>`:''}</span></button>`; }
+const GCOL={sherehe:'#2c4bd6',burudani:'#7c3aed',chakula:'#c2410c',picha:'#be123c',muonekano:'#db2777',usafiri:'#0f766e',mengineyo:'#475569'};
+const gcol=c=>GCOL[c&&c.grp]||'#2c4bd6';
+function heroArt(){ const top=[...K.cats].sort((a,b)=>(K.counts[b.id]||0)-(K.counts[a.id]||0)).slice(0,6);
+  return `<div class="sk-art">${top.map((c,i)=>{ const n=K.counts[c.id]||0; return `<button type="button" class="sk-at a${i}" style="--gc:${gcol(c)}" onclick="sokoPickCat('${c.id}')"><span class="ai">${catIc(c.id)}</span><span class="at"><b>${E(catName(c))}</b><small>${n?(n===1?L('Mhudumu 1','1 provider'):L(`Wahudumu ${n}`,`${n} providers`)):L('Tazama','Explore')}</small></span></button>`; }).join('')}</div>`; }
+function catTile(c){ const n=K.counts[c.id]||0; return `<button type="button" style="--gc:${gcol(c)}" class="sk-cat${K.f.cat===c.id?' on':''}" onclick="sokoPickCat('${c.id}')" aria-pressed="${K.f.cat===c.id}"><span class="sk-ic">${catIc(c.id)}</span><span class="t"><span class="nm">${E(catName(c))}</span>${n?`<span class="ct">${n===1?L('Mhudumu 1','1 provider'):L(`Wahudumu ${n}`,`${n} providers`)}</span>`:''}</span></button>`; }
 function catsHtml(){
   if(!K.allCats){
     const top=[...K.cats].sort((a,b)=>(K.counts[b.id]||0)-(K.counts[a.id]||0)||a.sort-b.sort).slice(0,10);
@@ -18567,9 +18673,11 @@ function browseHtml(inApp){
   const cur=catById(K.f.cat);
   const title=searching?(cur?catName(cur):L('Matokeo','Results'))+(K.f.region?' '+L('mkoani','in')+' '+K.f.region:''):L('Wanaopendekezwa','Featured providers');
   const count=searching&&!K.busy?`<span class="sk-cnt">${list.length===1?L('mhudumu 1','1 provider'):L(`wahudumu ${list.length}`,`${list.length} providers`)}</span>`:'';
-  return `<div class="sk-hero" id="skTopAnchor">${(!K.pub&&!inApp)?`<span class="sk-prev">${L('Hali ya majaribio. Umma hauoni sehemu hii bado.','Preview mode. The public cannot see this section yet.')}</span>`:''}
+  const total=Object.values(K.counts).reduce((a,b)=>a+(Number(b)||0),0);
+  return `<div class="sk-hero${inApp?' in-app':''}" id="skTopAnchor"><div class="sk-hin">${(!K.pub&&!inApp)?`<span class="sk-prev">${L('Hali ya majaribio. Umma hauoni sehemu hii bado.','Preview mode. The public cannot see this section yet.')}</span>`:''}
     <h2>${L('Wahudumu wa sherehe, mahali pamoja','Event services, all in one place')}</h2>
     <p>${L('Tafuta MC, DJ, ukumbi, chakula, mapambo, wapiga picha na wengine kote Tanzania. Ona kazi zao na vifurushi vyao, kisha omba bei moja kwa moja.','Find MCs, DJs, venues, caterers, decorators, photographers and more across Tanzania. See their work and packages, then ask for a quote directly.')}</p>
+    </div>${inApp?'':heroArt()}<div class="sk-hsearch">
     <form class="sk-search" role="search" onsubmit="event.preventDefault();sokoDoSearch(this)">
       <label class="fld q">${ui('search')}<input name="q" value="${E(K.f.q)}" placeholder="${E(L('Jina la mhudumu au neno','Provider name or keyword'))}" aria-label="${E(L('Tafuta kwa jina','Search by name'))}"></label>
       <label class="fld">${ui('grid')}<select name="cat" aria-label="${E(L('Huduma','Service'))}">${catOptions(K.f.cat,L('Huduma zote','All services'))}</select></label>
@@ -18577,17 +18685,20 @@ function browseHtml(inApp){
       <button type="submit">${L('Tafuta','Search')}</button>
     </form>
     <div class="sk-pop"><span>${L('Maarufu:','Popular:')}</span>${POPULAR.map(r=>`<button type="button" class="${K.f.region===r?'on':''}" onclick="sokoRegion('${E(r)}')">${E(r==='Unguja Mjini Magharibi'?'Zanzibar':r)}</button>`).join('')}</div>
-  </div>
+  </div></div>
+  ${inApp?'':`<div class="sk-trust"><div>${ui('grid')}<span><b>${K.cats.length}</b>${L('aina za huduma za sherehe','types of event services')}</span></div><div>${ui('pin')}<span><b>${REGIONS.length}</b>${L('mikoa yote ya Tanzania','regions across Tanzania')}</span></div><div>${ui('check')}<span><b>${L('Bure','Free')}</b>${L('kwa wateja, bila tume','for customers, no commission')}</span></div>${total?`<div>${ui('users')}<span><b>${total}</b>${L('wahudumu waliothibitishwa','approved providers')}</span></div>`:''}</div>`}
   <div class="sk-body">
     <section class="sk-sec"><div class="sk-h"><h3>${L('Huduma','Services')}</h3><button type="button" class="lnk" onclick="sokoAllCats()">${K.allCats?L('Onyesha chache','Show fewer'):L(`Ona zote ${K.cats.length}`,`See all ${K.cats.length}`)}</button></div>${catsHtml()}</section>
     <section class="sk-sec" id="skResults"><div class="sk-h"><h3>${E(title)} ${count}</h3>${filtersOn()?`<button type="button" class="lnk" onclick="sokoReset()">${L('Ondoa vichujio','Clear filters')}</button>`:''}</div>
     ${searching?toolbar():''}
     ${K.busy?`<div class="sk-empty">${L('Inatafuta…','Searching…')}</div>`:list.length?`<div class="sk-grid">${list.map(card).join('')}</div>`:`<div class="sk-empty">${searching?L('Hakuna mhudumu anayelingana na utafutaji huu bado. Jaribu mkoa mwingine, huduma nyingine au ondoa tarehe.','No providers match this search yet. Try another region or service, or remove the date.'):L('Wahudumu wa kwanza wataonekana hapa hivi karibuni.','The first providers will appear here soon.')}</div>`}</section>
     ${inApp?'':`<section class="sk-sec sk-how"><div class="sk-h"><h3>${L('Jinsi inavyofanya kazi','How it works')}</h3></div><ol>
-      <li><b>${L('Tafuta huduma','Search for a service')}</b><span>${L('Chagua huduma, mkoa na tarehe ya sherehe yako.','Choose the service, region and date of your event.')}</span></li>
-      <li><b>${L('Linganisha','Compare')}</b><span>${L('Tazama picha za kazi, vifurushi, bei na tarehe zilizojaa.','Look at photos of their work, packages, prices and booked dates.')}</span></li>
-      <li><b>${L('Omba bei','Ask for a quote')}</b><span>${L('Tuma ombi lako au wasiliana nao kwa simu na WhatsApp.','Send your request or contact them by phone and WhatsApp.')}</span></li></ol></section>`}
-    <div class="sk-cta"><div class="tx"><b>${L('Unatoa huduma za sherehe?','Do you provide event services?')}</b><span>${L('Weka biashara yako hapa bila malipo. Onyesha kazi zako na vifurushi vyako, upokee maombi ya bei kutoka kwa wateja wa kweli.','List your business here for free. Show your work and packages, and receive quote requests from real customers.')}</span></div><button type="button" onclick="sokoJoin()">${L('Sajili biashara yako','List your business')}</button></div>
+      <li><span class="hi">${ui('search')}</span><b>${L('Tafuta huduma','Search for a service')}</b><span>${L('Chagua huduma, mkoa na tarehe ya sherehe yako.','Choose the service, region and date of your event.')}</span></li>
+      <li><span class="hi">${ui('eye')}</span><b>${L('Linganisha','Compare')}</b><span>${L('Tazama picha za kazi, vifurushi, bei na tarehe zilizojaa.','Look at photos of their work, packages, prices and booked dates.')}</span></li>
+      <li><span class="hi">${ui('send')}</span><b>${L('Omba bei','Ask for a quote')}</b><span>${L('Tuma ombi lako au wasiliana nao kwa simu na WhatsApp.','Send your request or contact them by phone and WhatsApp.')}</span></li></ol></section>`}
+    <div class="sk-cta"><div class="tx"><b>${L('Unatoa huduma za sherehe?','Do you provide event services?')}</b><span>${L('Weka biashara yako hapa bila malipo. Onyesha kazi zako na vifurushi vyako, upokee maombi ya bei kutoka kwa wateja wa kweli.','List your business here for free. Show your work and packages, and receive quote requests from real customers.')}</span>
+      <ul class="sk-ben"><li>${ui('check')}${L('Usajili ni bure','Free to list')}</li><li>${ui('check')}${L('Wateja wanakupigia moja kwa moja','Customers call you directly')}</li><li>${ui('check')}${L('Picha, vifurushi na tarehe zako','Your photos, packages and dates')}</li></ul></div>
+      <div class="sk-ctb"><button type="button" onclick="sokoJoin()">${L('Sajili biashara yako','List your business')}</button><small>${L('Inachukua dakika 3','Takes about 3 minutes')}</small></div></div>
   </div>`;
 }
 function topBar(){
