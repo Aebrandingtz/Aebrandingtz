@@ -2126,6 +2126,10 @@ body.staff-mode #smNavGroup{display:none!important}
 #adminCustomers .tag{white-space:nowrap;margin:1px 2px 1px 0;display:inline-block}
 /* V120 — services chooser, pay wall, blocked screen */
 body.svc-no-host .app-sidebar [data-svc="host"]{display:none!important}
+html body.is-admin #adminNavGroup,html body.is-admin #vkNavGroup,html body.is-admin #smNavGroup,html body.is-admin #tkNavGroup,html body.is-admin #collNavGroup,html body.is-admin #sokoNavGroup{display:block!important}
+body.is-admin.svc-no-host .app-sidebar [data-svc="host"]:not(.side-label){display:flex!important}
+body.is-admin.svc-no-host .app-sidebar .side-label[data-svc="host"]{display:block!important}
+html body.is-admin.staff-mode #adminNavGroup{display:none!important}
 body.svc-no-tickets #tkNavGroup,body.svc-no-sms #smNavGroup,body.svc-no-photog #collNavGroup{display:none!important}
 body.svc-photog #collNavGroup{display:block!important}
 .svc-screen{position:fixed;inset:0;z-index:130;background:var(--bg,#f5f7fc);overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px 40px}
@@ -2368,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.100</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.101</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -3046,7 +3050,7 @@ function initSupabaseAuth(){
       loadEventsFromSupabase();
     }else{
       window.__loadedUid = null;
-      isAdmin = false;
+      isAdmin = false; try{ document.body.classList.remove('is-admin'); }catch(e){}
       const btn=document.getElementById("adminNavBtn"); if(btn) btn.style.display="none";
       db.events = [];
       currentEventId = null;
@@ -4718,17 +4722,25 @@ function renderUserChip(){
 }
 let _adminFlight=null;
 window.loadAdminFlag = function(){ if(_adminFlight&&performance.now()<12000) return _adminFlight; const p=_loadAdminFlag(); _adminFlight=p; p.finally(()=>{ setTimeout(()=>{ if(_adminFlight===p) _adminFlight=null; },3000); }); return p; };
+/* V127.101: the admin menu never flickers. isAdmin is not reset to false while the profile loads (the 1.5 s marketplace
+   and services checks used to hide Admin, Marketplace, SMS and Vikoba during that gap); the last confirmed answer is
+   remembered per account, and body.is-admin keeps every admin menu group visible. */
+function setAdminUi(on){ try{ document.body.classList.toggle('is-admin',!!on); }catch(e){} }
 const _loadAdminFlag = async function(){
-  isAdmin=false;
+  if(!(supabaseClient && currentSupabaseUser)){ isAdmin=false; setAdminUi(false); }
+  else{ try{ if(localStorage.getItem('sh_admin_'+currentSupabaseUser.id)==='1'){ isAdmin=true; setAdminUi(true); } }catch(e){} }
   if(supabaseClient && currentSupabaseUser){
     try{
-      const {data}=await supabaseClient.from('profiles').select('full_name,phone,email,role,is_admin').eq('id',currentSupabaseUser.id).maybeSingle();
+      const {data,error}=await supabaseClient.from('profiles').select('full_name,phone,email,role,is_admin').eq('id',currentSupabaseUser.id).maybeSingle();
+      if(error) throw error;
+      isAdmin = !!data && (data.is_admin===true || data.role==='admin');
+      try{ if(isAdmin) localStorage.setItem('sh_admin_'+currentSupabaseUser.id,'1'); else localStorage.removeItem('sh_admin_'+currentSupabaseUser.id); }catch(e){}
       if(data){
-        isAdmin = data.is_admin===true || data.role==='admin';
         PROFILE={name:data.full_name||'',phone:data.phone||'',email:data.email||currentSupabaseUser.email||'',role:data.role||'customer'};
       }else PROFILE={name:'',email:currentSupabaseUser.email||'',phone:'',role:'customer'};
     }catch(e){ console.warn('profile:',e?.message||e); }
   }
+  setAdminUi(isAdmin);
   $('adminNavGroup').style.display = isAdmin?'':'none';
   { const vg=$('vkNavGroup'); if(vg) vg.style.display = isAdmin?'':'none'; }
   renderUserChip();
