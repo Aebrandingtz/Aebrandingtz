@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.109</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.110</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -4688,7 +4688,7 @@ window.signUp = async function(){
   const svcEl=document.querySelector('input[name="authSvc"]:checked'); const svc=svcEl?svcEl.value:'';
   if(svc==='sms'||svc==='vikoba') return showAuthError('This service is coming soon. Please choose another one for now.');
   if(!svc){ const fs=$('authSvc'); if(fs) fs.scrollIntoView({block:'center',behavior:'smooth'}); return showAuthError('Please choose what you are joining as.'); }
-  if(svc==='vendor'){ const cat=($('authCat')||{}).value||''; if(!cat){ $('authCat')&&$('authCat').focus(); return showAuthError('Please choose the service you offer.'); } if(window.sokoJoin){ await window.sokoJoin({full_name:name,phone,email,category_id:cat}); } return; }
+  if(svc==='vendor'){ const cat=($('authCat')||{}).value||''; if(!cat){ $('authCat')&&$('authCat').focus(); return showAuthError('Please choose the service you offer.'); } try{ window.lpClose&&window.lpClose(); }catch(e){} if(window.sokoJoin){ await window.sokoJoin({full_name:name,phone,email,category_id:cat}); } return; }
   if(password.length<8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) return showAuthError('Your password needs at least 8 characters, with both letters and numbers.');
   const btn=document.querySelector('.auth-register-btn'); btn.disabled=true; const old=btn.textContent; btn.textContent='Creating your account…';
   try{
@@ -18876,7 +18876,7 @@ window.sokoShare=async function(slug){
   try{ if(navigator.share){ await navigator.share({url,title:'SHEREHE HUB'}); return; } }catch(e){ return; }
   try{ await navigator.clipboard.writeText(url); toast(L('Link imenakiliwa.','Link copied.')); }catch(e){ window.prompt(L('Nakili link hii:','Copy this link:'),url); }
 };
-window.sokoGoLogin=function(){ if(!$$('sokoModal').hidden) sokoClose(); if(loggedIn()) return; try{ setAuthMode('login'); }catch(e){} const f=document.querySelector('#authScreen .auth-panel'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>{ try{ $$('authEmail').focus({preventScroll:true}); }catch(e){} },500); };
+window.sokoGoLogin=function(){ if(window.lpAuth&&$$('authScreen')&&$$('authScreen').classList.contains('lp-on')){ if(!$$('sokoModal').hidden) sokoClose(); if(!loggedIn()) window.lpAuth('login'); return; } if(!$$('sokoModal').hidden) sokoClose(); if(loggedIn()) return; try{ setAuthMode('login'); }catch(e){} const f=document.querySelector('#authScreen .auth-panel'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>{ try{ $$('authEmail').focus({preventScroll:true}); }catch(e){} },500); };
 
 /* quote request */
 window.sokoQuote=async function(){
@@ -19232,6 +19232,16 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 #authScreen.lp-on .auth-art{display:none}
 #authScreen.lp-on .auth-card{grid-template-columns:1fr;max-width:560px;min-height:0;padding:10px;border-radius:18px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 24px 48px -30px rgba(16,26,74,.5)}
 #authScreen.lp-on #sokoHome{margin-top:8px}
+#authScreen.lp-on .auth-card{display:none}
+#authScreen.lp-on.lp-modal .auth-card{display:grid;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;z-index:520;margin:0;padding:6px;border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+#lpBackdrop{position:fixed;inset:0;background:rgba(16,24,58,.55);z-index:510}
+@media (max-width:620px){#authScreen.lp-on.lp-modal .auth-card{top:60px;transform:translateX(-50%);max-height:calc(100dvh - 70px)}}
+#lpBackdrop[hidden]{display:none}
+.lp-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:#f1f3f8;cursor:pointer;display:grid;place-items:center;z-index:2}
+.lp-x svg{width:16px;height:16px;stroke:#10183a;stroke-width:2;fill:none;stroke-linecap:round}
+.lp-x:hover{background:#e3e8f2}.lp-x:focus-visible{outline:2px solid #2a45b4;outline-offset:2px}
+.lp-start .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.lp-start .cta .lp-btn{padding:14px 22px;font-size:15px}
 .lp{--ink:#10183a;--sub:#4d5878;--nv:#1d2f7a;--nv2:#2a45b4;--line:#e3e8f2;--mist:#f4f6fb;color:var(--ink);text-align:left;font-family:var(--font-ui)}
 .lp *{box-sizing:border-box}
 .lp [id],#sokoHome,#authScreen.lp-on .auth-card{scroll-margin-top:84px}
@@ -19367,7 +19377,15 @@ const sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 function qr(){ let seed=11,h=''; const r=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; }; for(let y=0;y<9;y++) for(let x=0;x<9;x++){ const f=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5); h+=`<i class="${(f||r()>.45)?'':'o'}"></i>`; } return h; }
 function go(id){ const el=$$(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
 window.lpGo=go;
-window.lpAuth=function(mode){ try{ setAuthMode(mode); }catch(e){} const f=document.querySelector('#authScreen .auth-card'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(()=>{ try{ (mode==='register'?$$('authName'):$$('authEmail')).focus({preventScroll:true}); }catch(e){} },550); };
+/* V127.110: Log in / Sign up open the form as a window on top of the page (no scrolling to the bottom) */
+let lastFocus=null;
+window.lpAuth=function(mode){ const a=$$('authScreen'); if(!a) return; try{ setAuthMode(mode); }catch(e){}
+  lastFocus=document.activeElement; a.classList.add('lp-modal');
+  let bd=$$('lpBackdrop'); if(!bd){ bd=document.createElement('div'); bd.id='lpBackdrop'; bd.onclick=()=>lpClose(); a.appendChild(bd); } bd.hidden=false;
+  const c=a.querySelector('.auth-card'); if(c){ c.setAttribute('role','dialog'); c.setAttribute('aria-modal','true'); if(!c.querySelector('.lp-x')){ const x=document.createElement('button'); x.type='button'; x.className='lp-x'; x.setAttribute('aria-label',L('Funga','Close')); x.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.onclick=()=>lpClose(); c.prepend(x); } else c.querySelector('.lp-x').setAttribute('aria-label',L('Funga','Close')); c.scrollTop=0; }
+  setTimeout(()=>{ try{ (mode==='register'?$$('authName'):$$('authEmail')).focus({preventScroll:true}); }catch(e){} },60); };
+window.lpClose=function(){ const a=$$('authScreen'); if(!a) return; a.classList.remove('lp-modal'); const bd=$$('lpBackdrop'); if(bd) bd.hidden=true; try{ lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true}); }catch(e){} };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const a=$$('authScreen'); if(a&&a.classList.contains('lp-modal')&&(!$$('sokoModal')||$$('sokoModal').hidden)) lpClose(); } });
 function top(){
   const feats=[
     ['card',L('Kadi za kidigitali zenye QR','Digital cards with QR codes'),L('Kila mgeni anapata kadi yake yenye jina lake na QR code. Single, Double, VIP au Familia, kwa muundo wako mwenyewe.','Every guest gets a personal card with their name and QR code. Single, Double, VIP or Family, in your own design.')],
@@ -19445,7 +19463,7 @@ function faq(){
     [L('Nahitaji msaada, nawasilianaje nanyi?','I need help. How do I reach you?'),L('Tupigie au tuandikie WhatsApp 0764 009 731 au 0686 800 731.','Call or WhatsApp us on 0764 009 731 or 0686 800 731.')]
   ];
   return `<div class="lp"><section class="lp-faqw" id="lpFaq"><div class="lp-wrap"><h2 class="lp-h2">${L('Maswali yanayoulizwa mara kwa mara','Frequently asked questions')}</h2><div class="lp-faq">${q.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></div></section>
-  <div class="lp-start"><div class="lp-wrap"><h2 class="lp-h2">${L('Anza kuandaa sherehe yako leo','Start planning your celebration today')}</h2><p>${L('Fungua akaunti bila malipo, au ingia kama tayari una akaunti.','Create a free account, or log in if you already have one.')}</p></div></div></div>`;
+  <div class="lp-start"><div class="lp-wrap"><h2 class="lp-h2">${L('Anza kuandaa sherehe yako leo','Start planning your celebration today')}</h2><p>${L('Fungua akaunti bila malipo, au ingia kama tayari una akaunti.','Create a free account, or log in if you already have one.')}</p><div class="cta"><button type="button" class="lp-btn pri" onclick="lpAuth('register')">${L('Fungua akaunti bila malipo','Create a free account')}</button><button type="button" class="lp-btn sec" onclick="lpAuth('login')">${L('Ingia','Log in')}</button></div></div></div></div>`;
 }
 function render(){
   const a=$$('authScreen'); if(!a) return;
@@ -19458,7 +19476,7 @@ function render(){
 }
 window.lpRender=render;
 window.addEventListener('langchange',()=>{ try{ render(); }catch(e){} });
-let lastSoko=null; setInterval(()=>{ const s=$$('sokoHome'); const v=!!(s&&!s.hidden); if(v!==lastSoko){ lastSoko=v; try{ render(); }catch(e){} } },1500);
+let lastSoko=null; setInterval(()=>{ const au=$$('authScreen'); if(au&&au.style.display==='none'&&au.classList.contains('lp-modal')) lpClose(); const s=$$('sokoHome'); const v=!!(s&&!s.hidden); if(v!==lastSoko){ lastSoko=v; try{ render(); }catch(e){} } },1500);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',render); else render();
 })();
 </script>
