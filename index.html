@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.105</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.106</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -18570,6 +18570,9 @@ button.sk-cat.on .go{background:var(--gc);color:#fff}
   .sk-hero:not(.no-art):not(.in-app) .sk-search .fld.q+.fld{border-left:0}
   .sk-hero:not(.no-art):not(.in-app) .sk-search input,.sk-hero:not(.no-art):not(.in-app) .sk-search select{height:52px}
 }
+
+@media (max-width:900px){ .sk-col.n1{justify-items:center} .sk-col.n1 figure{width:fit-content;max-width:100%} .sk-col.n1 img{max-height:440px;width:auto;max-width:100%} }
+@media (max-width:760px){ .sk-col.n1 img{max-height:380px} }
 </style>
 <div id="sokoModal" class="sk-ov" hidden onclick="if(event.target===this)sokoClose()"><div class="sk-box" id="sokoModalBox" role="dialog" aria-modal="true"></div></div>
 <script>
