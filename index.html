@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.112</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.113</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -7713,8 +7713,8 @@ window.submitPublicRsvp = async function(eventId,guestId,status,cardType,btn){
   let meal=null;
   if(useMeal&&status==='Yes'){
     const picks=[...document.querySelectorAll('input[name="invMeal"]:checked')].map(x=>x.value); meal=picks.length?picks.join('||'):null;
-    if(!meal){ window.__invStatus='need_meal'; const b0=$('publicRsvpStatus'); if(b0) b0.outerHTML=invStatusHtml(INV_I18N[invLang()]); const f=document.querySelector('.inv-meal'); if(f) f.scrollIntoView({block:'center',behavior:'smooth'}); return; }
-    window.__invMeal=meal.split('||').join(', ');
+    /* V127.113: choosing a meal is optional — "Yes, I will attend" always saves (it used to stop with "Please choose a meal first", which looked like a dead button). */
+    window.__invMeal=meal?meal.split('||').join(', '):'';
   }
   window.__invStatus='saving';
   let box=$('publicRsvpStatus'); box.className='inv-done wait'; box.textContent=INV_I18N[invLang()].saving;
