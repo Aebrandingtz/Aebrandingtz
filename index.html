@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.108</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.109</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -19257,7 +19257,8 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 .lp-kinds{margin-top:22px;font-size:13.5px;color:#6b7591;line-height:1.6;max-width:52ch}
 .lp-kinds b{color:#3a4466;font-weight:600}
 .lp-stage{position:relative;display:grid;place-items:center;min-height:470px}
-.lp-stage:before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:#eef1fa}
+.lp-stage:before{content:"";position:absolute;width:min(78%,400px);aspect-ratio:1;border-radius:50%;background:#eef1fa}
+.lp-stage{width:100%;max-width:520px;justify-self:center;overflow:visible}
 .lp-phone{position:relative;width:250px;height:470px;border-radius:38px;background:#141a33;padding:11px;box-shadow:0 30px 60px -30px rgba(16,26,74,.7)}
 .lp-phone:after{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:70px;height:6px;border-radius:6px;background:#2b3354}
 .lp-scr{height:100%;border-radius:28px;background:#f6f1e7;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:42px 18px 18px;text-align:center}
@@ -19318,6 +19319,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 @media (prefers-reduced-motion:reduce){.lp-steps summary:after{transition:none}}
 @media (max-width:960px){
   .lp-links{display:none}
+  .lp-acts{margin-left:auto}
   .lp-hero .lp-wrap{grid-template-columns:1fr;padding:44px 0 40px;gap:30px}
   .lp-about,.lp-how{grid-template-columns:1fr;gap:20px}
   .lp-feats{grid-template-columns:1fr 1fr}
