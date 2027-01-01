@@ -2249,7 +2249,7 @@ body.svc-photog #collNavGroup{display:block!important}
       </div>
       <h2 class="login-only">Welcome</h2>
       <h2 class="register-only">Create your account</h2>
-      <p class="auth-sub login-only">Login into SHEREHE HUB</p>
+      <p class="auth-sub login-only">Login into SHEREHE HUB TZ</p>
       <p class="auth-sub register-only">Register to start managing your events.</p>
       <div id="authError" role="alert"></div>
 
@@ -2368,7 +2368,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.99</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.100</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -15469,7 +15469,7 @@ window.SW_EXACT = {
 "Leave “Pledged” empty if the person just gave money without promising an amount. They are saved as “Gift · no pledge”: their money counts as collected, nothing is owed, and Total pledged stays unchanged.":"Acha “Ahadi” wazi kama mtu ametoa pesa bila kuahidi kiasi. Ataandikwa kama “Zawadi · bila ahadi”: pesa zake zinahesabiwa kama zilizokusanywa, hadaiwi kitu, na Jumla ya ahadi haibadiliki.","Gift · no pledge":"Zawadi · bila ahadi","Gifts (no pledge)":"Zawadi (bila ahadi)",
 "Live reports on invitations, replies and attendance":"Ripoti za moja kwa moja za mialiko, majibu na mahudhurio",
 "Login":"Ingia",
-"Login into SHEREHE HUB":"Ingia kwenye SHEREHE HUB",
+"Login into SHEREHE HUB":"Ingia kwenye SHEREHE HUB","Login into SHEREHE HUB TZ":"Ingia kwenye SHEREHE HUB TZ",
 "Logout":"Toka",
 "M-Pesa":"M-Pesa",
 "Make one for me":"Nitengenezee",
@@ -18477,6 +18477,34 @@ div.sk-card:hover .nm{text-decoration:none;color:#2a45b4}
   .sk-ctb{width:100%}
   .sk-cta button{width:100%}
 }
+
+/* ---- v3b: service tiles match the hero tiles ---- */
+.sk-sec:first-child{background:linear-gradient(180deg,#f4f6fc 0%,#fff 100%);margin:-34px -44px 0;padding:34px 44px 30px;border-bottom:1px solid var(--sk-line)}
+.sk-cats{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+button.sk-cat{background:#fff;border:1px solid #e6eaf3;border-radius:16px;padding:14px 14px;min-height:76px;gap:13px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 10px 24px -18px rgba(16,26,74,.45)}
+button.sk-cat:hover{border-color:color-mix(in srgb,var(--gc) 35%,#e6eaf3);box-shadow:0 1px 2px rgba(16,24,40,.05),0 18px 32px -18px color-mix(in srgb,var(--gc) 60%,rgba(16,26,74,.5));transform:translateY(-3px)}
+button.sk-cat .sk-ic{width:46px;height:46px;border-radius:13px;background:var(--gc);color:#fff;box-shadow:0 8px 16px -10px var(--gc)}
+button.sk-cat .sk-ic svg{width:23px;height:23px;stroke-width:1.65}
+.sk-cat .t{flex:1}
+.sk-cat .nm{font-size:14.5px;font-weight:600;color:#141a33}
+.sk-cat .ct{font-size:12.5px;color:#667091;margin-top:3px}
+.sk-cat .go{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#f2f4f9;color:#8a93ab;transition:background .18s,color .18s}
+.sk-cat .go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+button.sk-cat:hover .go{background:var(--gc);color:#fff}
+button.sk-cat.on{background:color-mix(in srgb,var(--gc) 7%,#fff)}
+button.sk-cat.on .go{background:var(--gc);color:#fff}
+.sk-grp h4{font-size:12.5px;font-weight:700;color:#3a4466;letter-spacing:.01em;margin:4px 0 10px;display:flex;align-items:center;gap:10px}
+.sk-grp h4:after{content:"";flex:1;height:1px;background:#e3e8f2}
+.sk-grp{margin-top:22px}
+#soko .sk-sec:first-child{margin:0;padding:0;background:none;border:0}
+@media (max-width:760px){
+  .sk-sec:first-child{margin:-26px -18px 0;padding:24px 18px 22px}
+  .sk-cats{grid-template-columns:1fr 1fr;gap:10px}
+  button.sk-cat{flex-direction:column;align-items:flex-start;padding:12px;min-height:0;gap:10px}
+  button.sk-cat .sk-ic{width:40px;height:40px}
+  .sk-cat .nm{font-size:13.5px}
+  .sk-cat .go{display:none}
+}
 </style>
 <div id="sokoModal" class="sk-ov" hidden onclick="if(event.target===this)sokoClose()"><div class="sk-box" id="sokoModalBox" role="dialog" aria-modal="true"></div></div>
 <script>
@@ -18636,7 +18664,7 @@ const GCOL={sherehe:'#2c4bd6',burudani:'#7c3aed',chakula:'#c2410c',picha:'#be123
 const gcol=c=>GCOL[c&&c.grp]||'#2c4bd6';
 function heroArt(){ const top=[...K.cats].sort((a,b)=>(K.counts[b.id]||0)-(K.counts[a.id]||0)).slice(0,6);
   return `<div class="sk-art">${top.map((c,i)=>{ const n=K.counts[c.id]||0; return `<button type="button" class="sk-at a${i}" style="--gc:${gcol(c)}" onclick="sokoPickCat('${c.id}')"><span class="ai">${catIc(c.id)}</span><span class="at"><b>${E(catName(c))}</b><small>${n?(n===1?L('Mhudumu 1','1 provider'):L(`Wahudumu ${n}`,`${n} providers`)):L('Tazama','Explore')}</small></span></button>`; }).join('')}</div>`; }
-function catTile(c){ const n=K.counts[c.id]||0; return `<button type="button" style="--gc:${gcol(c)}" class="sk-cat${K.f.cat===c.id?' on':''}" onclick="sokoPickCat('${c.id}')" aria-pressed="${K.f.cat===c.id}"><span class="sk-ic">${catIc(c.id)}</span><span class="t"><span class="nm">${E(catName(c))}</span>${n?`<span class="ct">${n===1?L('Mhudumu 1','1 provider'):L(`Wahudumu ${n}`,`${n} providers`)}</span>`:''}</span></button>`; }
+function catTile(c){ const n=K.counts[c.id]||0; return `<button type="button" style="--gc:${gcol(c)}" class="sk-cat${K.f.cat===c.id?' on':''}" onclick="sokoPickCat('${c.id}')" aria-pressed="${K.f.cat===c.id}"><span class="sk-ic">${catIc(c.id)}</span><span class="t"><span class="nm">${E(catName(c))}</span><span class="ct">${n?(n===1?L('Mhudumu 1','1 provider'):L(`Wahudumu ${n}`,`${n} providers`)):L('Tazama','Explore')}</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`; }
 function catsHtml(){
   if(!K.allCats){
     const top=[...K.cats].sort((a,b)=>(K.counts[b.id]||0)-(K.counts[a.id]||0)||a.sort-b.sort).slice(0,10);
