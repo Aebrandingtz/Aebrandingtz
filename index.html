@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.117</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.118</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -19686,6 +19686,20 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 .lp-scr.pc .cd{font-variant-numeric:tabular-nums;color:#4d5878!important}
 .lp-scr.pc .btn{margin-top:auto}
 @media (prefers-reduced-motion:reduce){ .lp-scr.pc .cv img{animation:none} }
+/* ---- V127.118: real system screenshots in the feature tiles ---- */
+.lp-real{margin:0;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #dfe6f7;box-shadow:0 18px 34px -26px rgba(14,22,80,.55);width:100%}
+.lp-real .rb{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#f1f4fb;border-bottom:1px solid #e3e9f7}
+.lp-real .rb i{width:7px;height:7px;border-radius:50%;background:#cfd8ee}
+.lp-real .rb span{margin-left:8px;font-size:10.5px;color:#7a86a8;background:#fff;border-radius:6px;padding:2px 10px}
+.lp-real img{display:block;width:100%;height:auto}
+.lp-real.tall img{max-height:300px;object-fit:cover;object-position:top}
+.lp-demo:has(.lp-real){padding:14px;align-items:stretch}
+.lp-rcard{margin:0;display:flex;justify-content:center}
+.lp-rcard img{width:min(220px,100%);height:auto;border-radius:10px;box-shadow:0 22px 40px -20px rgba(14,22,80,.6);animation:lpFloat 6s ease-in-out infinite}
+.lp-dcard{display:flex;justify-content:center;align-items:center;width:100%}
+.lp-screen .lp-real.tall img{max-height:340px}
+.lp-inl .lp-real.tall img{max-height:280px}
+@media (prefers-reduced-motion:reduce){ .lp-rcard img{animation:none} }
 </style>
 <script>
 /* V127.108: SHEREHE HUB front page, shown above the sign-in form. Text follows the language switch. */
@@ -19736,21 +19750,24 @@ function scanner(){ return `<div class="lp-scan"><div class="qr">${qr()}</div><s
 function cols(){ return `<div class="lp-cols">${[38,62,45,80,70,95].map(h=>`<span style="--h:${h}%"></span>`).join('')}</div><div class="lp-tot"><span>${L('Jumla ya michango','Total contributions')}</span><b>TZS <span data-count="4250000">4,250,000</span></b></div>`; }
 function kpis(){ const k=[[200,L('Walioalikwa','Invited')],[184,L('Waliofika','Arrived')],[142,L('Walithibitisha','Confirmed')],[320,L('Picha za sherehe','Event photos')]];
   return `<div class="lp-kpis">${k.map(x=>`<div class="lp-kpi"><b data-count="${x[0]}">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`; }
+/* V127.118: real screenshots of the system (demo event with fictional guests) instead of drawn mock-ups */
+function shot(n,cls){ const lg=L('sw','en'); return `<figure class="lp-real${cls?' '+cls:''}"><div class="rb"><i></i><i></i><i></i><span>sherehehubtz.com</span></div><img src="/lp/s_${n}_${lg}.jpg" alt="" loading="lazy" decoding="async"></figure>`; }
+function realCard(){ return `<figure class="lp-rcard"><img src="/lp/card.jpg" alt="${L('Kadi ya mwaliko yenye jina la mgeni na QR','Invitation card with the guest name and QR')}" loading="lazy" decoding="async"></figure>`; }
 function bento(){
-  return `<article class="lp-b w2 lp-anim"><h3><span class="bi">${sv('rsvp')}</span>${L('Majibu ya wageni kwa wakati halisi','Guest replies in real time')}</h3><p>${L('Mgeni anathibitisha kwa kubonyeza mara moja. Unaona nani anakuja, nani hajajibu na idadi kamili ya viti unavyohitaji.','Guests confirm with one tap. See who is coming, who has not replied and exactly how many seats you need.')}</p><div class="lp-demo"><div class="lp-rsvp">${bars()}${glist()}</div></div></article>
-  <article class="lp-b lp-anim"><h3><span class="bi">${sv('card')}</span>${L('Kadi binafsi zenye QR','Personal cards with QR')}</h3><p>${L('Single, Double, VIP au Familia. Kila mgeni na QR yake.','Single, Double, VIP or Family. Each guest has their own QR.')}</p><div class="lp-demo">${mcard()}</div></article>
-  <article class="lp-b lp-anim"><h3><span class="bi">${sv('send')}</span>${L('Mialiko kwa WhatsApp na SMS','Invitations by WhatsApp and SMS')}</h3><p>${L('Kila mgeni anapata link ya kadi yake kwenye simu.','Every guest gets a link to their card on their phone.')}</p><div class="lp-demo">${chat()}</div></article>
-  <article class="lp-b lp-anim"><h3><span class="bi">${sv('scan')}</span>${L('Kupokea wageni mlangoni','Check-in at the door')}</h3><p>${L('Scan QR kwa simu. QR moja haiingii mara mbili.','Scan the QR with a phone. One QR cannot enter twice.')}</p><div class="lp-demo">${scanner()}</div></article>
-  <article class="lp-b lp-anim"><h3><span class="bi">${sv('money')}</span>${L('Michango na bajeti','Contributions and budget')}</h3><p>${L('Ahadi, malipo na matumizi ya kamati bila daftari.','Pledges, payments and committee spending, no notebook.')}</p><div class="lp-demo">${cols()}</div></article>
-  <article class="lp-b w3 lp-anim"><h3><span class="bi">${sv('chart')}</span>${L('Ripoti na picha baada ya sherehe','Reports and photos after the event')}</h3><p>${L('Ripoti za moja kwa moja, albamu ya picha na kitabu cha salamu za wageni, tayari kupakua.','Live reports, a photo album and a book of guest wishes, ready to download.')}</p><div class="lp-demo" style="min-height:0">${kpis()}</div></article>`;
+  return `<article class="lp-b w2 lp-anim"><h3><span class="bi">${sv('rsvp')}</span>${L('Majibu ya wageni kwa wakati halisi','Guest replies in real time')}</h3><p>${L('Mgeni anathibitisha kwa kubonyeza mara moja. Unaona nani anakuja, nani hajajibu na idadi kamili ya viti unavyohitaji.','Guests confirm with one tap. See who is coming, who has not replied and exactly how many seats you need.')}</p><div class="lp-demo">${shot('guests','tall')}</div></article>
+  <article class="lp-b lp-anim"><h3><span class="bi">${sv('card')}</span>${L('Kadi binafsi zenye QR','Personal cards with QR')}</h3><p>${L('Single, Double, VIP au Familia. Kila mgeni na QR yake.','Single, Double, VIP or Family. Each guest has their own QR.')}</p><div class="lp-demo lp-dcard">${realCard()}</div></article>
+  <article class="lp-b lp-anim"><h3><span class="bi">${sv('send')}</span>${L('Mialiko kwa WhatsApp na SMS','Invitations by WhatsApp and SMS')}</h3><p>${L('Kila mgeni anapata link ya kadi yake kwenye simu.','Every guest gets a link to their card on their phone.')}</p><div class="lp-demo">${shot('msgz','tall')}</div></article>
+  <article class="lp-b lp-anim"><h3><span class="bi">${sv('scan')}</span>${L('Kupokea wageni mlangoni','Check-in at the door')}</h3><p>${L('Scan QR kwa simu. QR moja haiingii mara mbili.','Scan the QR with a phone. One QR cannot enter twice.')}</p><div class="lp-demo">${shot('checkinz','tall')}</div></article>
+  <article class="lp-b lp-anim"><h3><span class="bi">${sv('money')}</span>${L('Michango na bajeti','Contributions and budget')}</h3><p>${L('Ahadi, malipo na matumizi ya kamati bila daftari.','Pledges, payments and committee spending, no notebook.')}</p><div class="lp-demo">${shot('contrib')}</div></article>
+  <article class="lp-b w3 lp-anim"><h3><span class="bi">${sv('chart')}</span>${L('Ripoti na picha baada ya sherehe','Reports and photos after the event')}</h3><p>${L('Ripoti za moja kwa moja, albamu ya picha na kitabu cha salamu za wageni, tayari kupakua.','Live reports, a photo album and a book of guest wishes, ready to download.')}</p><div class="lp-demo" style="min-height:0">${shot('reports')}</div></article>`;
 }
 function screen(i){
-  if(i===0) return `<div class="lp-form"><div class="fl2"><div class="f"><small>${L('Jina la tukio','Event name')}</small>${L('Harusi ya Daudi na Neema','Wedding of Daudi and Neema')}</div><div class="f"><small>${L('Tarehe','Date')}</small>${L('Jumamosi, 12 Desemba, saa 10 jioni','Saturday, 12 December, 4 pm')}</div><div class="f"><small>${L('Ukumbi','Venue')}</small>${L('Ukumbi wa Karimjee, Dar es Salaam','Karimjee Hall, Dar es Salaam')}</div></div><div class="btn2">${L('Hifadhi tukio','Save event')}</div></div>`;
-  if(i===1) return `<div class="lp-anim in">${glist()}</div><div class="lp-prog"><div class="lb"><span>${L('Inaingiza kutoka Excel','Importing from Excel')}</span><span>200</span></div><div class="tr"><div class="fl"></div></div></div>`;
-  if(i===2) return mcard();
-  if(i===3) return `<div class="lp-anim in">${chat()}</div><div class="lp-prog"><div class="lb"><span>${L('Mialiko imetumwa','Invitations sent')}</span><span>200 / 200</span></div><div class="tr"><div class="fl"></div></div></div>`;
-  if(i===4) return `<div class="lp-anim in">${bars()}</div>`;
-  return scanner();
+  if(i===0) return shot('create','tall');
+  if(i===1) return shot('guests','tall');
+  if(i===2) return `<div class="lp-dcard">${realCard()}</div>`;
+  if(i===3) return shot('msg','tall');
+  if(i===4) return shot('reports');
+  return shot('checkin','tall');
 }
 let userPicked=false;
 const lpNarrow=()=>matchMedia('(max-width:960px)').matches;
