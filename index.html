@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.118</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.119</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -19700,6 +19700,8 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 .lp-screen .lp-real.tall img{max-height:340px}
 .lp-inl .lp-real.tall img{max-height:280px}
 @media (prefers-reduced-motion:reduce){ .lp-rcard img{animation:none} }
+/* V127.119: steps on the left, the screen on the right */
+@media (min-width:961px){ .lp-how2 .lp-screen{order:2} .lp-how2 .lp-steps2{order:1} }
 </style>
 <script>
 /* V127.108: SHEREHE HUB front page, shown above the sign-in form. Text follows the language switch. */
