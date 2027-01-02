@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.119</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.120</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -19357,7 +19357,6 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   .lp-wrap{width:calc(100% - 32px)}
   .lp-nav .lp-wrap{height:60px;gap:10px;padding-right:78px}
   .lp-brand{font-size:15px}.lp-brand .brand-mark{width:32px;height:32px}
-  .lp-acts .lp-btn.sec{display:none}
   .lp-acts .lp-btn{padding:9px 14px;font-size:13.5px}
   .lp-hero h1{font-size:34px}
   .lp-hero p.lead{font-size:15.5px}
@@ -19702,6 +19701,14 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 @media (prefers-reduced-motion:reduce){ .lp-rcard img{animation:none} }
 /* V127.119: steps on the left, the screen on the right */
 @media (min-width:961px){ .lp-how2 .lp-screen{order:2} .lp-how2 .lp-steps2{order:1} }
+/* V127.120: "Log in" stays visible in the top bar on phones */
+@media (max-width:620px){
+  .lp-nav .lp-wrap{gap:8px}
+  .lp-acts{gap:6px}
+  .lp-acts .lp-btn{padding:8px 11px;font-size:13px;white-space:nowrap}
+  .lp-brand{font-size:14px;white-space:nowrap;min-width:0}
+}
+@media (max-width:400px){ .lp-brand{font-size:0;gap:0} .lp-brand .brand-mark{font-size:initial} }
 </style>
 <script>
 /* V127.108: SHEREHE HUB front page, shown above the sign-in form. Text follows the language switch. */
