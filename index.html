@@ -2372,7 +2372,7 @@ body.svc-photog #collNavGroup{display:block!important}
   <button class="nav" id="helpNavBtn" onclick="openHelp()"><svg class="i"><use href="#i-info"/></svg>Help &amp; guide</button>
   <button class="nav" id="installNavBtn" type="button" style="display:none" onclick="installApp()"><svg class="i"><use href="#i-plus"/></svg>Install app</button>
 
-  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.116</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
+  <div class="side-foot"><b>SHEREHE HUB</b> <span style="opacity:.6;font-size:11px">V127.117</span><br>Workflow: Event → Guests → Cards → Invitations → Check-in</div>
 </aside>
 
 <main id="main">
@@ -19665,6 +19665,27 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 }
 @media (max-width:620px){ .lp-gal{gap:10px;grid-auto-rows:160px} .lp-ph{border-radius:16px} .lp-ph figcaption span{display:none} .lp-close{background:linear-gradient(180deg,rgba(14,22,80,.93),rgba(21,33,107,.88)),url(/lp/w3.jpg) center/cover no-repeat} }
 @media (prefers-reduced-motion:reduce){ .lp-ph{opacity:1;transform:none;transition:none} .lp-ph img{transition:none} }
+/* ---- V127.117: the hero phone shows a real photo invitation card ---- */
+.lp-scr.pc{padding:0;align-items:stretch;text-align:left;background:#fbf7ef}
+.lp-scr.pc .cv{position:relative;height:205px;flex:none;overflow:hidden}
+.lp-scr.pc .cv img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;animation:lpKen 14s ease-in-out infinite alternate}
+@keyframes lpKen{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.lp-scr.pc .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 14px 12px;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(14,22,80,.88) 100%)}
+.lp-scr.pc .t1{color:#f2d27a;font-size:8.5px;letter-spacing:.18em}
+.lp-scr.pc .nm{color:#fff;margin:3px 0 0;font-size:23px;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.lp-scr.pc .amp{display:inline;color:#f2d27a;font-size:18px;margin:0}
+.lp-scr.pc .bd{flex:1;display:flex;flex-direction:column;padding:11px 13px 13px;border-top:2px solid #f2b705}
+.lp-scr.pc .mt{font-size:10px;line-height:1.45;color:#5d4d31}
+.lp-scr.pc .gr{display:flex;gap:10px;align-items:center;margin:10px 0}
+.lp-scr.pc .lp-qrw{margin:0;flex:none}
+.lp-scr.pc .qr{width:86px;height:86px;padding:6px;border:1px solid #eadfc3}
+.lp-scr.pc .gs{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lp-scr.pc .gs small{font-size:9px;color:#8a6d3b}
+.lp-scr.pc .gs b{font:700 12.5px/1.2 var(--font-display);color:#10183a}
+.lp-scr.pc .ty{align-self:flex-start;font-size:8.5px;padding:3px 9px;background:#f2b705;color:#1a1400}
+.lp-scr.pc .cd{font-variant-numeric:tabular-nums;color:#4d5878!important}
+.lp-scr.pc .btn{margin-top:auto}
+@media (prefers-reduced-motion:reduce){ .lp-scr.pc .cv img{animation:none} }
 </style>
 <script>
 /* V127.108: SHEREHE HUB front page, shown above the sign-in form. Text follows the language switch. */
@@ -19790,7 +19811,7 @@ function top(){
     <div class="lp-stage" aria-hidden="true">
       <div class="lp-orb"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
       <div class="lp-back"><div class="hd"><b>${L('Dashibodi','Dashboard')}</b><span>${L('Leo','Today')}</span></div><div class="row"><div><b data-count="200">200</b><small>${L('Wageni','Guests')}</small></div><div><b data-count="142">142</b><small>${L('Wamethibitisha','Confirmed')}</small></div></div><div class="bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:72%"></i><i style="--h:95%"></i></div></div>
-      <div class="lp-phone"><div class="lp-scr"><span class="t1">${L('UMEALIKWA','YOU ARE INVITED')}</span><div class="nm">Daudi<span class="amp">&amp;</span>Neema</div><div class="mt">${L('Jumamosi, 12 Desemba','Saturday, 12 December')}<br>${L('Ukumbi wa Karimjee, Dar es Salaam','Karimjee Hall, Dar es Salaam')}</div><div class="lp-qrw"><div class="qr">${qr()}</div><span class="sl"></span></div><span class="ty">DOUBLE</span><div class="btn">${L('Thibitisha kuhudhuria','Confirm attendance')}</div></div></div>
+      <div class="lp-phone"><div class="lp-scr pc"><div class="cv"><img src="/lp/w4.jpg" alt="" decoding="async"><div class="ov"><span class="t1">${L('UMEALIKWA','YOU ARE INVITED')}</span><div class="nm">Daudi <span class="amp">&amp;</span> Neema</div></div></div><div class="bd"><div class="mt">${L('Jumamosi, 12 Desemba, saa 10 jioni','Saturday, 12 December, 4 pm')}<br>${L('Ukumbi wa Karimjee, Dar es Salaam','Karimjee Hall, Dar es Salaam')}</div><div class="gr"><div class="lp-qrw"><div class="qr">${qr()}</div><span class="sl"></span></div><div class="gs"><small>${L('Mgeni','Guest')}</small><b>Asha Mohamed</b><span class="ty">DOUBLE</span><small class="cd">Y27082</small></div></div><div class="btn">${L('Thibitisha kuhudhuria','Confirm attendance')}</div></div></div></div>
       <div class="lp-chip c1"><span class="ci">${sv('rsvp')}</span><span><b>${L('Amethibitisha','Confirmed')}</b>${L('Asha atahudhuria','Asha will attend')}</span></div>
       <div class="lp-chip c2"><span class="ci">${sv('scan')}</span><span><b>${L('Scan QR mlangoni','Scan QR at the door')}</b>${L('Wageni','Guests arrived:')} <span data-count="184">184</span>${L(' wamefika','')}</span></div>
       <div class="lp-chip c3"><span class="ci">${sv('money')}</span><span><b>${L('Mchango umepokelewa','Contribution received')}</b>TZS 50,000</span></div>
